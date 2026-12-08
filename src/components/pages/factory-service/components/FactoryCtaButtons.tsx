@@ -6,7 +6,7 @@ import ContactDetails from "@/content/home/ContactDetails.json";
 // leaving the row's width to the phone number.
 const SIDE_LG = "gap-2 px-3 py-3.5 text-base sm:px-5 sm:text-lg";
 const SIDE_SM =
-  "flex-col gap-0.5 px-3 py-1.5 text-[11px] sm:flex-row sm:gap-2 sm:px-5 sm:py-2.5 sm:text-base";
+  "flex-col gap-0.5 px-3 py-1.5 text-[11px] sm:w-44 sm:flex-row sm:gap-2 sm:px-5 sm:py-2.5 sm:text-base";
 
 /**
  * Phone / LINE / mail buttons in the factory-service style.
@@ -43,7 +43,7 @@ export const FactoryCtaButtons = ({
       className={
         lg
           ? `grid grid-cols-2 gap-3 sm:flex sm:flex-wrap ${className}`
-          : `grid grid-cols-[1fr_auto_auto] gap-2 sm:flex sm:justify-center sm:gap-3 ${className}`
+          : `grid grid-cols-[1fr_3.5rem_3.5rem] gap-2 min-[360px]:grid-cols-[1fr_4rem_4rem] sm:flex sm:justify-center sm:gap-3 ${className}`
       }
     >
       <a
@@ -60,7 +60,7 @@ export const FactoryCtaButtons = ({
             通話無料・まずはご相談
           </span>
           <span
-            className={`whitespace-nowrap font-black tracking-wide ${lg ? "text-2xl" : "text-lg sm:text-xl"}`}
+            className={`whitespace-nowrap font-black tracking-wide ${lg ? "text-2xl" : "text-base min-[360px]:text-lg sm:text-xl"}`}
           >
             {ContactDetails.phoneNumber.label}
           </span>
