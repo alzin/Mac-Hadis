@@ -1,6 +1,6 @@
 import { Dela_Gothic_One } from "next/font/google";
 
-import { Company, Compare, FinalCta, Flow, ForWho, Heavy, Hero, Items, Points, Why } from "./sections";
+import { Company, Compare, FinalCta, Flow, ForWho, Heavy, Hero, Items, Points, Problems, Why } from "./sections";
 import { Faq, StickyBar } from "./rest";
 
 // Display face from DESIGN.md (xd-e513164e). Loaded only on this page.
@@ -15,12 +15,13 @@ export const Index = () => {
   return (
     <div className="overflow-x-clip bg-kp-beige font-noto text-kp-brown">
       <Hero display={display} />
+      <Problems display={display} />
       <Compare />
+      <ForWho />
       <Why display={display} />
       <Items />
       <Heavy display={display} />
       <Points />
-      <ForWho />
       <Flow />
       <Company />
       <Faq />
