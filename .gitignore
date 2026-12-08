@@ -47,6 +47,8 @@ next-env.d.ts
 claude.md
 
 # local tooling / working files
-/.claude/
+/.claude/*
+!/.claude/settings.json
+!/.claude/skills/
 /.playwright-mcp/
 /work/
