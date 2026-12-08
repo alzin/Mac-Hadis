@@ -57,6 +57,7 @@ import product56 from './業務用厨房機器・ ベーカリー機器/製氷�
 import product57 from './自動車整備機械/サンドブラスト機.json';
 import product58 from './自動車整備機械/門型クレーン.json';
 import product59 from './工作機械・精密加工機械/研削盤。研磨機.json';
+import product60 from './金属加工機械・板金機械/スリッター.json';
 
 
 const products = [
@@ -118,7 +119,8 @@ const products = [
   product56,
   product57,
   product58,
-  product59
+  product59,
+  product60
 ]
 
 export default products
