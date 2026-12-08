@@ -29,6 +29,10 @@ const PurchasedItems = dynamic(() => import("./sections/PurchasedItems"), {
   loading: () => <SectionLoader height="500px" />,
 });
 
+const BusinessServices = dynamic(() => import("./sections/BusinessServices"), {
+  loading: () => <SectionLoader height="600px" />,
+});
+
 const PurchaseProcess = dynamic(() => import("./sections/PurchaseProcess"), {
   loading: () => <SectionLoader height="400px" />,
 });
@@ -57,6 +61,7 @@ const Index = () => {
       <ContactBanner />
       <PurchasedItems />
       <PurchaseRecords label="機械買取実績" purchaseItems={data} isLimit={true} />
+      <BusinessServices />
       <PurchaseProcess />
       <BusinessPolicy />
       <ContactBanner />

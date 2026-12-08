@@ -38,6 +38,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
             changeFrequency: "weekly",
             priority: 0.8,
         },
+        {
+            url: `${baseUrl}/kaitai-katazuke`,
+            changeFrequency: "weekly",
+            priority: 0.8,
+        },
     ];
 
     const dynamicBlogUrls: MetadataRoute.Sitemap = blogsData.map((blog) => ({

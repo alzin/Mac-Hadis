@@ -5,19 +5,21 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import navbarLinksData from "@/content/home/navbarLinks.json";
 import { resolveNavButtons, resolveNavItems } from "@/utils/navItems";
-import { isFactoryThemePath } from "@/utils/theme";
+import { getSiteTheme } from "@/utils/theme";
 
 const Footer: React.FC = () => {
   const pathname = usePathname();
   const navItems = resolveNavItems(pathname);
   const navButtons = resolveNavButtons(pathname);
-  const factoryTheme = isFactoryThemePath(pathname);
+  const theme = getSiteTheme(pathname);
+  const factoryTheme = theme === "factory";
+  const linkColor = { default: "text-[#B81122]", factory: "text-factory-teal", kaitai: "text-kk-charcoal", kaitaiPop: "text-kp-brown" }[theme];
 
   return (
     <footer className="mb-32 xl:mb-20" aria-label="Website Footer">
       <div
         className={`bg-white py-10 px-4 space-y-5 lg:space-y-6 font-medium text-sm lg:text-base flex items-center justify-center w-full flex-col ${
-          factoryTheme ? "text-factory-teal" : "text-[#B81122]"
+          linkColor
         }`}
       >
         <Link href={"/"} className="block">
