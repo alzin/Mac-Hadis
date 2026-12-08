@@ -4,6 +4,7 @@ import { AlertTriangle, Banknote, Camera, Check, Clock, HardHat, Handshake, Home
 import { KK_IMAGES } from "../kaitai-katazuke/constants";
 import { KK_FACTS } from "../kaitai-katazuke/facts";
 import { Reveal } from "../kaitai-katazuke/motion";
+import { PhotoGuide } from "../kaitai-katazuke/components/PhotoGuide";
 import { BandHeading, CtaBox, KP_CTA_IDS, KP_IMAGES, SectionTitle, TripleButtons, phrase } from "./parts";
 
 const wrap = "mx-auto max-w-5xl px-4 md:px-6";
@@ -65,12 +66,17 @@ export const Hero = ({ display }: { display: string }) => (
       <div className="relative mx-auto -mb-1 h-[300px] w-[240px] md:h-[520px] md:w-[400px]">
         <Image
           src={KP_IMAGES.staff}
-          alt="ヘルメットと作業着姿の、機械買取ハディズのスタッフ（イメージ）"
+          alt="作業着姿で、スマートフォンを手に笑顔で親指を立てるスタッフ（イメージ）"
           fill
           priority
           sizes="(max-width: 768px) 240px, 400px"
           className="object-contain object-bottom drop-shadow-[0_6px_10px_rgba(73,37,16,0.25)]"
         />
+        {/* Ties the phone in his hand to the offer */}
+        <p className="absolute right-0 top-[8%] rounded-2xl bg-white px-3 py-1.5 text-xs font-black text-kp-green shadow-md md:-right-6 md:px-4 md:py-2 md:text-base">
+          写真を送るだけ！
+          <span aria-hidden className="absolute -bottom-1.5 left-1/3 h-3 w-3 rotate-45 bg-white" />
+        </p>
       </div>
     </div>
     <BandHeading>捨てる前に、現場から写真を1枚送ってください！</BandHeading>
@@ -281,7 +287,7 @@ const POINTS = [
 ];
 
 export const Points = () => (
-  <section className="bg-kp-pink py-14">
+  <section id="kp-points" className="scroll-mt-16 bg-kp-pink py-14 lg:scroll-mt-20">
     <div className={wrap}>
       <SectionTitle en="POINT">業者様に選ばれる5つのポイント</SectionTitle>
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -349,6 +355,9 @@ export const Flow = () => (
   <section id="kp-flow" className="scroll-mt-16 bg-kp-beige py-14 lg:scroll-mt-20">
     <div className={wrap}>
       <SectionTitle en="FLOW">機械買取の流れ</SectionTitle>
+      <div className="mx-auto mb-6 max-w-2xl">
+        <PhotoGuide tone="light" />
+      </div>
       <ol className="mx-auto max-w-2xl rounded-lg bg-white p-5 shadow-[0_2px_6px_rgba(0,0,0,0.1)] md:p-8">
         {STEPS.map((s, i) => (
           <Reveal as="li" key={s.t} delay={i * 120} className="relative flex gap-4 pb-6 last:pb-0">

@@ -29,24 +29,21 @@ export const RecordsSection = () => (
 
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
         {KK_RECORDS.map((r, i) => (
-          <Reveal as="li" key={r.title} delay={(i % 4) * 100} className="group relative aspect-[4/5] overflow-hidden bg-kk-charcoal">
-            <Image
-              src={r.src}
-              alt={`${r.label}の買取実績：${r.title}`}
-              fill
-              sizes="(max-width: 768px) 45vw, 280px"
-              className="object-cover brightness-[0.85] saturate-[0.9] transition duration-500 group-hover:scale-105 group-hover:brightness-100"
-            />
-            {/* Spotlight: dark edges so each machine reads like a product shot on black */}
-            <div
-              aria-hidden
-              className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,transparent_35%,rgba(1,1,1,0.75)_100%)]"
-            />
-            <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-kk-black via-kk-black/80 to-transparent" />
-            <span className="absolute left-0 top-0 bg-kk-orange px-2 py-0.5 text-[11px] font-bold italic text-kk-ink">
-              買取実績
-            </span>
-            <div className="absolute inset-x-0 bottom-0 border-b-4 border-kk-orange px-3 pb-3">
+          <Reveal as="li" key={r.title} delay={(i % 4) * 100} className="group relative flex flex-col overflow-hidden border-b-4 border-kk-orange bg-kk-charcoal">
+            {/* Whole machine on a light panel, so it reads at a glance (no crop, no darkening) */}
+            <div className="relative aspect-[4/3] overflow-hidden bg-[#e9e9e6]">
+              <Image
+                src={r.src}
+                alt={`${r.label}の買取実績：${r.title}`}
+                fill
+                sizes="(max-width: 768px) 45vw, 280px"
+                className="object-contain transition duration-500 group-hover:scale-105"
+              />
+              <span className="absolute left-0 top-0 bg-kk-orange px-2 py-0.5 text-[11px] font-bold italic text-kk-ink">
+                買取実績
+              </span>
+            </div>
+            <div className="px-3 pb-3 pt-2.5">
               <p className="text-base font-black italic leading-tight sm:text-lg lg:text-xl">{r.label}</p>
               <p className="mt-1 line-clamp-1 text-[11px] text-kk-muted md:text-xs">{r.title}</p>
             </div>

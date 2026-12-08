@@ -49,3 +49,10 @@ unic-truck-machine-loading.webp, icons/<machine>.webp.
 - Copy pass in the humanizer-ja spirit: dropped 「最適な」「だからこそ」「〜ではなく」 and similar template phrasing, kept keywords and legal notes.
 - Motion: `motion.tsx` (Reveal on scroll, CountUp) and Tailwind keyframes (cta-ring, cta-shine, wobble). All motion is off under prefers-reduced-motion. Nothing in the first view fades in, so LCP is unaffected.
 - Header nav: gap and font size step down between lg and xl so the extra item fits at 1024px.
+
+## Round 4: page-styled header, image clarity
+
+- Header, mobile drawer and footer follow each page's design, like /factory-service (`getSiteTheme` in src/utils/theme.ts, styles in Header.tsx). Menus scroll to each page's own sections.
+- Purchase records show the whole machine on a light panel (object-contain) instead of a dark, cropped portrait.
+- "LINEで送るのは、この3枚だけ" guide (PhotoGuide.tsx, images in photo-guide/) replaces the single photo with three captions; also added to B's flow.
+- B hero: a 「写真を送るだけ！」 bubble ties the staff member's phone to the offer.

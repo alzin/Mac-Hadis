@@ -1,6 +1,5 @@
-import Image from "next/image";
-
-import { KK_IMAGES, cutBoth, noBreak } from "../constants";
+import { cutBoth, noBreak } from "../constants";
+import { PhotoGuide } from "./PhotoGuide";
 import { Reveal } from "../motion";
 
 const POINTS = [
@@ -68,25 +67,7 @@ export const PointsSection = () => (
 
             {i === 0 && (
               <div className="mx-auto mt-8 max-w-xl">
-                <p className="bg-kk-orange px-4 py-1.5 text-center text-xs font-bold text-kk-ink md:text-sm">
-                  この3枚があれば、査定がスムーズです
-                </p>
-                <div className="relative aspect-[16/9] overflow-hidden border-2 border-t-0 border-kk-orange">
-                  <Image
-                    src={KK_IMAGES.photo}
-                    alt="LINE査定用に、現場でコンプレッサーの銘板をスマートフォンで撮影する様子"
-                    fill
-                    sizes="(max-width: 640px) 90vw, 576px"
-                    className="object-cover"
-                  />
-                </div>
-                <ol className="grid grid-cols-3 text-center text-[11px] font-bold md:text-sm">
-                  {["① 機械の全体", "② 銘板（型番）", "③ 置き場所・搬出経路"].map((s) => (
-                    <li key={s} className="border border-t-0 border-white/15 bg-kk-black/50 px-1 py-2">
-                      {s}
-                    </li>
-                  ))}
-                </ol>
+                <PhotoGuide />
               </div>
             )}
           </Reveal>
