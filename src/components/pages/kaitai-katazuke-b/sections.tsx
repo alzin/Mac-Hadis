@@ -63,19 +63,21 @@ export const Hero = ({ display }: { display: string }) => (
           ))}
         </ul>
       </div>
-      <div className="relative mx-auto -mb-1 h-[300px] w-[240px] md:h-[520px] md:w-[400px]">
+      <div className="relative mx-auto -mb-1 aspect-[488/893] h-[300px] md:h-[520px]">
         <Image
           src={KP_IMAGES.staff}
           alt="作業着姿で、スマートフォンを手に笑顔で親指を立てるスタッフ（イメージ）"
           fill
           priority
-          sizes="(max-width: 768px) 240px, 400px"
+          sizes="(max-width: 768px) 164px, 284px"
           className="object-contain object-bottom drop-shadow-[0_6px_10px_rgba(73,37,16,0.25)]"
         />
-        {/* Ties the phone in his hand to the offer */}
-        <p className="absolute right-0 top-[8%] rounded-2xl bg-white px-3 py-1.5 text-xs font-black text-kp-green shadow-md md:-right-6 md:px-4 md:py-2 md:text-base">
+        {/* Ties the phone in his hand to the offer. The box matches the photo's aspect ratio, so these
+            percentages track the photo: his face ends at ~68% across, the phone sits at ~85–98% across
+            and ~23–34% down. The bubble starts right of the face and sits just above the phone. */}
+        <p className="absolute left-[72%] top-[13%] whitespace-nowrap rounded-2xl bg-white px-3 py-1.5 text-xs font-black text-kp-green shadow-md md:top-[12%] md:px-4 md:py-2 md:text-base">
           写真を送るだけ！
-          <span aria-hidden className="absolute -bottom-1.5 left-1/3 h-3 w-3 rotate-45 bg-white" />
+          <span aria-hidden className="absolute -bottom-1.5 left-3 h-3 w-3 rotate-45 bg-white md:left-4" />
         </p>
       </div>
     </div>
