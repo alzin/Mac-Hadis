@@ -2,6 +2,7 @@ import Image from "next/image";
 import { AlertTriangle } from "lucide-react";
 
 import { KK_IMAGES, cutTop, noBreak } from "../constants";
+import { Reveal } from "../motion";
 
 const PROBLEMS = [
   "残置物の中に重たい機械があり、処分費がかさむ",
@@ -23,22 +24,24 @@ export const ProblemsSection = () => (
         </h2>
         <ul className="space-y-3">
           {PROBLEMS.map((p, i) => (
-            <li
+            <Reveal
+              as="li"
               key={p}
+              delay={i * 90}
               className={`flex items-start gap-3 bg-[#f3f1ea] px-4 py-3.5 text-kk-black shadow-[0_2px_0_rgba(0,0,0,0.35)] ${
                 i % 2 ? "rotate-[0.6deg]" : "-rotate-[0.6deg]"
               }`}
             >
               <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#C25400]" aria-hidden />
               <span className={`text-[15px] font-bold leading-relaxed md:text-base ${noBreak}`}>{p}</span>
-            </li>
+            </Reveal>
           ))}
         </ul>
         <p className={`mt-8 text-lg font-bold leading-relaxed md:text-xl ${noBreak}`}>
           その機械、ハディズに
           <span className="text-kk-orange">そのまま売ってください。</span>
           <br />
-          査定から積み込み・引き取りまで、まとめてお任せいただけます。
+          査定から積み込み、引き取りまで当社で行います。
         </p>
       </div>
 
@@ -46,7 +49,7 @@ export const ProblemsSection = () => (
         <div className="relative aspect-[4/3] overflow-hidden border-2 border-kk-orange">
           <Image
             src={KK_IMAGES.clearing}
-            alt="片付け現場で旋盤の銘板を確認するスタッフ"
+            alt="片付け現場に残された旋盤の銘板を確認し、買取査定をするスタッフ"
             fill
             sizes="(max-width: 1024px) 90vw, 45vw"
             className="object-cover"

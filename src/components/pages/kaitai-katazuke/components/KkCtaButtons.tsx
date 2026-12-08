@@ -35,10 +35,15 @@ export const KkCtaButtons = ({
       <a
         href={ContactDetails.phoneNumber.href}
         aria-label={`電話で相談する ${ContactDetails.phoneNumber.label}`}
-        className={`group inline-flex items-center justify-center bg-kk-cta text-kk-ink transition hover:brightness-110 ${
+        className={`group relative inline-flex items-center justify-center overflow-hidden bg-kk-cta text-kk-ink transition hover:brightness-110 motion-safe:animate-cta-ring ${
           lg ? "col-span-2 gap-3 px-6 py-3.5" : "gap-2 px-3 py-2.5 sm:px-6"
         }`}
       >
+        {/* Light sweep across the main button every few seconds (motion-safe only) */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-y-0 left-0 hidden w-1/4 bg-gradient-to-r from-transparent via-white/45 to-transparent motion-safe:block motion-safe:animate-cta-shine"
+        />
         <Phone className={lg ? "h-7 w-7 shrink-0" : "h-5 w-5 shrink-0"} aria-hidden />
         <span className="flex flex-col items-start leading-tight">
           <span className={lg ? "text-xs font-bold italic" : "hidden text-[11px] font-bold italic sm:block"}>

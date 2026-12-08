@@ -4,9 +4,9 @@ import type { ReactNode } from "react";
 import ContactDetails from "@/content/home/ContactDetails.json";
 
 export const KP_IMAGES = {
-  staff: "/images/kaitai-katazuke/staff.webp",
-  truck: "/images/kaitai-katazuke/truck.webp",
-  icon: (n: number) => `/images/kaitai-katazuke/icons/icon-${n}.webp`,
+  staff: "/images/kaitai-katazuke/hadis-buyback-staff.webp",
+  truck: "/images/kaitai-katazuke/unic-truck-machine-loading.webp",
+  icon: (slug: string) => `/images/kaitai-katazuke/icons/${slug}.webp`,
 } as const;
 
 export const KP_CTA_IDS = { hero: "kp-hero-cta", contact: "kp-contact-cta" } as const;
@@ -40,7 +40,7 @@ export const TripleButtons = ({ id, compact = false }: { id?: string; compact?: 
       <a
         href={ContactDetails.phoneNumber.href}
         aria-label={`電話で相談する ${ContactDetails.phoneNumber.label}`}
-        className={`${base} bg-gradient-to-b from-[#FF8A2A] to-kp-orange`}
+        className={`${base} bg-gradient-to-b from-[#FF8A2A] to-kp-orange ${compact ? "" : "motion-safe:animate-cta-ring"}`}
       >
         <Phone className={compact ? "h-5 w-5" : "h-7 w-7"} aria-hidden />
         <span className="flex flex-col items-center leading-tight sm:items-start">

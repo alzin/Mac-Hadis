@@ -37,5 +37,15 @@ Alternative design for comparison, from designmark **xd-e513164e** (出張買取
 kaitori-value.com/03shinjuku/), saved as `docs/design/kaitai-katazuke-b/DESIGN.md`. Tokens under `kp`
 in Tailwind. Sunburst first view with a staff cut-out, three promise badges, repeated three-button
 CTA boxes, illustrated item icons, numbered point cards, vertical-line flow, FAQ. `noindex`, not in
-the sitemap, canonical points to /kaitai-katazuke. Extra ChatGPT images: staff.webp (cut-out),
-truck.webp, icons/icon-1..8.webp.
+the sitemap, canonical points to /kaitai-katazuke. Extra ChatGPT images: hadis-buyback-staff.webp (cut-out),
+unic-truck-machine-loading.webp, icons/<machine>.webp.
+
+## Round 3: SEO, AEO, copy, motion
+
+- Version A is the one linked from the site: main nav (解体・片付け業者様) and a new home section, 業者様・法人様向けのご案内. B stays noindex with its canonical pointing to A.
+- Shared facts live in `src/components/pages/kaitai-katazuke/facts.ts` (service facts, area, machines, 12 FAQs). Both versions and the structured data read from it.
+- Structured data on A: Service (provider, 古物商 credential, areaServed 関東1都6県, BusinessAudience, offer catalog, free assessment offer) and FAQPage. Breadcrumb as before.
+- Images renamed to descriptive filenames. Alt text now says what the photo shows and why it matters to the reader.
+- Copy pass in the humanizer-ja spirit: dropped 「最適な」「だからこそ」「〜ではなく」 and similar template phrasing, kept keywords and legal notes.
+- Motion: `motion.tsx` (Reveal on scroll, CountUp) and Tailwind keyframes (cta-ring, cta-shine, wobble). All motion is off under prefers-reduced-motion. Nothing in the first view fades in, so LCP is unaffected.
+- Header nav: gap and font size step down between lg and xl so the extra item fits at 1024px.

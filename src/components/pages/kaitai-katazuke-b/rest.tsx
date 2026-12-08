@@ -2,7 +2,7 @@
 import { ChevronDown, MessageCircleQuestion } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { KK_FAQS } from "../kaitai-katazuke/components/FAQSection";
+import { KK_FAQS } from "../kaitai-katazuke/facts";
 import { KP_CTA_IDS, SectionTitle, TripleButtons } from "./parts";
 
 /** DESIGN.md faq-item: white rounded cards, speech-bubble icon, arrow on the right. */

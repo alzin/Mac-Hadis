@@ -1,4 +1,5 @@
 import { noBreak } from "../constants";
+import { Reveal } from "../motion";
 
 const ROWS = [
   { label: "かかるお金", dispose: "運搬費・処分費", sell: "出張費・査定料 0円" },
@@ -13,7 +14,7 @@ export const CompareSection = () => (
     <div className="mx-auto max-w-4xl px-5">
       <p className="mb-2 text-center font-sans text-sm font-semibold italic tracking-[0.2em] text-kk-orange">COMPARE</p>
       <h2 className={`mb-3 text-center text-2xl font-black italic tracking-[0.06em] md:text-[2rem] ${noBreak}`}>
-        処分するか、売るか。
+        機械は処分するか、売るか。
       </h2>
       <p className={`mb-10 text-center text-sm text-kk-muted md:text-base ${noBreak}`}>
         同じ1台の機械でも、出し方ひとつで収支が逆になります。
@@ -52,13 +53,14 @@ export const CompareSection = () => (
           { step: "概算金額をご連絡", w: "w-[68%]" },
           { step: "最短翌日に現場で引取・お支払い", w: "w-full" },
         ].map((b, i) => (
-          <div
+          <Reveal
             key={b.step}
+            delay={i * 200}
             className={`${b.w} flex min-w-[15rem] items-center gap-3 bg-kk-white py-3 pl-4 pr-10 text-kk-charcoal [clip-path:polygon(0_0,calc(100%-1.75rem)_0,100%_50%,calc(100%-1.75rem)_100%,0_100%)]`}
           >
             <span className="font-sans text-2xl font-semibold italic text-kk-orange">0{i + 1}</span>
             <span className={`text-sm font-bold md:text-base ${noBreak}`}>{b.step}</span>
-          </div>
+          </Reveal>
         ))}
         <p className="pt-2 text-[11px] leading-relaxed text-kk-muted md:text-xs">
           ※ 出張買取は関東近郊が対象です。機種・数量・場所により、お伺いまでの日数は変わります。

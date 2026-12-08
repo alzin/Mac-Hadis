@@ -19,7 +19,7 @@ export const ConclusionSection = () => (
         その機械、処分費ではなく買取額になるかもしれません。
       </p>
       <p className={`mt-8 text-[15px] font-medium leading-[1.95] md:text-base ${noBreak}`}>
-        値段がつくかどうかは、見てみないとわかりません。だからこそ、処分の手配をする前にハディズへ一度ご相談ください。査定は無料、断っていただいても費用はかかりません。現場の機械を、次に使う人のもとへつなぎます。
+        値段がつくかどうかは、見てみないとわかりません。処分の手配をする前に、まず写真を送ってください。査定は無料で、断っていただいても費用はかかりません。買い取った機械は、中古機械として次に使う人のもとへ届けます。
       </p>
 
       <ul className="mt-10 grid gap-3 text-left text-sm sm:grid-cols-3 md:text-[15px]">

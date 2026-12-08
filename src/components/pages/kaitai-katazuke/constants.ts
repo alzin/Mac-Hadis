@@ -2,9 +2,9 @@ import PurchaseResults from "@/content/home/PurchaseResults.json";
 
 // AI-generated (ChatGPT) scenes. The hero keeps its action on the right so the copy can sit on the left.
 export const KK_IMAGES = {
-  hero: "/images/kaitai-katazuke/hero.webp",
-  clearing: "/images/kaitai-katazuke/clearing.webp",
-  photo: "/images/kaitai-katazuke/line-photo.webp",
+  hero: "/images/kaitai-katazuke/demolition-site-machine-pickup.webp",
+  clearing: "/images/kaitai-katazuke/estate-clearing-lathe-check.webp",
+  photo: "/images/kaitai-katazuke/nameplate-photo-line-assessment.webp",
 } as const;
 
 /** Elements that already show the phone / LINE / mail buttons. The sticky bar hides while they are on screen. */

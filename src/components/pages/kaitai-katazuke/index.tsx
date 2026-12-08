@@ -10,6 +10,7 @@ import { PointsSection } from "./components/PointsSection";
 import { PromiseBadges } from "./components/PromiseBadges";
 import { ProblemsSection } from "./components/ProblemsSection";
 import { RecordsSection } from "./components/RecordsSection";
+import { ServiceSummarySection } from "./components/ServiceSummarySection";
 import { StickyContactBar } from "./components/StickyContactBar";
 import { TargetsSection } from "./components/TargetsSection";
 
@@ -29,6 +30,7 @@ export const Index = () => (
     <TargetsSection />
     <FlowSection />
     <ConclusionSection />
+    <ServiceSummarySection />
     <FAQSection />
     <ContactSection />
     <StickyContactBar />

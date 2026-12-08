@@ -53,6 +53,33 @@ export default {
       boxShadow: {
         'custom-light': '0px 2px 8px 0px #0000000D',
       },
+      // Motion for /kaitai-katazuke(-b). Always used behind motion-safe: so reduced-motion users get none.
+      keyframes: {
+        'cta-ring': {
+          '0%': { boxShadow: '0 0 0 0 rgba(255,117,0,0.55)' },
+          '70%, 100%': { boxShadow: '0 0 0 14px rgba(255,117,0,0)' },
+        },
+        'cta-shine': {
+          '0%, 60%': { transform: 'translateX(-120%) skewX(-20deg)' },
+          '100%': { transform: 'translateX(320%) skewX(-20deg)' },
+        },
+        wobble: {
+          '0%, 80%, 100%': { transform: 'rotate(-3deg)' },
+          '85%': { transform: 'rotate(3deg) scale(1.06)' },
+          '90%': { transform: 'rotate(-5deg) scale(1.06)' },
+          '95%': { transform: 'rotate(2deg)' },
+        },
+        rise: {
+          from: { opacity: '0', transform: 'translateY(16px)' },
+          to: { opacity: '1', transform: 'none' },
+        },
+      },
+      animation: {
+        'cta-ring': 'cta-ring 2.4s ease-out infinite',
+        'cta-shine': 'cta-shine 3.6s ease-in-out infinite',
+        wobble: 'wobble 4s ease-in-out infinite',
+        rise: 'rise 0.6s ease-out both',
+      },
     },
   },
 } satisfies Config;

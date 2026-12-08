@@ -1,8 +1,9 @@
 import Image from "next/image";
 import { AlertTriangle, Banknote, Camera, Check, Clock, HardHat, Handshake, Home, PackageOpen, Building2, Truck, Wrench, XCircle } from "lucide-react";
 
-import CompanyProfile from "@/content/home/CompanyProfile.json";
 import { KK_IMAGES } from "../kaitai-katazuke/constants";
+import { KK_FACTS } from "../kaitai-katazuke/facts";
+import { Reveal } from "../kaitai-katazuke/motion";
 import { BandHeading, CtaBox, KP_CTA_IDS, KP_IMAGES, SectionTitle, TripleButtons, phrase } from "./parts";
 
 const wrap = "mx-auto max-w-5xl px-4 md:px-6";
@@ -25,14 +26,14 @@ export const Hero = ({ display }: { display: string }) => (
       <div className="pb-6 md:pb-12">
         <p className="mb-4 inline-flex items-center gap-2 rounded bg-kp-brown px-3 py-1 text-sm font-bold text-white md:text-base">
           <HardHat className="h-4 w-4 text-kp-yellow" aria-hidden />
-          解体・片付け業者様 専用の買取窓口
+          解体・片付け業者様向け 機械買取
         </p>
         <p className="relative mb-3 inline-block rounded-2xl bg-kp-green px-5 py-2 text-base font-black text-white shadow md:text-xl">
           現場の機械、処分費を払って捨てていませんか？
           <span aria-hidden className="absolute -bottom-2 left-10 h-4 w-4 rotate-45 bg-kp-green" />
         </p>
         <h1 className={`${display} mb-4 text-kp-brown`}>
-          <span className="mr-2 inline-block -rotate-3 rounded bg-kp-red px-3 py-1 text-[2rem] leading-none text-white md:text-[2.8rem]">
+          <span className="mr-2 inline-block -rotate-3 rounded bg-kp-red px-3 py-1 text-[2rem] leading-none text-white motion-safe:animate-wobble md:text-[2.8rem]">
             ちょっと待った!
           </span>
           <span className="block pt-3 text-[2.4rem] leading-[1.15] md:text-[3.6rem]">
@@ -64,7 +65,7 @@ export const Hero = ({ display }: { display: string }) => (
       <div className="relative mx-auto -mb-1 h-[300px] w-[240px] md:h-[520px] md:w-[400px]">
         <Image
           src={KP_IMAGES.staff}
-          alt="ハディズのスタッフ"
+          alt="ヘルメットと作業着姿の、機械買取ハディズのスタッフ（イメージ）"
           fill
           priority
           sizes="(max-width: 768px) 240px, 400px"
@@ -100,17 +101,17 @@ export const Problems = ({ display }: { display: string }) => (
         </span>
       </h2>
       <ul className="mx-auto max-w-3xl space-y-2.5">
-        {PROBLEMS.map((p) => (
-          <li key={p} className="flex items-start gap-3 rounded bg-white px-4 py-3.5 text-[15px] font-bold text-kp-brown shadow-[0_2px_6px_rgba(0,0,0,0.08)] md:text-base">
+        {PROBLEMS.map((p, i) => (
+          <Reveal as="li" key={p} delay={i * 90} className="flex items-start gap-3 rounded bg-white px-4 py-3.5 text-[15px] font-bold text-kp-brown shadow-[0_2px_6px_rgba(0,0,0,0.08)] md:text-base">
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-kp-red" aria-hidden />
             <span className={phrase}>{p}</span>
-          </li>
+          </Reveal>
         ))}
       </ul>
       <p className={`mt-6 text-center text-lg font-black text-kp-brown md:text-2xl ${phrase}`}>
         その機械、<span className="text-kp-red">ハディズにそのまま売ってください！</span>
         <br />
-        査定から積み込み・引き取りまで、まとめてお任せいただけます。
+        査定から積み込み、引き取りまで当社で行います。
       </p>
     </div>
   </section>
@@ -138,7 +139,7 @@ export const Compare = () => (
           </p>
           <dl className="divide-y divide-kp-beige px-4">
             {ROWS.map((r) => (
-              <div key={r.k} className="grid grid-cols-[6.5rem_1fr] gap-2 py-3 text-[15px]">
+              <div key={r.k} className="grid grid-cols-[7.5rem_1fr] gap-2 py-3 text-[15px]">
                 <dt className="font-bold text-kp-brown/70">{r.k}</dt>
                 <dd className="text-kp-brown/80">{r.dispose}</dd>
               </div>
@@ -151,7 +152,7 @@ export const Compare = () => (
           </p>
           <dl className="divide-y divide-kp-beige px-4">
             {ROWS.map((r) => (
-              <div key={r.k} className="grid grid-cols-[6.5rem_1fr] gap-2 py-3 text-[15px]">
+              <div key={r.k} className="grid grid-cols-[7.5rem_1fr] gap-2 py-3 text-[15px]">
                 <dt className="font-bold text-kp-brown">{r.k}</dt>
                 <dd className="font-black text-kp-red">{r.sell}</dd>
               </div>
@@ -188,14 +189,14 @@ export const Why = ({ display }: { display: string }) => (
       </h2>
       <div className="grid items-center gap-6 md:grid-cols-2">
         <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
-          <Image src={KK_IMAGES.clearing} alt="作業場で機械を確認するスタッフ" fill sizes="(max-width: 768px) 92vw, 480px" className="object-cover" />
+          <Image src={KK_IMAGES.clearing} alt="片付け現場に残された旋盤を、買取査定のために確認するスタッフ" fill sizes="(max-width: 768px) 92vw, 480px" className="object-cover" />
         </div>
         <ul className="space-y-3">
-          {WHY.map((w) => (
-            <li key={w} className="flex items-start gap-3 rounded bg-kp-red px-4 py-3 text-[15px] font-bold leading-relaxed text-white md:text-base">
+          {WHY.map((w, i) => (
+            <Reveal as="li" key={w} delay={i * 120} className="flex items-start gap-3 rounded bg-kp-red px-4 py-3 text-[15px] font-bold leading-relaxed text-white md:text-base">
               <Check className="mt-0.5 h-5 w-5 shrink-0 text-kp-yellow" strokeWidth={4} aria-hidden />
               <span className={phrase}>{w}</span>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </div>
@@ -204,21 +205,30 @@ export const Why = ({ display }: { display: string }) => (
 );
 
 /* ───────── 4. Items (illustrated icons + list) ───────── */
-const ICONS = ["コンプレッサー", "発電機", "溶接機", "ミニショベル", "フォークリフト", "旋盤", "電動工具", "チェーンブロック"];
+const ICONS = [
+  { label: "コンプレッサー", slug: "compressor" },
+  { label: "発電機", slug: "generator" },
+  { label: "溶接機", slug: "welder" },
+  { label: "ミニショベル", slug: "mini-excavator" },
+  { label: "フォークリフト", slug: "forklift" },
+  { label: "旋盤", slug: "lathe" },
+  { label: "電動工具", slug: "power-tools" },
+  { label: "チェーンブロック", slug: "chain-block" },
+];
 const MORE = "バンドソー・ボール盤・フライス盤・プレス機・高圧洗浄機・エンジンカッター・測定器・木工機械・エアツール など";
 
 export const Items = () => (
   <section id="kp-items" className="scroll-mt-16 bg-kp-pink py-14 lg:scroll-mt-20">
     <div className={wrap}>
-      <SectionTitle en="ITEMS">こんな機械を買い取っています</SectionTitle>
+      <SectionTitle en="ITEMS">解体・片付けの現場で買い取る機械</SectionTitle>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {ICONS.map((label, i) => (
-          <li key={label} className="rounded-lg bg-white p-3 text-center shadow-[0_2px_6px_rgba(0,0,0,0.1)]">
-            <div className="relative mx-auto aspect-square w-full max-w-[150px]">
-              <Image src={KP_IMAGES.icon(i + 1)} alt="" fill sizes="150px" className="object-contain" />
+        {ICONS.map(({ label, slug }, i) => (
+          <Reveal as="li" key={slug} delay={(i % 4) * 90} className="rounded-lg bg-white p-3 text-center shadow-[0_2px_6px_rgba(0,0,0,0.1)]">
+            <div className="relative mx-auto aspect-square w-full max-w-[150px] transition duration-300 hover:-translate-y-1 hover:rotate-2">
+              <Image src={KP_IMAGES.icon(slug)} alt={`中古${label}のイラスト`} fill sizes="150px" className="object-contain" />
             </div>
             <p className="mt-1 text-sm font-black text-kp-brown md:text-base">{label}</p>
-          </li>
+          </Reveal>
         ))}
       </ul>
       <div className="mt-5 rounded-lg border-4 border-kp-line bg-white p-5">
@@ -238,7 +248,7 @@ export const Heavy = ({ display }: { display: string }) => (
       </h2>
       <div className="grid items-center gap-6 md:grid-cols-[1.1fr_1fr]">
         <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
-          <Image src={KP_IMAGES.truck} alt="ユニック車で機械を積み込むスタッフ" fill sizes="(max-width: 768px) 92vw, 520px" className="object-cover" />
+          <Image src={KP_IMAGES.truck} alt="解体現場から買い取った重い機械を、ユニック車で積み込むスタッフ" fill sizes="(max-width: 768px) 92vw, 520px" className="object-cover" />
         </div>
         <div className="rounded-lg border-4 border-kp-line bg-white p-5">
           <p className={`mb-3 text-lg font-black text-kp-brown md:text-xl ${phrase}`}>
@@ -263,11 +273,11 @@ export const Heavy = ({ display }: { display: string }) => (
 
 /* ───────── 6. Five points ───────── */
 const POINTS = [
-  { icon: Camera, t: "写真を送るだけで、すぐ概算", d: "全体・銘板・置き場所の写真をLINEで。現場を離れずに、買取できるか・金額の目安がわかります。" },
+  { icon: Camera, t: "写真を送るだけで、すぐ概算", d: "全体・銘板・置き場所の写真をLINEで。現場を離れずに、買い取れるかどうかと金額の目安がわかります。" },
   { icon: Truck, t: "重い機械も、ユニック車で引き取り", d: "積み込みは当社スタッフが行います。搬出経路が狭い、2階にあるなどの現場もご相談ください。" },
   { icon: Clock, t: "工期に合わせて、最短翌日", d: "解体の段取りや工期に合わせて、お伺いする日時を調整します。" },
   { icon: Wrench, t: "古い・動かない機械も査定", d: "年式が古い、サビがある、動作確認できない機械も、機種によっては買取できます。" },
-  { icon: Handshake, t: "現場が出るたびに、何度でも", d: "一度きりではなく、現場ごとに相談できる買取先としてお使いください。継続してお取引いただける業者様も歓迎しています。" },
+  { icon: Handshake, t: "現場が出るたびに、何度でも", d: "解体や片付けの仕事が入るたびに、写真を送ってください。1台でも、まとめてでも伺います。続けてご依頼いただく業者様も歓迎です。" },
 ];
 
 export const Points = () => (
@@ -276,7 +286,7 @@ export const Points = () => (
       <SectionTitle en="POINT">業者様に選ばれる5つのポイント</SectionTitle>
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {POINTS.map(({ icon: Icon, t, d }, i) => (
-          <li key={t} className={`relative rounded-lg bg-white p-5 pl-20 shadow-[0_2px_6px_rgba(0,0,0,0.1)] ${i === 4 ? "sm:col-span-2" : ""}`}>
+          <Reveal as="li" key={t} delay={(i % 2) * 120} className={`relative rounded-lg bg-white p-5 pl-20 shadow-[0_2px_6px_rgba(0,0,0,0.1)] ${i === 4 ? "sm:col-span-2" : ""}`}>
             <span className="absolute left-0 top-0 rounded-br-lg rounded-tl-lg bg-kp-red px-2.5 py-1 font-sans text-sm font-extrabold text-white">
               0{i + 1}
             </span>
@@ -285,7 +295,7 @@ export const Points = () => (
             </span>
             <h3 className="mb-1 text-lg font-black text-kp-red">{t}</h3>
             <p className={`text-sm leading-relaxed text-kp-brown md:text-[15px] ${phrase}`}>{d}</p>
-          </li>
+          </Reveal>
         ))}
       </ul>
     </div>
@@ -305,14 +315,14 @@ export const ForWho = () => (
     <div className={wrap}>
       <SectionTitle en="FOR">こんな業者様のお役に立ちます</SectionTitle>
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        {FOR.map(({ icon: Icon, t, d }) => (
-          <li key={t} className="overflow-hidden rounded bg-white shadow-[0_2px_6px_rgba(0,0,0,0.1)]">
+        {FOR.map(({ icon: Icon, t, d }, i) => (
+          <Reveal as="li" key={t} delay={(i % 2) * 120} className="overflow-hidden rounded bg-white shadow-[0_2px_6px_rgba(0,0,0,0.1)]">
             <p className="bg-kp-brown2 px-4 py-2 font-black text-white">{t}</p>
             <div className="flex items-center gap-3 px-4 py-4">
               <Icon className="h-9 w-9 shrink-0 text-kp-red" aria-hidden />
               <p className={`text-[15px] text-kp-brown ${phrase}`}>{d}</p>
             </div>
-          </li>
+          </Reveal>
         ))}
       </ul>
       <div className="mt-5 rounded-lg border-4 border-dashed border-kp-red bg-white p-5 text-center">
@@ -322,7 +332,7 @@ export const ForWho = () => (
           ご提案できます。相見積りでも選ばれやすくなります。
         </p>
       </div>
-      <p className="mt-4 text-center text-[11px] text-kp-brown/70">※ ハディズは機械・工具の買取専門店です。家具・家電・一般ごみの回収は行っておりません。</p>
+      <p className="mt-4 text-center text-[11px] text-kp-brown/70">※ ハディズは機械・工具の買取専門店です。家具・家電・一般ごみの回収はしていません。</p>
     </div>
   </section>
 );
@@ -338,10 +348,10 @@ const STEPS = [
 export const Flow = () => (
   <section id="kp-flow" className="scroll-mt-16 bg-kp-beige py-14 lg:scroll-mt-20">
     <div className={wrap}>
-      <SectionTitle en="FLOW">買取の流れ</SectionTitle>
+      <SectionTitle en="FLOW">機械買取の流れ</SectionTitle>
       <ol className="mx-auto max-w-2xl rounded-lg bg-white p-5 shadow-[0_2px_6px_rgba(0,0,0,0.1)] md:p-8">
         {STEPS.map((s, i) => (
-          <li key={s.t} className="relative flex gap-4 pb-6 last:pb-0">
+          <Reveal as="li" key={s.t} delay={i * 120} className="relative flex gap-4 pb-6 last:pb-0">
             {i < STEPS.length - 1 && <span aria-hidden className="absolute left-5 top-11 h-[calc(100%-2.5rem)] w-0.5 bg-kp-line" />}
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-kp-red font-sans text-lg font-extrabold text-white">
               {i + 1}
@@ -350,25 +360,23 @@ export const Flow = () => (
               <h3 className="text-lg font-black text-kp-red">{s.t}</h3>
               <p className={`text-[15px] leading-relaxed text-kp-brown ${phrase}`}>{s.d}</p>
             </div>
-          </li>
+          </Reveal>
         ))}
       </ol>
     </div>
   </section>
 );
 
-/* ───────── 9. Company ───────── */
-const COMPANY_ROWS = ["会社名", "本社所在地", "会社設立", "古物商登録"];
-
+/* ───────── 9. Service summary and company (same facts as version A) ───────── */
 export const Company = () => (
-  <section className="bg-kp-pink py-14">
+  <section id="kp-summary" className="scroll-mt-16 bg-kp-pink py-14 lg:scroll-mt-20">
     <div className={wrap}>
-      <SectionTitle en="COMPANY">運営会社</SectionTitle>
-      <dl className="mx-auto max-w-2xl divide-y divide-[#C9B59F] rounded-lg bg-white px-5 shadow-[0_2px_6px_rgba(0,0,0,0.1)]">
-        {CompanyProfile.filter((c) => COMPANY_ROWS.includes(c.title)).map((c) => (
-          <div key={c.title} className="grid grid-cols-[6.5rem_1fr] gap-2 py-3 text-[15px] text-kp-brown">
-            <dt className="font-black">{c.title}</dt>
-            <dd>{c.info}</dd>
+      <SectionTitle en="SUMMARY">サービス概要・運営会社</SectionTitle>
+      <dl className="mx-auto max-w-3xl divide-y divide-[#E6D5C3] rounded-lg bg-white px-5 shadow-[0_2px_6px_rgba(0,0,0,0.1)]">
+        {KK_FACTS.map((f) => (
+          <div key={f.term} className="grid gap-1 py-3 text-[15px] text-kp-brown sm:grid-cols-[9.5rem_1fr] sm:gap-3">
+            <dt className="font-black text-kp-red sm:text-kp-brown">{f.term}</dt>
+            <dd className={phrase}>{f.detail}</dd>
           </div>
         ))}
       </dl>
@@ -385,7 +393,7 @@ export const FinalCta = ({ display }: { display: string }) => (
       </h2>
       <div className="mx-auto max-w-3xl rounded-lg bg-white p-5 shadow-[0_2px_6px_rgba(0,0,0,0.1)] md:p-8">
         <p className={`mb-5 text-center text-[15px] font-bold text-kp-brown md:text-lg ${phrase}`}>
-          「この機械に値段はつく？」「来週の解体までに引き取れる？」そんなひと言から大丈夫です。
+          「この機械に値段はつく？」「来週の解体までに引き取れる？」そんなひと言からで構いません。
         </p>
         <TripleButtons id={KP_CTA_IDS.contact} />
       </div>

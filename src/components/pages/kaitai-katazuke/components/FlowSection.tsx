@@ -1,4 +1,5 @@
 import { noBreak } from "../constants";
+import { Reveal } from "../motion";
 
 const STEPS = [
   { title: "写真を送る", body: "LINE・メール・お電話でご連絡ください。機械の全体と銘板の写真があればスムーズです。" },
@@ -12,12 +13,14 @@ export const FlowSection = () => (
     <div className="mx-auto max-w-6xl px-5">
       <p className="mb-2 text-center font-sans text-sm font-semibold italic tracking-[0.2em] text-kk-orange">FLOW</p>
       <h2 className={`mb-10 text-center text-2xl font-black italic tracking-[0.06em] md:text-[2rem] ${noBreak}`}>
-        ご依頼の流れ
+        機械買取の流れ
       </h2>
       <ol className="grid gap-3 md:grid-cols-4 md:gap-0">
         {STEPS.map((s, i) => (
-          <li
+          <Reveal
+            as="li"
             key={s.title}
+            delay={i * 120}
             className={`relative bg-kk-charcoal p-5 md:pr-10 md:[clip-path:polygon(0_0,calc(100%-1.25rem)_0,100%_50%,calc(100%-1.25rem)_100%,0_100%)] ${
               i % 2 ? "md:bg-[#2a2a2a]" : ""
             }`}
@@ -25,11 +28,11 @@ export const FlowSection = () => (
             <span className="font-sans text-4xl font-semibold italic text-kk-orange">0{i + 1}</span>
             <h3 className="mb-2 mt-1 text-lg font-black italic">{s.title}</h3>
             <p className="text-sm leading-relaxed text-white/85 [word-break:auto-phrase]">{s.body}</p>
-          </li>
+          </Reveal>
         ))}
       </ol>
       <p className="mt-5 text-[11px] text-kk-muted md:text-xs">
-        ※ 機械の買取には古物営業法に基づき、身分証明書のご提示をお願いしています。
+        ※ 機械の買取には古物営業法に基づき、身分証明書のご提示をお願いしています。出張費・査定料は0円です。
       </p>
     </div>
   </section>

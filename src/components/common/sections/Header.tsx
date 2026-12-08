@@ -24,11 +24,11 @@ const DesktopNav = memo(function DesktopNav({
 }) {
   return (
     <nav
-      className="hidden lg:flex items-center justify-end h-full w-full gap-8"
+      className="hidden lg:flex items-center justify-end h-full w-full gap-4 xl:gap-8"
       aria-label="Main navigation"
     >
       <ul
-        className={`flex items-center justify-center gap-8 font-bold text-base ${
+        className={`flex items-center justify-center gap-4 font-bold text-sm xl:gap-8 xl:text-base ${
           factoryTheme ? "text-factory-teal" : "text-[#B81122]"
         }`}
       >

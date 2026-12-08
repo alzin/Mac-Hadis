@@ -1,11 +1,12 @@
 import Image from "next/image";
 
 import { KK_IMAGES, cutBoth, noBreak } from "../constants";
+import { Reveal } from "../motion";
 
 const POINTS = [
   {
     title: "写真を送るだけで、すぐ概算",
-    body: "機械の全体、銘板（メーカー・型番）、置かれている場所の写真をLINEで送ってください。現場を離れずに、買取できるか・おおよその金額がわかります。",
+    body: "機械の全体、銘板（メーカー・型番）、置かれている場所の写真をLINEで送ってください。現場を離れずに、買い取れるかどうかと、おおよその金額がわかります。",
     tags: ["LINE", "メール", "電話"],
   },
   {
@@ -20,7 +21,7 @@ const POINTS = [
   },
   {
     title: "現場が出るたびに、何度でも",
-    body: "一度きりの取引ではなく、現場ごとに相談できる買取先としてお使いください。継続してお取引いただける業者様も歓迎しています。",
+    body: "解体や片付けの仕事が入るたびに、写真を送ってください。1台でも、まとめてでも伺います。現場ごとに続けてご依頼いただく業者様も歓迎です。",
     tags: ["1台から", "まとめて", "継続取引"],
   },
 ];
@@ -38,7 +39,7 @@ export const PointsSection = () => (
 
       <ol className="space-y-16">
         {POINTS.map((p, i) => (
-          <li key={p.title} className="relative">
+          <Reveal as="li" key={p.title} className="relative">
             <div
               aria-hidden
               className={`mb-4 flex h-[78px] w-[92px] flex-col items-center bg-kk-orange pt-2 text-kk-ink [clip-path:polygon(0_0,100%_0,50%_100%)] ${
@@ -73,7 +74,7 @@ export const PointsSection = () => (
                 <div className="relative aspect-[16/9] overflow-hidden border-2 border-t-0 border-kk-orange">
                   <Image
                     src={KK_IMAGES.photo}
-                    alt="現場でコンプレッサーの銘板をスマートフォンで撮影する様子"
+                    alt="LINE査定用に、現場でコンプレッサーの銘板をスマートフォンで撮影する様子"
                     fill
                     sizes="(max-width: 640px) 90vw, 576px"
                     className="object-cover"
@@ -88,7 +89,7 @@ export const PointsSection = () => (
                 </ol>
               </div>
             )}
-          </li>
+          </Reveal>
         ))}
       </ol>
     </div>

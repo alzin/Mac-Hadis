@@ -1,6 +1,9 @@
 import { Building2, HardHat, Home, PackageOpen } from "lucide-react";
 
+import Link from "next/link";
+
 import { cutBoth, noBreak } from "../constants";
+import { Reveal } from "../motion";
 
 const TARGETS = [
   {
@@ -16,7 +19,7 @@ const TARGETS = [
   {
     icon: PackageOpen,
     title: "不用品回収・片付け業者様",
-    body: "回収品の中に機械や工具が混ざっていたら、処分に回す前に一度お見せください。",
+    body: "回収品の中に機械や工具が混ざっていたら、処分に回す前に写真を見せてください。",
   },
   {
     icon: Building2,
@@ -33,8 +36,8 @@ export const TargetsSection = () => (
         こんな業者様からのご相談をお待ちしています
       </h2>
       <ul className="grid gap-4 md:grid-cols-2">
-        {TARGETS.map(({ icon: Icon, title, body }) => (
-          <li key={title} className="flex gap-4 bg-kk-black p-5 md:p-6">
+        {TARGETS.map(({ icon: Icon, title, body }, i) => (
+          <Reveal as="li" key={title} delay={(i % 2) * 120} className="flex gap-4 bg-kk-black p-5 md:p-6">
             <span className="flex h-12 w-12 shrink-0 items-center justify-center bg-kk-orange text-kk-ink">
               <Icon className="h-6 w-6" aria-hidden />
             </span>
@@ -42,7 +45,7 @@ export const TargetsSection = () => (
               <h3 className="mb-1.5 text-lg font-black italic">{title}</h3>
               <p className={`text-sm leading-relaxed text-white/85 md:text-[15px] ${noBreak}`}>{body}</p>
             </div>
-          </li>
+          </Reveal>
         ))}
       </ul>
       <div className="mt-8 flex flex-col items-center gap-3 border-2 border-dashed border-kk-orange bg-kk-black/50 px-5 py-6 text-center md:flex-row md:text-left">
@@ -55,7 +58,14 @@ export const TargetsSection = () => (
         </p>
       </div>
       <p className="mt-6 text-center text-[11px] text-kk-muted md:text-xs">
-        ※ ハディズは機械・工具の買取専門店です。家具・家電・一般ごみの回収は行っておりません。
+        ※ ハディズは機械・工具の買取専門店です。家具・家電・一般ごみの回収はしていません。
+      </p>
+      <p className={`mt-3 text-center text-sm text-white/85 ${noBreak}`}>
+        工場や倉庫を丸ごと閉める場合は、
+        <Link href="/factory-service" className="font-bold text-kk-orange underline underline-offset-4">
+          工場整理・閉鎖支援サービス
+        </Link>
+        もご覧ください。
       </p>
     </div>
   </section>
