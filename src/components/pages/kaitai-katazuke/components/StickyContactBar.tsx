@@ -1,28 +1,10 @@
-import { useEffect, useState } from "react";
-
 import { KK_CTA_IDS } from "../constants";
+import { useStickyCta } from "../useStickyCta";
 import { KkCtaButtons } from "./KkCtaButtons";
 
-/** Fixed bottom bar (DESIGN.md sticky-footer-cta). Hidden while the hero or contact buttons are on screen. */
+/** Fixed bottom bar (DESIGN.md sticky-footer-cta). Shown only between the hero buttons and the contact buttons. */
 export const StickyContactBar = () => {
-  const [show, setShow] = useState(false);
-
-  useEffect(() => {
-    const targets = Object.values(KK_CTA_IDS)
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-    if (targets.length === 0) {
-      setShow(true);
-      return;
-    }
-    const visible = new Set<Element>();
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
-      setShow(visible.size === 0);
-    });
-    targets.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+  const show = useStickyCta(KK_CTA_IDS.hero, KK_CTA_IDS.contact);
 
   return (
     <aside
