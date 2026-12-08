@@ -47,7 +47,7 @@ unic-truck-machine-loading.webp, icons/<machine>.webp.
 - Structured data on A: Service (provider, 古物商 credential, areaServed 関東1都6県, BusinessAudience, offer catalog, free assessment offer) and FAQPage. Breadcrumb as before.
 - Images renamed to descriptive filenames. Alt text now says what the photo shows and why it matters to the reader.
 - Copy pass in the humanizer-ja spirit: dropped 「最適な」「だからこそ」「〜ではなく」 and similar template phrasing, kept keywords and legal notes.
-- Motion: `motion.tsx` (Reveal on scroll, CountUp) and Tailwind keyframes (cta-ring, cta-shine, wobble). All motion is off under prefers-reduced-motion. Nothing in the first view fades in, so LCP is unaffected.
+- Motion: `motion.tsx` (Reveal on scroll, CountUp) and Tailwind keyframes (cta-ring, cta-shine, wobble). All motion, including the sticky bars, is off under prefers-reduced-motion. Content is rendered visible on the server; only sections still below the fold are hidden after hydration and then revealed, so pages read fully without JavaScript and LCP is unaffected. B contact buttons use darker gradients for 4.5:1 text contrast.
 - Header nav: gap and font size step down between lg and xl so the extra item fits at 1024px.
 
 ## Round 4: page-styled header, image clarity

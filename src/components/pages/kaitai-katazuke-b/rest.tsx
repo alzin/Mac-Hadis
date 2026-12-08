@@ -45,7 +45,7 @@ export const StickyBar = () => {
     <aside
       aria-label="お問い合わせ"
       aria-hidden={!show}
-      className={`fixed inset-x-0 bottom-0 z-30 border-t-4 border-kp-red bg-white/95 px-3 py-2 shadow-[0_-4px_12px_rgba(0,0,0,0.12)] backdrop-blur transition-all duration-300 ${
+      className={`fixed inset-x-0 bottom-0 z-30 border-t-4 border-kp-red bg-white/95 px-3 py-2 shadow-[0_-4px_12px_rgba(0,0,0,0.12)] backdrop-blur transition-all duration-300 motion-reduce:transition-none ${
         show ? "translate-y-0 opacity-100" : "pointer-events-none invisible translate-y-full opacity-0"
       }`}
     >

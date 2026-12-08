@@ -20,7 +20,7 @@ export const KkCtaButtons = ({
 }) => {
   const lg = size === "lg";
   const side = lg
-    ? "gap-2 px-4 py-3.5 text-base sm:px-6 sm:text-lg"
+    ? "gap-1.5 px-2 py-3.5 text-sm min-[360px]:gap-2 min-[360px]:px-4 min-[360px]:text-base sm:px-6 sm:text-lg"
     : "flex-col gap-0.5 px-2 py-1.5 text-[11px] sm:w-44 sm:flex-row sm:gap-2 sm:px-5 sm:py-2.5 sm:text-base";
 
   return (
@@ -66,7 +66,7 @@ export const KkCtaButtons = ({
         rel="noopener noreferrer"
         className={`inline-flex items-center justify-center whitespace-nowrap bg-[#06C755] font-bold italic text-white transition hover:brightness-110 ${side}`}
       >
-        <MessageCircle className={lg ? "h-6 w-6 shrink-0" : "h-5 w-5 shrink-0"} aria-hidden />
+        <MessageCircle className={lg ? "h-5 w-5 shrink-0 min-[360px]:h-6 min-[360px]:w-6" : "h-5 w-5 shrink-0"} aria-hidden />
         {lg ? "LINEで写真査定" : (
           <span>
             LINE<span className="hidden sm:inline">で査定</span>
@@ -78,7 +78,7 @@ export const KkCtaButtons = ({
         href={ContactDetails.support.href}
         className={`inline-flex items-center justify-center whitespace-nowrap border-2 border-white font-bold italic text-white transition hover:bg-white hover:text-kk-black ${side}`}
       >
-        <Mail className={lg ? "h-6 w-6 shrink-0" : "h-5 w-5 shrink-0"} aria-hidden />
+        <Mail className={lg ? "h-5 w-5 shrink-0 min-[360px]:h-6 min-[360px]:w-6" : "h-5 w-5 shrink-0"} aria-hidden />
         {lg ? "メールで相談" : (
           <span>
             メール<span className="hidden sm:inline">で相談</span>

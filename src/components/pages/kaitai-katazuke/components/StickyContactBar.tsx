@@ -28,7 +28,7 @@ export const StickyContactBar = () => {
     <aside
       aria-label="お問い合わせ"
       aria-hidden={!show}
-      className={`fixed inset-x-0 bottom-0 z-30 border-t-4 border-kk-orange bg-kk-black/95 px-3 py-2.5 backdrop-blur transition-all duration-300 sm:py-3 ${
+      className={`fixed inset-x-0 bottom-0 z-30 border-t-4 border-kk-orange bg-kk-black/95 px-3 py-2.5 backdrop-blur transition-all duration-300 motion-reduce:transition-none sm:py-3 ${
         show ? "translate-y-0 opacity-100" : "pointer-events-none invisible translate-y-full opacity-0"
       }`}
     >

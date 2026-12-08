@@ -21,7 +21,8 @@ export const RecordsSection = () => (
     <div className="mx-auto max-w-6xl px-5">
       <p className="mb-2 text-center font-sans text-sm font-semibold italic tracking-[0.2em] text-kk-orange">ITEMS</p>
       <h2 className={`mb-3 text-center text-2xl font-black italic tracking-[0.06em] md:text-[2rem] ${noBreak}`}>
-        解体・片付けの現場でよく出る機械
+        <span className="inline-block">解体・片付けの現場で</span>
+        <span className="inline-block">よく出る機械</span>
       </h2>
       <p className={`mb-10 text-center text-sm text-kk-muted md:text-base ${noBreak}`}>
         ハディズの買取実績から。メーカーや年式がわからなくても、写真があれば査定できます。
@@ -44,7 +45,7 @@ export const RecordsSection = () => (
               </span>
             </div>
             <div className="px-3 pb-3 pt-2.5">
-              <p className="text-base font-black italic leading-tight sm:text-lg lg:text-xl">{r.label}</p>
+              <p data-jp className="text-sm font-black italic leading-tight min-[400px]:text-base sm:text-lg lg:text-xl">{r.label}</p>
               <p className="mt-1 line-clamp-1 text-[11px] text-kk-muted md:text-xs">{r.title}</p>
             </div>
           </Reveal>

@@ -12,7 +12,7 @@ const wrap = "mx-auto max-w-5xl px-4 md:px-6";
 /* ───────── 1. First view ───────── */
 const BADGES = [
   { icon: Camera, top: "LINEの写真で", big: "すぐ概算" },
-  { icon: Truck, top: "ユニック車で", big: "現場から引取" },
+  { icon: Truck, top: "ユニック車で", big: <><span className="inline-block">現場から</span><span className="inline-block">引取</span></> },
   { icon: Wrench, top: "古い・故障", big: "でもOK" },
 ];
 
@@ -23,21 +23,21 @@ export const Hero = ({ display }: { display: string }) => (
       aria-hidden
       className="absolute left-1/2 top-[40%] h-[260vmax] w-[260vmax] -translate-x-1/2 -translate-y-1/2 bg-[repeating-conic-gradient(from_0deg,rgba(255,255,255,0.55)_0deg_5deg,transparent_5deg_12deg)]"
     />
-    <div className={`${wrap} relative grid items-end gap-2 pt-6 md:grid-cols-[1.25fr_1fr] md:pt-10`}>
+    <div className={`${wrap} relative grid items-end gap-2 pt-6 lg:grid-cols-[1.25fr_1fr] md:pt-10`}>
       <div className="pb-6 md:pb-12">
         <p className="mb-4 inline-flex items-center gap-2 rounded bg-kp-brown px-3 py-1 text-sm font-bold text-white md:text-base">
           <HardHat className="h-4 w-4 text-kp-yellow" aria-hidden />
           解体・片付け業者様向け 機械買取
         </p>
-        <p className="relative mb-3 inline-block rounded-2xl bg-kp-green px-5 py-2 text-base font-black text-white shadow md:text-xl">
-          現場の機械、処分費を払って捨てていませんか？
+        <p data-jp className="relative mb-3 inline-block rounded-2xl bg-kp-green px-4 py-2 text-sm font-black text-white shadow min-[360px]:text-base md:px-5 md:text-xl">
+          現場の機械、<wbr />処分費を払って<wbr />捨てていませんか？
           <span aria-hidden className="absolute -bottom-2 left-10 h-4 w-4 rotate-45 bg-kp-green" />
         </p>
         <h1 className={`${display} mb-4 text-kp-brown`}>
           <span className="mr-2 inline-block -rotate-3 rounded bg-kp-red px-3 py-1 text-[2rem] leading-none text-white motion-safe:animate-wobble md:text-[2.8rem]">
             ちょっと待った!
           </span>
-          <span className="block pt-3 text-[2.4rem] leading-[1.15] md:text-[3.6rem]">
+          <span className="block pt-3 text-[2.1rem] leading-[1.15] min-[360px]:text-[2.4rem] md:text-[3.6rem]">
             現場の処分費、
             <br />
             <span className="text-kp-red">利益</span>に変えます!!
@@ -57,8 +57,8 @@ export const Hero = ({ display }: { display: string }) => (
               <span className="mb-1 flex h-9 w-9 items-center justify-center rounded-full bg-kp-red text-white md:h-11 md:w-11">
                 <Icon className="h-5 w-5 md:h-6 md:w-6" aria-hidden />
               </span>
-              <span className="text-[11px] font-bold text-kp-brown md:text-sm">{top}</span>
-              <span className="text-base font-black leading-tight text-kp-red md:text-2xl">{big}</span>
+              <span data-jp className="text-[11px] font-bold text-kp-brown md:text-sm">{top}</span>
+              <span data-jp className="text-sm font-black leading-tight text-kp-red min-[360px]:text-base md:text-2xl">{big}</span>
             </li>
           ))}
         </ul>
@@ -79,7 +79,11 @@ export const Hero = ({ display }: { display: string }) => (
         </p>
       </div>
     </div>
-    <BandHeading>捨てる前に、現場から写真を1枚送ってください！</BandHeading>
+    <BandHeading>
+      <span className="inline-block">捨てる前に、</span>
+      <span className="inline-block">現場から写真を1枚</span>
+      <span className="inline-block">送ってください！</span>
+    </BandHeading>
     <div className="relative bg-kp-beige py-8">
       <div className={wrap}>
         <TripleButtons id={KP_CTA_IDS.hero} />
@@ -103,7 +107,10 @@ export const Problems = ({ display }: { display: string }) => (
       <h2 className={`${display} mb-8 text-center text-kp-brown`}>
         <span className="inline-block -rotate-3 rounded bg-kp-red px-3 py-1 text-lg text-white md:text-2xl">解体・片付けの現場で</span>
         <span className="mt-3 block text-[1.8rem] leading-snug md:text-[2.8rem]">
-          こんな<span className="text-kp-red">お悩み</span>ありませんか？
+          <span className="inline-block">
+            こんな<span className="text-kp-red">お悩み</span>
+          </span>
+          <span className="inline-block">ありませんか？</span>
         </span>
       </h2>
       <ul className="mx-auto max-w-3xl space-y-2.5">
@@ -135,7 +142,12 @@ export const Compare = () => (
   <section className="bg-kp-beige py-14">
     <div className={wrap}>
       <SectionTitle en="COMPARE">
-        処分すると<span className="text-kp-red">マイナス</span>、売ると<span className="text-kp-red">プラス</span>
+        <span className="inline-block">
+          処分すると<span className="text-kp-red">マイナス</span>、
+        </span>
+        <span className="inline-block">
+          売ると<span className="text-kp-red">プラス</span>
+        </span>
       </SectionTitle>
       <p className={`-mt-4 mb-6 text-center text-[15px] font-bold text-kp-brown ${phrase}`}>同じ1台の機械でも、出し方ひとつで現場の収支が逆になります。</p>
       <div className="grid gap-4 md:grid-cols-2">
@@ -160,7 +172,7 @@ export const Compare = () => (
             {ROWS.map((r) => (
               <div key={r.k} className="grid grid-cols-[7.5rem_1fr] gap-2 py-3 text-[15px]">
                 <dt className="font-bold text-kp-brown">{r.k}</dt>
-                <dd className="font-black text-kp-red">{r.sell}</dd>
+                <dd data-jp className="font-black text-kp-red">{r.sell}</dd>
               </div>
             ))}
           </dl>
@@ -226,7 +238,10 @@ const MORE = "バンドソー・ボール盤・フライス盤・プレス機・
 export const Items = () => (
   <section id="kp-items" className="scroll-mt-16 bg-kp-pink py-14 lg:scroll-mt-20">
     <div className={wrap}>
-      <SectionTitle en="ITEMS">解体・片付けの現場で買い取る機械</SectionTitle>
+      <SectionTitle en="ITEMS">
+        <span className="inline-block">解体・片付けの現場で</span>
+        <span className="inline-block">買い取る機械</span>
+      </SectionTitle>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {ICONS.map(({ label, slug }, i) => (
           <Reveal as="li" key={slug} delay={(i % 4) * 90} className="rounded-lg bg-white p-3 text-center shadow-[0_2px_6px_rgba(0,0,0,0.1)]">
@@ -249,8 +264,11 @@ export const Items = () => (
 export const Heavy = ({ display }: { display: string }) => (
   <section className="bg-kp-beige py-14">
     <div className={wrap}>
-      <h2 className={`${display} mb-6 text-center text-[1.7rem] leading-snug text-kp-brown md:text-[2.6rem]`}>
-        <span className="text-kp-red">重い機械</span>があっても安心！
+      <h2 className={`${display} mb-6 text-center text-[1.5rem] min-[360px]:text-[1.7rem] leading-snug text-kp-brown md:text-[2.6rem]`}>
+        <span className="inline-block">
+          <span className="text-kp-red">重い機械</span>が
+        </span>
+        <span className="inline-block">あっても安心！</span>
       </h2>
       <div className="grid items-center gap-6 md:grid-cols-[1.1fr_1fr]">
         <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
@@ -289,14 +307,17 @@ const POINTS = [
 export const Points = () => (
   <section id="kp-points" className="scroll-mt-16 bg-kp-pink py-14 lg:scroll-mt-20">
     <div className={wrap}>
-      <SectionTitle en="POINT">業者様に選ばれる5つのポイント</SectionTitle>
+      <SectionTitle en="POINT">
+        <span className="inline-block">業者様に選ばれる</span>
+        <span className="inline-block">5つのポイント</span>
+      </SectionTitle>
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {POINTS.map(({ icon: Icon, t, d }, i) => (
-          <Reveal as="li" key={t} delay={(i % 2) * 120} className={`relative rounded-lg bg-white p-5 pl-20 shadow-[0_2px_6px_rgba(0,0,0,0.1)] ${i === 4 ? "sm:col-span-2" : ""}`}>
+          <Reveal as="li" key={t} delay={(i % 2) * 120} className={`relative rounded-lg bg-white p-5 pt-10 shadow-[0_2px_6px_rgba(0,0,0,0.1)] sm:pl-20 sm:pt-5 ${i === 4 ? "sm:col-span-2" : ""}`}>
             <span className="absolute left-0 top-0 rounded-br-lg rounded-tl-lg bg-kp-red px-2.5 py-1 font-sans text-sm font-extrabold text-white">
               0{i + 1}
             </span>
-            <span className="absolute left-5 top-11 flex h-11 w-11 items-center justify-center rounded-full bg-kp-yellow text-kp-red">
+            <span className="absolute right-4 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-kp-yellow text-kp-red sm:left-5 sm:right-auto sm:top-11 sm:h-11 sm:w-11">
               <Icon className="h-6 w-6" aria-hidden />
             </span>
             <h3 className="mb-1 text-lg font-black text-kp-red">{t}</h3>
@@ -319,7 +340,10 @@ const FOR = [
 export const ForWho = () => (
   <section className="bg-kp-pink py-14">
     <div className={wrap}>
-      <SectionTitle en="FOR">こんな業者様のお役に立ちます</SectionTitle>
+      <SectionTitle en="FOR">
+        <span className="inline-block">こんな業者様の</span>
+        <span className="inline-block">お役に立ちます</span>
+      </SectionTitle>
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {FOR.map(({ icon: Icon, t, d }, i) => (
           <Reveal as="li" key={t} delay={(i % 2) * 120} className="overflow-hidden rounded bg-white shadow-[0_2px_6px_rgba(0,0,0,0.1)]">
@@ -380,7 +404,10 @@ export const Flow = () => (
 export const Company = () => (
   <section id="kp-summary" className="scroll-mt-16 bg-kp-pink py-14 lg:scroll-mt-20">
     <div className={wrap}>
-      <SectionTitle en="SUMMARY">サービス概要・運営会社</SectionTitle>
+      <SectionTitle en="SUMMARY">
+        <span className="inline-block">サービス概要・</span>
+        <span className="inline-block">運営会社</span>
+      </SectionTitle>
       <dl className="mx-auto max-w-3xl divide-y divide-[#E6D5C3] rounded-lg bg-white px-5 shadow-[0_2px_6px_rgba(0,0,0,0.1)]">
         {KK_FACTS.map((f) => (
           <div key={f.term} className="grid gap-1 py-3 text-[15px] text-kp-brown sm:grid-cols-[9.5rem_1fr] sm:gap-3">
