@@ -33,7 +33,9 @@ export const TargetsSection = () => (
     <div className="mx-auto max-w-6xl px-5">
       <p className="mb-2 text-center font-sans text-sm font-semibold italic tracking-[0.2em] text-kk-orange">FOR</p>
       <h2 className={`mb-10 text-center text-2xl font-black italic tracking-[0.06em] md:text-[2rem] ${noBreak}`}>
-        こんな業者様からのご相談をお待ちしています
+        <span className="inline-block">こんな業者様からの</span>
+        <span className="inline-block">ご相談を</span>
+        <span className="inline-block">お待ちしています</span>
       </h2>
       <ul className="grid gap-4 md:grid-cols-2">
         {TARGETS.map(({ icon: Icon, title, body }, i) => (

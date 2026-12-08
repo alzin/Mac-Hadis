@@ -35,7 +35,7 @@ export const IntroSection = () => (
         {FACTS.map((f) => (
           <div key={f.label} className="flex flex-col-reverse border-r border-white/15 px-1 py-5 last:border-r-0">
             <dt className="mt-1 text-[11px] text-kk-muted md:text-sm">{f.label}</dt>
-            <dd className="font-sans text-3xl font-semibold italic text-kk-orange md:text-5xl">
+            <dd className="whitespace-nowrap font-sans text-2xl font-semibold italic text-kk-orange min-[360px]:text-3xl md:text-5xl">
               {typeof f.value === "number" ? <CountUp value={f.value} /> : f.value}
               <span className="ml-0.5 font-noto text-sm font-bold not-italic text-white md:text-lg">{f.unit}</span>
             </dd>

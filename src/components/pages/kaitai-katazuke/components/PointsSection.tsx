@@ -31,9 +31,10 @@ export const PointsSection = () => (
     <div className="mx-auto max-w-5xl px-5">
       <p className="mb-2 text-center font-sans text-sm font-semibold italic tracking-[0.2em] text-kk-orange">WHY HADIS</p>
       <h2 className={`mb-14 text-center text-2xl font-black italic tracking-[0.06em] md:text-[2rem] ${noBreak}`}>
-        業者様にハディズが選ばれる
+        <span className="inline-block">業者様に</span>
+        <span className="inline-block">ハディズが選ばれる</span>
         <br className="sm:hidden" />
-        4つのポイント
+        <span className="inline-block">4つのポイント</span>
       </h2>
 
       <ol className="space-y-16">

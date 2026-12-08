@@ -13,7 +13,7 @@ const dela = Dela_Gothic_One({ weight: "400", subsets: ["latin"], display: "swap
 export const Index = () => {
   const display = `${dela.className} font-normal`;
   return (
-    <div className="overflow-x-clip bg-kp-beige font-noto text-kp-brown">
+    <div className="jp-root overflow-x-clip bg-kp-beige font-noto text-kp-brown">
       <Hero display={display} />
       <Problems display={display} />
       <Compare />

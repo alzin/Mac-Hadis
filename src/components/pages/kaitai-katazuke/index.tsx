@@ -19,7 +19,7 @@ import { TargetsSection } from "./components/TargetsSection";
  * Design system: docs/design/kaitai-katazuke/DESIGN.md (designmark xd-17de6e25, Industrial Black Orange).
  */
 export const Index = () => (
-  <div className="overflow-x-clip bg-kk-black font-noto text-white">
+  <div className="jp-root overflow-x-clip bg-kk-black font-noto text-white">
     <HeroSection />
     <PromiseBadges />
     <IntroSection />

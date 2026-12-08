@@ -18,16 +18,16 @@ export const SectionTitle = ({ en, children }: { en?: string; children: ReactNod
   <div className="mb-8 text-center">
     {en && <p className="mb-1 font-sans text-xs font-extrabold tracking-[0.25em] text-kp-red">{en}</p>}
     <h2 className={`flex items-center justify-center gap-3 text-2xl font-black leading-snug tracking-[0.04em] text-kp-brown md:text-[2rem] ${phrase}`}>
-      <span aria-hidden className="h-0.5 w-6 shrink-0 bg-kp-red md:w-12" />
+      <span aria-hidden className="hidden h-0.5 w-6 shrink-0 bg-kp-red sm:block md:w-12" />
       <span>{children}</span>
-      <span aria-hidden className="h-0.5 w-6 shrink-0 bg-kp-red md:w-12" />
+      <span aria-hidden className="hidden h-0.5 w-6 shrink-0 bg-kp-red sm:block md:w-12" />
     </h2>
   </div>
 );
 
 /** DESIGN.md band-heading: full-width red band with white bold text. */
 export const BandHeading = ({ children }: { children: ReactNode }) => (
-  <p className={`relative bg-kp-red px-4 py-3 text-center text-lg font-black text-white md:text-2xl ${phrase}`}>{children}</p>
+  <p data-jp className="relative bg-kp-red px-4 py-3 text-center text-base font-black text-white min-[360px]:text-lg md:text-2xl">{children}</p>
 );
 
 /** Phone / LINE / mail, colour-coded per DESIGN.md (blue web, green LINE, orange phone). Links from ContactDetails.json. */
@@ -76,14 +76,15 @@ export const TripleButtons = ({ id, compact = false }: { id?: string; compact?: 
 /** DESIGN.md cta-triple: white box, slanted-line heading, three coloured buttons. Repeated every few sections. */
 export const CtaBox = ({ id, lead = "「解体・片付けの現場の件で」" }: { id?: string; lead?: string }) => (
   <div className="mx-auto max-w-3xl rounded-lg border border-kp-line bg-white px-4 py-6 shadow-[0_2px_6px_rgba(0,0,0,0.1)] md:px-8">
-    <p className="mb-5 flex items-center justify-center gap-4 text-center text-lg font-black leading-snug text-kp-brown md:text-2xl">
-      <span aria-hidden className="text-3xl font-light text-kp-brown/70">＼</span>
+    <p data-jp className="mb-5 flex items-center justify-center gap-4 text-center text-base font-black leading-snug text-kp-brown min-[360px]:text-lg md:text-2xl">
+      <span aria-hidden className="hidden text-3xl font-light text-kp-brown/70 sm:inline">＼</span>
       <span>
-        <span className="text-kp-red">{lead}</span>と
+        <span className="inline-block text-kp-red">{lead}と</span>
         <br />
-        お気軽にお問い合わせください
+        <span className="inline-block">お気軽に</span>
+        <span className="inline-block">お問い合わせください</span>
       </span>
-      <span aria-hidden className="text-3xl font-light text-kp-brown/70">／</span>
+      <span aria-hidden className="hidden text-3xl font-light text-kp-brown/70 sm:inline">／</span>
     </p>
     <TripleButtons id={id} />
   </div>

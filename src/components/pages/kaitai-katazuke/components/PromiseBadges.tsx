@@ -26,9 +26,9 @@ export const PromiseBadges = () => (
           </span>
           <div>
             <p className="text-sm font-bold text-white/85 md:text-base">{top}</p>
-            <p className="font-black italic leading-none text-white">
-              <span className="text-[2rem] text-kk-orange md:text-[2.6rem]">{big}</span>
-              <span className="ml-1 text-xl md:text-2xl">{unit}</span>
+            <p data-jp className="font-black italic leading-none text-white">
+              <span className="inline-block text-[1.75rem] text-kk-orange min-[360px]:text-[2rem] md:text-[2.6rem]">{big}</span>
+              <span className="ml-1 inline-block text-xl md:text-2xl">{unit}</span>
             </p>
             <p className="mt-1.5 text-xs text-kk-muted md:text-sm">{note}</p>
           </div>

@@ -23,7 +23,7 @@ const SHOTS = [
   {
     n: "3",
     label: "置き場所",
-    hint: "出口までの通り道も",
+    hint: "出口までの道も",
     src: "/images/kaitai-katazuke/photo-guide/3-location.webp",
     alt: "撮影例：機械が置かれた作業場と、出口までの通路が写った写真",
   },

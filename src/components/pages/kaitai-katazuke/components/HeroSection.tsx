@@ -65,7 +65,7 @@ export const HeroSection = () => (
               解体・片付け業者様向け 機械買取
             </span>
           </span>
-          <span className={`block text-[2.15rem] font-black italic leading-[1.25] tracking-wide sm:text-5xl xl:text-[3.4rem] ${noBreak}`}>
+          <span className={`block text-[1.9rem] min-[360px]:text-[2.15rem] font-black italic leading-[1.25] tracking-wide sm:text-5xl xl:text-[3.4rem] ${noBreak}`}>
             現場で出た機械、
             <br />
             処分せずに

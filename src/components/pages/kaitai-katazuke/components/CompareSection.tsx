@@ -58,7 +58,7 @@ export const CompareSection = () => (
             delay={i * 200}
             className={`${b.w} flex min-w-[15rem] items-center gap-3 bg-kk-white py-3 pl-4 pr-10 text-kk-charcoal [clip-path:polygon(0_0,calc(100%-1.75rem)_0,100%_50%,calc(100%-1.75rem)_100%,0_100%)]`}
           >
-            <span className="font-sans text-2xl font-semibold italic text-kk-orange">0{i + 1}</span>
+            <span className="shrink-0 font-sans text-2xl font-semibold italic text-kk-orange">0{i + 1}</span>
             <span className={`text-sm font-bold md:text-base ${noBreak}`}>{b.step}</span>
           </Reveal>
         ))}

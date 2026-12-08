@@ -16,7 +16,7 @@ export const ContactSection = () => (
 
     <div className="mx-auto max-w-4xl px-5 text-center">
       <p className="mb-5 inline-block -skew-x-12 bg-kk-orange px-5 py-1.5 text-kk-ink">
-        <span className="block skew-x-12 text-sm font-black md:text-base">現場からそのまま、写真を送ってください</span>
+        <span data-jp className="block skew-x-12 text-sm font-black md:text-base">現場からそのまま、<wbr />写真を送ってください</span>
       </p>
       <h2
         id="kk-contact-heading"

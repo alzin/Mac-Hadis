@@ -27,7 +27,7 @@ const pick = (model: string, label: string) => {
 };
 
 export const KK_RECORDS = [
-  pick("PDS130SC", "エンジンコンプレッサー"),
+  pick("PDS130SC", "コンプレッサー"),
   pick("SDG25S", "エンジン発電機"),
   pick("EGW150MD", "発電機兼用溶接機"),
   pick("K-008", "ミニショベル"),
