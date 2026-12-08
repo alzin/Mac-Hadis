@@ -11,6 +11,7 @@ import { isFactoryThemePath } from "@/utils/theme";
 import ContactDetails from "@/content/home/ContactDetails.json";
 
 import ContactBtn from "@/components/pages/home/components/ContactBtn";
+import { FactoryCtaButtons } from "@/components/pages/factory-service/components/FactoryCtaButtons";
 
 const DesktopNav = memo(function DesktopNav({
   navItems,
@@ -148,32 +149,36 @@ const Header: React.FC = () => {
             ))}
           </ul>
 
-          <div className="flex flex-col items-start justify-center w-full gap-4">
-            <ContactBtn
-              mobileLabel={ContactDetails.phoneNumber.label}
-              label={ContactDetails.phoneNumber.label}
-              href={ContactDetails.phoneNumber.href}
-              variant={factoryTheme ? "sky" : "red"}
-              className="w-full sm:w-full text-3xl"
-              onClick={toggleMenu}
-            />
-            <ContactBtn
-              mobileLabel={ContactDetails.support.label}
-              label={ContactDetails.support.label}
-              href={ContactDetails.support.href}
-              variant="blue"
-              className="w-full sm:w-full text-xl"
-              onClick={toggleMenu}
-            />
-            <ContactBtn
-              mobileLabel={ContactDetails.line.label}
-              label={ContactDetails.line.label}
-              href={ContactDetails.line.href}
-              variant="green"
-              className="w-full sm:w-full text-xl"
-              onClick={toggleMenu}
-            />
-          </div>
+          {factoryTheme ? (
+            <FactoryCtaButtons tone="light" className="w-full" onClick={toggleMenu} />
+          ) : (
+            <div className="flex flex-col items-start justify-center w-full gap-4">
+              <ContactBtn
+                mobileLabel={ContactDetails.phoneNumber.label}
+                label={ContactDetails.phoneNumber.label}
+                href={ContactDetails.phoneNumber.href}
+                variant="red"
+                className="w-full sm:w-full text-3xl"
+                onClick={toggleMenu}
+              />
+              <ContactBtn
+                mobileLabel={ContactDetails.support.label}
+                label={ContactDetails.support.label}
+                href={ContactDetails.support.href}
+                variant="blue"
+                className="w-full sm:w-full text-xl"
+                onClick={toggleMenu}
+              />
+              <ContactBtn
+                mobileLabel={ContactDetails.line.label}
+                label={ContactDetails.line.label}
+                href={ContactDetails.line.href}
+                variant="green"
+                className="w-full sm:w-full text-xl"
+                onClick={toggleMenu}
+              />
+            </div>
+          )}
         </div>
       </div>
     </header>
