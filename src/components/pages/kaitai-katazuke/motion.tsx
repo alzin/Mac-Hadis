@@ -31,7 +31,9 @@ const useInView = <T extends Element>(margin = "0px 0px -12% 0px") => {
 
 /**
  * Fades and lifts its content in on first scroll into view. Only opacity and transform change,
- * so nothing reflows. Reduced-motion users see the content at once. Use below the first view only.
+ * so nothing reflows. The server renders the content visible, so it reads without JavaScript
+ * (crawlers, AI assistants, failed bundles). After hydration, only elements still below the fold
+ * are hidden and then revealed; anything already on screen, and reduced-motion users, are left alone.
  */
 export const Reveal = ({
   children,
@@ -44,14 +46,34 @@ export const Reveal = ({
   className?: string;
   as?: "div" | "li";
 }) => {
-  const [ref, seen] = useInView<HTMLDivElement & HTMLLIElement>();
-  const style: CSSProperties = delay ? { transitionDelay: `${delay}ms` } : {};
+  const ref = useRef<HTMLDivElement & HTMLLIElement>(null);
+  const [phase, setPhase] = useState<"static" | "hidden" | "shown">("static");
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || reducedMotion() || !("IntersectionObserver" in window)) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    setPhase("hidden");
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setPhase("shown");
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -12% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const style: CSSProperties = delay && phase === "shown" ? { transitionDelay: `${delay}ms` } : {};
   return (
     <Tag
       ref={ref}
       style={style}
-      className={`transition duration-700 ease-out motion-reduce:transition-none ${
-        seen ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+      className={`${phase === "static" ? "" : "transition duration-700 ease-out motion-reduce:transition-none"} ${
+        phase === "hidden" ? "translate-y-6 opacity-0" : ""
       } ${className}`}
     >
       {children}

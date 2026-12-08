@@ -40,7 +40,7 @@ export const TripleButtons = ({ id, compact = false }: { id?: string; compact?: 
       <a
         href={ContactDetails.phoneNumber.href}
         aria-label={`電話で相談する ${ContactDetails.phoneNumber.label}`}
-        className={`${base} bg-gradient-to-b from-[#FF8A2A] to-kp-orange ${compact ? "" : "motion-safe:animate-cta-ring"}`}
+        className={`${base} bg-gradient-to-b from-[#C25400] to-[#B84A00] ${compact ? "" : "motion-safe:animate-cta-ring"}`}
       >
         <Phone className={compact ? "h-5 w-5" : "h-7 w-7"} aria-hidden />
         <span className="flex flex-col items-center leading-tight sm:items-start">
@@ -54,7 +54,7 @@ export const TripleButtons = ({ id, compact = false }: { id?: string; compact?: 
         href={ContactDetails.line.href}
         target="_blank"
         rel="noopener noreferrer"
-        className={`${base} bg-gradient-to-b from-[#1fc021] to-kp-green font-black`}
+        className={`${base} bg-gradient-to-b from-[#08800A] to-[#067A08] font-black`}
       >
         <MessageCircle className={compact ? "h-5 w-5" : "h-7 w-7"} aria-hidden />
         <span className="flex flex-col items-center leading-tight sm:items-start">
@@ -62,7 +62,7 @@ export const TripleButtons = ({ id, compact = false }: { id?: string; compact?: 
           {!compact && <span className="text-xs font-bold">写真を送るだけ</span>}
         </span>
       </a>
-      <a href={ContactDetails.support.href} className={`${base} bg-gradient-to-b from-[#3aa3ea] to-kp-blue font-black`}>
+      <a href={ContactDetails.support.href} className={`${base} bg-gradient-to-b from-[#1673B8] to-[#0F64A3] font-black`}>
         <Mail className={compact ? "h-5 w-5" : "h-7 w-7"} aria-hidden />
         <span className="flex flex-col items-center leading-tight sm:items-start">
           <span className={compact ? "" : "text-xl"}>メール{compact ? "" : "で相談"}</span>
