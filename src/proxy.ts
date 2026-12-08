@@ -42,7 +42,8 @@ function stagingAuth(request: NextRequest) {
     const header = request.headers.get('authorization') || '';
     if (user && password && header.startsWith('Basic ')) {
         try {
-            const decoded = atob(header.slice(6));
+            const bytes = Uint8Array.from(atob(header.slice(6)), (c) => c.charCodeAt(0));
+            const decoded = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
             const separator = decoded.indexOf(':');
             if (
                 separator !== -1 &&
