@@ -31,7 +31,70 @@ async function resolveBlogPath(request: NextRequest) {
     return NextResponse.rewrite(url);
 }
 
+// Staging (the password-protected test site on Vercel) sets SITE_ENV=staging.
+// Production never sets it, so none of this runs there.
+const isStaging = process.env.SITE_ENV === 'staging';
+
+function stagingAuth(request: NextRequest) {
+    const user = process.env.STAGING_BASIC_AUTH_USER;
+    const password = process.env.STAGING_BASIC_AUTH_PASSWORD;
+
+    const header = request.headers.get('authorization') || '';
+    if (user && password && header.startsWith('Basic ')) {
+        try {
+            const bytes = Uint8Array.from(atob(header.slice(6)), (c) => c.charCodeAt(0));
+            const decoded = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+            const separator = decoded.indexOf(':');
+            if (
+                separator !== -1 &&
+                decoded.slice(0, separator) === user &&
+                decoded.slice(separator + 1) === password
+            ) {
+                return undefined; // Signed in.
+            }
+        } catch {
+            // Malformed header: fall through to the login prompt.
+        }
+    }
+
+    // Fails closed: if the credentials are not configured, nobody gets in.
+    return new NextResponse('Authentication required', {
+        status: 401,
+        headers: {
+            'WWW-Authenticate': 'Basic realm="Staging", charset="UTF-8"',
+            'X-Robots-Tag': 'noindex, nofollow',
+        },
+    });
+}
+
 export async function proxy(request: NextRequest) {
+    if (isStaging) {
+        const denied = stagingAuth(request);
+        if (denied) return denied;
+
+        const response = await stagingProxy(request);
+        response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+        return response;
+    }
+
+    // API routes are only matched so staging can protect them.
+    if (request.nextUrl.pathname.startsWith('/api/')) {
+        return NextResponse.next();
+    }
+
+    return productionProxy(request);
+}
+
+// Staging runs on Vercel, which handles HTTPS and hosts itself, so only the
+// blog status handling applies.
+async function stagingProxy(request: NextRequest) {
+    if (request.nextUrl.pathname.startsWith('/api/')) {
+        return NextResponse.next();
+    }
+    return (await resolveBlogPath(request)) ?? NextResponse.next();
+}
+
+async function productionProxy(request: NextRequest) {
     // Use the raw Host header (Reliable on Cloud Run)
     // This handles cases where internal container hostname is "localhost"
     const hostHeader = request.headers.get('host') || '';
@@ -72,5 +135,7 @@ export async function proxy(request: NextRequest) {
 export const config = {
     matcher: [
         '/((?!api|_next/static|_next/image|favicon.ico|robots.txt|sitemap.xml).*)',
+        // Only acted on in staging, see proxy() above.
+        '/api/:path*',
     ],
 };

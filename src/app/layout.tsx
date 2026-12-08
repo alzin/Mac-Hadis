@@ -425,7 +425,10 @@ export default function RootLayout({
         />
 
         {/* GTM loads with afterInteractive strategy by default */}
-        <GoogleTagManager gtmId="GTM-W9W78KMS" />
+        {/* Staging traffic stays out of the production analytics */}
+        {process.env.SITE_ENV !== "staging" && (
+          <GoogleTagManager gtmId="GTM-W9W78KMS" />
+        )}
       </body>
     </html>
   );
