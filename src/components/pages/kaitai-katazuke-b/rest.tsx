@@ -1,6 +1,6 @@
 "use client";
 import { ChevronDown, MessageCircleQuestion } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useStickyCta } from "../kaitai-katazuke/useStickyCta";
 
 import { KK_FAQS } from "../kaitai-katazuke/facts";
 import { KP_CTA_IDS, SectionTitle, TripleButtons } from "./parts";
@@ -28,19 +28,7 @@ export const Faq = () => (
 
 /** Fixed bottom buttons, hidden while the hero or final CTA buttons are on screen. */
 export const StickyBar = () => {
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    const els = Object.values(KP_CTA_IDS)
-      .map((id) => document.getElementById(id))
-      .filter((e): e is HTMLElement => !!e);
-    const seen = new Set<Element>();
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
-      setShow(seen.size === 0);
-    });
-    els.forEach((e) => io.observe(e));
-    return () => io.disconnect();
-  }, []);
+  const show = useStickyCta(KP_CTA_IDS.hero, KP_CTA_IDS.contact);
   return (
     <aside
       aria-label="お問い合わせ"
