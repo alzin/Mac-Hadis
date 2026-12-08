@@ -45,6 +45,15 @@ export const TargetsSection = () => (
           </li>
         ))}
       </ul>
+      <div className="mt-8 flex flex-col items-center gap-3 border-2 border-dashed border-kk-orange bg-kk-black/50 px-5 py-6 text-center md:flex-row md:text-left">
+        <span className="shrink-0 -skew-x-12 bg-kk-orange px-4 py-1 text-sm font-black text-kk-ink">
+          <span className="block skew-x-12">遺品整理・片付け業者様へ</span>
+        </span>
+        <p className={`text-[15px] font-bold leading-relaxed md:text-lg ${noBreak}`}>
+          ご依頼主へのお見積りから、機械の<span className="text-kk-orange">買取額を差し引いて</span>ご提案できます。
+          総額が下がるので、相見積りでも選ばれやすくなります。
+        </p>
+      </div>
       <p className="mt-6 text-center text-[11px] text-kk-muted md:text-xs">
         ※ ハディズは機械・工具の買取専門店です。家具・家電・一般ごみの回収は行っておりません。
       </p>

@@ -19,22 +19,26 @@ export const RecordsSection = () => (
 
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
         {KK_RECORDS.map((r) => (
-          <li key={r.title} className="group bg-kk-charcoal">
-            <div className="relative aspect-square overflow-hidden bg-white">
-              <Image
-                src={r.src}
-                alt={r.title}
-                fill
-                sizes="(max-width: 768px) 45vw, 260px"
-                className="object-contain p-2 transition duration-300 group-hover:scale-105"
-              />
-              <span className="absolute left-0 top-0 bg-kk-orange px-2 py-0.5 text-[11px] font-bold italic text-kk-ink">
-                買取実績
-              </span>
-            </div>
-            <div className="border-t-2 border-kk-orange px-3 py-2.5">
-              <p className="text-sm font-black md:text-base">{r.label}</p>
-              <p className="line-clamp-1 text-[11px] text-kk-muted md:text-xs">{r.title}</p>
+          <li key={r.title} className="group relative aspect-[4/5] overflow-hidden bg-kk-charcoal">
+            <Image
+              src={r.src}
+              alt={r.title}
+              fill
+              sizes="(max-width: 768px) 45vw, 280px"
+              className="object-cover brightness-[0.85] saturate-[0.9] transition duration-500 group-hover:scale-105 group-hover:brightness-100"
+            />
+            {/* Spotlight: dark edges so each machine reads like a product shot on black */}
+            <div
+              aria-hidden
+              className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,transparent_35%,rgba(1,1,1,0.75)_100%)]"
+            />
+            <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-kk-black via-kk-black/80 to-transparent" />
+            <span className="absolute left-0 top-0 bg-kk-orange px-2 py-0.5 text-[11px] font-bold italic text-kk-ink">
+              買取実績
+            </span>
+            <div className="absolute inset-x-0 bottom-0 border-b-4 border-kk-orange px-3 pb-3">
+              <p className="text-base font-black italic leading-tight sm:text-lg lg:text-xl">{r.label}</p>
+              <p className="mt-1 line-clamp-1 text-[11px] text-kk-muted md:text-xs">{r.title}</p>
             </div>
           </li>
         ))}

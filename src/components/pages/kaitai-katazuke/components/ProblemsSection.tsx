@@ -16,13 +16,20 @@ export const ProblemsSection = () => (
     <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 lg:grid-cols-[1.1fr_1fr]">
       <div>
         <p className="mb-2 font-sans text-sm font-semibold italic tracking-[0.2em] text-kk-orange">CHECK</p>
-        <h2 className={`mb-8 text-2xl font-black italic leading-snug tracking-[0.06em] underline decoration-white/60 decoration-1 underline-offset-[10px] md:text-[2rem] ${noBreak}`}>
-          現場で、こんなことありませんか？
+        <h2 className={`mb-9 inline-block -rotate-2 bg-white px-4 py-2 text-2xl font-black leading-snug tracking-[0.04em] text-kk-black shadow-[4px_4px_0_#FF7500] md:text-[2rem] ${noBreak}`}>
+          現場で、こんなこと
+          <br className="sm:hidden" />
+          ありませんか？
         </h2>
         <ul className="space-y-3">
-          {PROBLEMS.map((p) => (
-            <li key={p} className="flex items-start gap-3 border-l-4 border-kk-orange bg-kk-black/40 px-4 py-3.5">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-kk-yellow" aria-hidden />
+          {PROBLEMS.map((p, i) => (
+            <li
+              key={p}
+              className={`flex items-start gap-3 bg-[#f3f1ea] px-4 py-3.5 text-kk-black shadow-[0_2px_0_rgba(0,0,0,0.35)] ${
+                i % 2 ? "rotate-[0.6deg]" : "-rotate-[0.6deg]"
+              }`}
+            >
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#C25400]" aria-hidden />
               <span className={`text-[15px] font-bold leading-relaxed md:text-base ${noBreak}`}>{p}</span>
             </li>
           ))}

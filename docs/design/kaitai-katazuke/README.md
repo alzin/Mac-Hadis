@@ -26,3 +26,16 @@ All service facts come from existing site content (25年以上, 出張費・査�
 
 ## Images
 `public/images/kaitai-katazuke/*.webp`, generated with ChatGPT.
+
+## Round 2 (after reviewing designmark.jp in Chrome)
+Applied: slanted photo collage hero, three promise badges under the hero with a hazard stripe,
+tape-label お悩み heading and items, 買取実績 shown dark with spotlight, and a line for 遺品整理 firms
+about lowering their own client's quote with our 買取額.
+
+## Version B: /kaitai-katazuke-b
+Alternative design for comparison, from designmark **xd-e513164e** (出張買取 pop LP, original
+kaitori-value.com/03shinjuku/), saved as `docs/design/kaitai-katazuke-b/DESIGN.md`. Tokens under `kp`
+in Tailwind. Sunburst first view with a staff cut-out, three promise badges, repeated three-button
+CTA boxes, illustrated item icons, numbered point cards, vertical-line flow, FAQ. `noindex`, not in
+the sitemap, canonical points to /kaitai-katazuke. Extra ChatGPT images: staff.webp (cut-out),
+truck.webp, icons/icon-1..8.webp.

@@ -1,0 +1,341 @@
+import Image from "next/image";
+import { Banknote, Camera, Check, Clock, HardHat, Home, PackageOpen, Building2, Truck, Wrench, XCircle } from "lucide-react";
+
+import CompanyProfile from "@/content/home/CompanyProfile.json";
+import { KK_IMAGES, KK_RECORDS } from "../kaitai-katazuke/constants";
+import { BandHeading, CtaBox, KP_CTA_IDS, KP_IMAGES, SectionTitle, TripleButtons, phrase } from "./parts";
+
+const wrap = "mx-auto max-w-5xl px-4 md:px-6";
+
+/* ───────── 1. First view ───────── */
+const BADGES = [
+  { icon: Truck, top: "出張・査定", big: "0円" },
+  { icon: Banknote, top: "その場で", big: "現金払い" },
+  { icon: Wrench, top: "古い・故障", big: "でもOK" },
+];
+
+export const Hero = ({ display }: { display: string }) => (
+  <section aria-label="解体・片付け業者様向け 出張買取" className="relative overflow-hidden bg-kp-yellow">
+    {/* Sunburst (集中線) */}
+    <div
+      aria-hidden
+      className="absolute left-1/2 top-[40%] h-[260vmax] w-[260vmax] -translate-x-1/2 -translate-y-1/2 bg-[repeating-conic-gradient(from_0deg,rgba(255,255,255,0.55)_0deg_5deg,transparent_5deg_12deg)]"
+    />
+    <div className={`${wrap} relative grid items-end gap-2 pt-6 md:grid-cols-[1.25fr_1fr] md:pt-10`}>
+      <div className="pb-6 md:pb-12">
+        <p className="mb-4 inline-flex items-center gap-2 rounded bg-kp-brown px-3 py-1 text-sm font-bold text-white md:text-base">
+          <HardHat className="h-4 w-4 text-kp-yellow" aria-hidden />
+          解体・片付け業者様 専用の買取窓口
+        </p>
+        <p className="relative mb-3 inline-block rounded-full bg-kp-green px-5 py-2 text-lg font-black text-white shadow md:text-2xl">
+          現場で出た機械、捨てるしかない？
+          <span aria-hidden className="absolute -bottom-2 left-10 h-4 w-4 rotate-45 bg-kp-green" />
+        </p>
+        <h1 className={`${display} mb-4 text-kp-brown`}>
+          <span className="mr-2 inline-block -rotate-3 rounded bg-kp-red px-3 py-1 text-[2rem] leading-none text-white md:text-[2.8rem]">
+            いいえ!
+          </span>
+          <span className="block pt-3 text-[2.6rem] leading-[1.15] md:text-[4rem]">
+            その機械、
+            <br />
+            <span className="text-kp-red">買い取ります</span>!!
+          </span>
+        </h1>
+        <p className={`mb-5 text-base font-black text-kp-brown md:text-xl ${phrase}`}>
+          コンプレッサー・発電機・溶接機・旋盤・小型重機…
+          <br className="hidden md:block" />
+          処分費を払う前に、ハディズへ。
+        </p>
+        <ul className="grid grid-cols-3 gap-2 md:gap-3">
+          {BADGES.map(({ icon: Icon, top, big }) => (
+            <li
+              key={top}
+              className="flex flex-col items-center rounded-lg border-[3px] border-kp-red bg-white px-1 py-2.5 text-center shadow-[0_3px_0_#E22F01] md:py-3"
+            >
+              <span className="mb-1 flex h-9 w-9 items-center justify-center rounded-full bg-kp-red text-white md:h-11 md:w-11">
+                <Icon className="h-5 w-5 md:h-6 md:w-6" aria-hidden />
+              </span>
+              <span className="text-[11px] font-bold text-kp-brown md:text-sm">{top}</span>
+              <span className="text-base font-black leading-tight text-kp-red md:text-2xl">{big}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="relative mx-auto -mb-1 h-[300px] w-[240px] md:h-[520px] md:w-[400px]">
+        <Image
+          src={KP_IMAGES.staff}
+          alt="ハディズのスタッフ"
+          fill
+          priority
+          sizes="(max-width: 768px) 240px, 400px"
+          className="object-contain object-bottom drop-shadow-[0_6px_10px_rgba(73,37,16,0.25)]"
+        />
+      </div>
+    </div>
+    <BandHeading>処分費を払う前に、まずは写真を1枚送ってください！</BandHeading>
+    <div className="relative bg-kp-beige py-8">
+      <div className={wrap}>
+        <TripleButtons id={KP_CTA_IDS.hero} />
+      </div>
+    </div>
+  </section>
+);
+
+/* ───────── 2. Dispose vs sell (no prices invented: shows what each choice leaves you with) ───────── */
+export const Compare = () => (
+  <section className="bg-kp-beige pb-14">
+    <div className={wrap}>
+      <SectionTitle en="COMPARE">
+        処分すると<span className="text-kp-red">マイナス</span>、売ると<span className="text-kp-red">プラス</span>
+      </SectionTitle>
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        {KK_RECORDS.slice(0, 3).map((r) => (
+          <li key={r.title} className="rounded-lg bg-white p-4 text-center shadow-[0_2px_6px_rgba(0,0,0,0.1)]">
+            <div className="relative mx-auto mb-3 h-32 w-32 overflow-hidden rounded-full border-4 border-kp-line">
+              <Image src={r.src} alt={r.title} fill sizes="128px" className="object-cover" />
+            </div>
+            <p className="mb-2 font-black text-kp-brown">{r.label}</p>
+            <p className="mb-1 flex items-center justify-center gap-1 text-sm text-kp-brown/70">
+              <XCircle className="h-4 w-4" aria-hidden />
+              処分すると…運搬費・処分費
+            </p>
+            <p className="mb-2 rounded border-2 border-kp-red px-2 py-1 text-sm font-bold text-kp-red">ハディズなら</p>
+            <p className="text-xl font-black text-kp-red">
+              買取代金<span className="text-base">をお支払い!</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-center text-[11px] text-kp-brown/70">
+        ※ 買取金額は機種・状態・数量により異なります。値段がつかない場合もはっきりお伝えします。
+      </p>
+      <div className="mt-8">
+        <CtaBox />
+      </div>
+    </div>
+  </section>
+);
+
+/* ───────── 3. Why we can buy old machines ───────── */
+const WHY = [
+  "中古機械を専門に扱っているから、古い機械にも値段をつけられる",
+  "ユニック車を持っているから、重い機械もそのまま運び出せる",
+  "創業25年以上、さまざまな業種の機械を見てきた経験がある",
+];
+
+export const Why = ({ display }: { display: string }) => (
+  <section className="bg-kp-pink py-14">
+    <div className={wrap}>
+      <h2 className={`${display} mb-8 text-center text-kp-brown`}>
+        <span className="inline-block -rotate-3 rounded bg-kp-red px-3 py-1 text-xl text-white md:text-3xl">なぜ、</span>
+        <span className="ml-1 inline-block rounded bg-white px-3 py-1 text-[1.9rem] shadow md:text-[3rem]">
+          <span className="text-kp-red">古い機械</span>も
+        </span>
+        <span className="mt-2 block text-[1.9rem] md:text-[3rem]">買い取れるの？</span>
+      </h2>
+      <div className="grid items-center gap-6 md:grid-cols-2">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
+          <Image src={KK_IMAGES.clearing} alt="作業場で機械を確認するスタッフ" fill sizes="(max-width: 768px) 92vw, 480px" className="object-cover" />
+        </div>
+        <ul className="space-y-3">
+          {WHY.map((w) => (
+            <li key={w} className="flex items-start gap-3 rounded bg-kp-red px-4 py-3 text-[15px] font-bold leading-relaxed text-white md:text-base">
+              <Check className="mt-0.5 h-5 w-5 shrink-0 text-kp-yellow" strokeWidth={4} aria-hidden />
+              <span className={phrase}>{w}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+);
+
+/* ───────── 4. Items (illustrated icons + list) ───────── */
+const ICONS = ["コンプレッサー", "発電機", "溶接機", "ミニショベル", "フォークリフト", "旋盤", "電動工具", "チェーンブロック"];
+const MORE = "バンドソー・ボール盤・フライス盤・プレス機・高圧洗浄機・エンジンカッター・測定器・木工機械・エアツール など";
+
+export const Items = () => (
+  <section id="kp-items" className="scroll-mt-16 bg-kp-beige py-14 lg:scroll-mt-20">
+    <div className={wrap}>
+      <SectionTitle en="ITEMS">こんな機械を買い取っています</SectionTitle>
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {ICONS.map((label, i) => (
+          <li key={label} className="rounded-lg bg-white p-3 text-center shadow-[0_2px_6px_rgba(0,0,0,0.1)]">
+            <div className="relative mx-auto aspect-square w-full max-w-[150px]">
+              <Image src={KP_IMAGES.icon(i + 1)} alt="" fill sizes="150px" className="object-contain" />
+            </div>
+            <p className="mt-1 text-sm font-black text-kp-brown md:text-base">{label}</p>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-5 rounded-lg border-4 border-kp-line bg-white p-5">
+        <p className="mb-1 font-black text-kp-red">その他にも、色々OK！</p>
+        <p className={`text-sm leading-relaxed text-kp-brown ${phrase}`}>{MORE}</p>
+      </div>
+    </div>
+  </section>
+);
+
+/* ───────── 5. Heavy machines ───────── */
+export const Heavy = ({ display }: { display: string }) => (
+  <section className="bg-kp-pink py-14">
+    <div className={wrap}>
+      <h2 className={`${display} mb-6 text-center text-[1.7rem] leading-snug text-kp-brown md:text-[2.6rem]`}>
+        <span className="text-kp-red">重い機械</span>があっても安心！
+      </h2>
+      <div className="grid items-center gap-6 md:grid-cols-[1.1fr_1fr]">
+        <div className="relative aspect-[16/10] overflow-hidden rounded-xl">
+          <Image src={KP_IMAGES.truck} alt="ユニック車で機械を積み込むスタッフ" fill sizes="(max-width: 768px) 92vw, 520px" className="object-cover" />
+        </div>
+        <div className="rounded-lg border-4 border-kp-line bg-white p-5">
+          <p className={`mb-3 text-lg font-black text-kp-brown md:text-xl ${phrase}`}>
+            ユニック車でお伺いし、<span className="text-kp-red">積み込みまで当社スタッフ</span>が行います。
+          </p>
+          <ul className="space-y-1.5 text-[15px] text-kp-brown">
+            {["大型・重量のある機械もご相談ください", "搬出経路が狭い・段差がある現場も", "2階に置かれた機械もまずはご相談を"].map((t) => (
+              <li key={t} className="flex items-start gap-2">
+                <Check className="mt-1 h-4 w-4 shrink-0 text-kp-red" strokeWidth={4} aria-hidden />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className="mt-8">
+        <CtaBox lead="「重い機械がある」" />
+      </div>
+    </div>
+  </section>
+);
+
+/* ───────── 6. Five points ───────── */
+const POINTS = [
+  { icon: Camera, t: "写真を送るだけで概算", d: "全体と銘板の写真をLINEで。現場を離れずに金額の目安がわかります。" },
+  { icon: Clock, t: "最短で翌日にお伺い", d: "工期や段取りに合わせて、引き取りの日時を調整します。" },
+  { icon: Wrench, t: "1台・少量でもOK", d: "コンプレッサー1台からご相談ください。まとめての買取も歓迎です。" },
+  { icon: XCircle, t: "査定後のキャンセル無料", d: "金額にご納得いただけなければ、お断りいただいて構いません。" },
+  { icon: Banknote, t: "その場で現金払い", d: "引き取りの当日に、現場でお支払いします。" },
+];
+
+export const Points = () => (
+  <section className="bg-kp-beige py-14">
+    <div className={wrap}>
+      <SectionTitle en="POINT">業者様に選ばれる5つのポイント</SectionTitle>
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {POINTS.map(({ icon: Icon, t, d }, i) => (
+          <li key={t} className={`relative rounded-lg bg-white p-5 pl-20 shadow-[0_2px_6px_rgba(0,0,0,0.1)] ${i === 4 ? "sm:col-span-2" : ""}`}>
+            <span className="absolute left-0 top-0 rounded-br-lg rounded-tl-lg bg-kp-red px-2.5 py-1 font-sans text-sm font-extrabold text-white">
+              0{i + 1}
+            </span>
+            <span className="absolute left-5 top-11 flex h-11 w-11 items-center justify-center rounded-full bg-kp-yellow text-kp-red">
+              <Icon className="h-6 w-6" aria-hidden />
+            </span>
+            <h3 className="mb-1 text-lg font-black text-kp-red">{t}</h3>
+            <p className={`text-sm leading-relaxed text-kp-brown md:text-[15px] ${phrase}`}>{d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+);
+
+/* ───────── 7. Who it's for (brown-tab cards) ───────── */
+const FOR = [
+  { icon: HardHat, t: "解体工事業者様", d: "工場・倉庫・作業場に残された機械や設備" },
+  { icon: Home, t: "遺品整理・生前整理業者様", d: "作業場や車庫の旋盤・溶接機・電動工具" },
+  { icon: PackageOpen, t: "不用品回収・片付け業者様", d: "回収品に混ざった機械や工具" },
+  { icon: Building2, t: "原状回復・内装解体業者様", d: "退去・閉鎖で出たコンプレッサーや工作機械" },
+];
+
+export const ForWho = () => (
+  <section className="bg-kp-pink py-14">
+    <div className={wrap}>
+      <SectionTitle en="FOR">こんな業者様のお役に立ちます</SectionTitle>
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {FOR.map(({ icon: Icon, t, d }) => (
+          <li key={t} className="overflow-hidden rounded bg-white shadow-[0_2px_6px_rgba(0,0,0,0.1)]">
+            <p className="bg-kp-brown2 px-4 py-2 font-black text-white">{t}</p>
+            <div className="flex items-center gap-3 px-4 py-4">
+              <Icon className="h-9 w-9 shrink-0 text-kp-red" aria-hidden />
+              <p className={`text-[15px] text-kp-brown ${phrase}`}>{d}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-5 rounded-lg border-4 border-dashed border-kp-red bg-white p-5 text-center">
+        <p className={`text-[15px] font-black leading-relaxed text-kp-brown md:text-lg ${phrase}`}>
+          遺品整理・片付け業者様は、ご依頼主へのお見積りから
+          <span className="text-kp-red">機械の買取額を差し引いて</span>
+          ご提案できます。相見積りでも選ばれやすくなります。
+        </p>
+      </div>
+      <p className="mt-4 text-center text-[11px] text-kp-brown/70">※ ハディズは機械・工具の買取専門店です。家具・家電・一般ごみの回収は行っておりません。</p>
+    </div>
+  </section>
+);
+
+/* ───────── 8. Flow (vertical line steps) ───────── */
+const STEPS = [
+  { t: "お問い合わせ", d: "LINE・メール・お電話で。機械の全体と銘板の写真があるとスムーズです。" },
+  { t: "概算金額のご連絡", d: "写真をもとに、買取できるかとおおよその金額をお伝えします。" },
+  { t: "出張査定・日程調整", d: "工期に合わせてお伺いし、現物を確認します。出張費・査定料は無料です。" },
+  { t: "引取・お支払い", d: "積み込みは当社スタッフが。お支払いはその場で現金です。身分証明書をご用意ください。" },
+];
+
+export const Flow = () => (
+  <section id="kp-flow" className="scroll-mt-16 bg-kp-beige py-14 lg:scroll-mt-20">
+    <div className={wrap}>
+      <SectionTitle en="FLOW">買取の流れ</SectionTitle>
+      <ol className="mx-auto max-w-2xl rounded-lg bg-white p-5 shadow-[0_2px_6px_rgba(0,0,0,0.1)] md:p-8">
+        {STEPS.map((s, i) => (
+          <li key={s.t} className="relative flex gap-4 pb-6 last:pb-0">
+            {i < STEPS.length - 1 && <span aria-hidden className="absolute left-5 top-11 h-[calc(100%-2.5rem)] w-0.5 bg-kp-line" />}
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-kp-red font-sans text-lg font-extrabold text-white">
+              {i + 1}
+            </span>
+            <div>
+              <h3 className="text-lg font-black text-kp-red">{s.t}</h3>
+              <p className={`text-[15px] leading-relaxed text-kp-brown ${phrase}`}>{s.d}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+);
+
+/* ───────── 9. Company ───────── */
+const ROWS = ["会社名", "本社所在地", "会社設立", "古物商登録"];
+
+export const Company = () => (
+  <section className="bg-kp-pink py-14">
+    <div className={wrap}>
+      <SectionTitle en="COMPANY">運営会社</SectionTitle>
+      <dl className="mx-auto max-w-2xl divide-y divide-[#C9B59F] rounded-lg bg-white px-5 shadow-[0_2px_6px_rgba(0,0,0,0.1)]">
+        {CompanyProfile.filter((c) => ROWS.includes(c.title)).map((c) => (
+          <div key={c.title} className="grid grid-cols-[6.5rem_1fr] gap-2 py-3 text-[15px] text-kp-brown">
+            <dt className="font-black">{c.title}</dt>
+            <dd>{c.info}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+);
+
+/* ───────── 10. Final CTA ───────── */
+export const FinalCta = ({ display }: { display: string }) => (
+  <section id="kp-contact" className="scroll-mt-16 bg-kp-yellow pb-24 pt-12 lg:scroll-mt-20">
+    <div className={wrap}>
+      <h2 className={`${display} mb-6 text-center text-[1.9rem] leading-snug text-kp-brown md:text-[3rem]`}>
+        <span className="text-kp-red">無料査定</span>はこちら！
+      </h2>
+      <div className="mx-auto max-w-3xl rounded-lg bg-white p-5 shadow-[0_2px_6px_rgba(0,0,0,0.1)] md:p-8">
+        <p className={`mb-5 text-center text-[15px] font-bold text-kp-brown md:text-lg ${phrase}`}>
+          「この機械に値段はつく？」「来週の解体までに引き取れる？」そんなひと言から大丈夫です。
+        </p>
+        <TripleButtons id={KP_CTA_IDS.contact} />
+      </div>
+    </div>
+  </section>
+);

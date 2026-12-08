@@ -33,6 +33,19 @@ export default {
           yellow: '#FDE501',
           muted: '#9D9D9D',    // small text on black (AA-corrected)
         },
+        // /kaitai-katazuke-b tokens, from docs/design/kaitai-katazuke-b/DESIGN.md (designmark xd-e513164e)
+        kp: {
+          red: '#E22F01',      // primary (AA-corrected): bands, checks, numbers
+          beige: '#F4EEE2',
+          pink: '#FFDAD1',
+          brown: '#492510',    // headings and body
+          brown2: '#6B3420',   // card tab headings
+          yellow: '#FEF283',   // first view only
+          line: '#FFB8A6',     // salmon frames
+          green: '#01A403',    // LINE
+          blue: '#1E8FD8',     // mail / web
+          orange: '#FD730C',   // phone
+        },
       },
       textShadow: {
         red: "-2px -2px 0 #4AC061, 2px -2px 0 #4AC061, -2px 2px 0 #4AC061, 2px 2px 0 #4AC061",
