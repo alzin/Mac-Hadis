@@ -14,17 +14,28 @@ const SIDE_SM =
  *
  * - "lg": hero + contact section (phone gets its own row on mobile)
  * - "sm": sticky bottom bar (one compact row at every width)
+ *
+ * tone "light" is for white backgrounds (the mobile menu): the outlined mail
+ * button turns teal there instead of white.
  */
 export const FactoryCtaButtons = ({
   size = "lg",
   id,
   className = "",
+  tone = "dark",
+  onClick,
 }: {
   size?: "lg" | "sm";
   id?: string;
   className?: string;
+  tone?: "dark" | "light";
+  onClick?: () => void;
 }) => {
   const lg = size === "lg";
+  const mailTone =
+    tone === "light"
+      ? "border-factory-teal bg-white text-factory-teal hover:bg-factory-teal hover:text-white"
+      : "border-white bg-white/5 text-white backdrop-blur-sm hover:bg-white hover:text-factory-teal";
 
   return (
     <div
@@ -37,6 +48,7 @@ export const FactoryCtaButtons = ({
     >
       <a
         href={ContactDetails.phoneNumber.href}
+        onClick={onClick}
         aria-label={`電話で相談する ${ContactDetails.phoneNumber.label}`}
         className={`inline-flex items-center justify-center rounded-xl bg-factory-yellow text-factory-teal shadow-lg transition hover:-translate-y-0.5 hover:brightness-105 ${
           lg ? "col-span-2 gap-3 px-6 py-3.5" : "gap-2 px-3 py-2.5 sm:px-6"
@@ -57,6 +69,7 @@ export const FactoryCtaButtons = ({
 
       <a
         href={ContactDetails.line.href}
+        onClick={onClick}
         target="_blank"
         rel="noopener noreferrer"
         className={`inline-flex items-center justify-center whitespace-nowrap rounded-xl bg-[#06C755] font-bold text-white shadow-lg transition hover:-translate-y-0.5 hover:brightness-105 ${
@@ -75,7 +88,8 @@ export const FactoryCtaButtons = ({
 
       <a
         href={ContactDetails.support.href}
-        className={`inline-flex items-center justify-center whitespace-nowrap rounded-xl border-2 border-white bg-white/5 font-bold text-white backdrop-blur-sm transition hover:bg-white hover:text-factory-teal ${
+        onClick={onClick}
+        className={`inline-flex items-center justify-center whitespace-nowrap rounded-xl border-2 font-bold transition ${mailTone} ${
           lg ? SIDE_LG : SIDE_SM
         }`}
       >
