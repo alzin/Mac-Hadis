@@ -20,6 +20,19 @@ export default {
           yellow: '#FFD166',  // callouts / timeline
           sky50: '#E6F6FD',   // light panel background
         },
+        // /kaitai-katazuke tokens, from docs/design/kaitai-katazuke/DESIGN.md (designmark xd-17de6e25)
+        kk: {
+          orange: '#FF7500',   // primary: bands, triangles, labels
+          cta: '#FD7401',      // main CTA
+          ink: '#191A1D',      // text on orange
+          black: '#010101',    // main dark ground
+          charcoal: '#343434', // point sections
+          white: '#FDFEFD',    // conclusion ground
+          surface: '#F2F2F2',
+          red: '#EC0302',      // number badges only (AA-corrected)
+          yellow: '#FDE501',
+          muted: '#9D9D9D',    // small text on black (AA-corrected)
+        },
       },
       textShadow: {
         red: "-2px -2px 0 #4AC061, 2px -2px 0 #4AC061, -2px 2px 0 #4AC061, 2px 2px 0 #4AC061",
