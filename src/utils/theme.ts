@@ -1,3 +1,15 @@
+/**
+ * Landing pages that restyle the shared header, mobile drawer and footer to match their own design.
+ * Every other page uses the default brand red.
+ */
+export type SiteTheme = "default" | "factory" | "kaitai" | "kaitaiPop";
+
+export const getSiteTheme = (pathname: string | null): SiteTheme => {
+  if (pathname?.startsWith("/factory-service")) return "factory";
+  if (pathname?.startsWith("/kaitai-katazuke-b")) return "kaitaiPop";
+  if (pathname?.startsWith("/kaitai-katazuke")) return "kaitai";
+  return "default";
+};
+
 /** Pages that use the teal "factory" theme in the shared header/footer instead of the brand red. */
-export const isFactoryThemePath = (pathname: string | null) =>
-  !!pathname?.startsWith("/factory-service");
+export const isFactoryThemePath = (pathname: string | null) => getSiteTheme(pathname) === "factory";
