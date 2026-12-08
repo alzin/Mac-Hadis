@@ -49,5 +49,6 @@ claude.md
 # local tooling / working files
 /.claude/*
 !/.claude/settings.json
+!/.claude/skills/
 /.playwright-mcp/
 /work/
