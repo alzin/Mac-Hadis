@@ -39,13 +39,26 @@ export const KK_RECORDS = [
 ].filter((r): r is NonNullable<typeof r> => r !== null);
 
 /**
- * Version C says every payment method is accepted, not only cash on the spot.
+ * Version C's own wording for a few shared facts: every payment method is accepted, every kind of
+ * machine is assessed, and the visit date follows the customer's schedule.
  * Only this page changes; A, B and the shared facts keep their wording.
  */
 const PAYMENT = "現金・お振込など、ご希望の方法でお支払いします";
-export const KC_FACTS = KK_FACTS.map((f) =>
-  f.term === "お支払い" ? { ...f, detail: `${PAYMENT}（身分証明書の確認が必要です）` } : f,
-);
-export const KC_FAQS = KK_FAQS.map((f) =>
-  f.q.startsWith("お支払いは") ? { ...f, a: `${PAYMENT}。古物営業法により、身分証明書の確認が必要です。` } : f,
-);
+const FACT_DETAIL: Record<string, (detail: string) => string> = {
+  "買い取る機械": (d) => d.replace("古い機械、動かない機械も査定します", "メーカー・種類を問わず査定します"),
+  "引き取り": (d) => d.replace("最短で翌日", "日程はご都合に合わせて調整します"),
+  "お支払い": () => `${PAYMENT}（身分証明書の確認が必要です）`,
+};
+export const KC_FACTS = KK_FACTS.map((f) => (FACT_DETAIL[f.term] ? { ...f, detail: FACT_DETAIL[f.term](f.detail) } : f));
+
+export const KC_FAQS = KK_FAQS.map((f) => {
+  if (f.q.startsWith("お支払いは")) return { ...f, a: `${PAYMENT}。古物営業法により、身分証明書の確認が必要です。` };
+  if (f.q.startsWith("古い機械や動かない機械"))
+    return {
+      q: "どんな機械でも買い取ってもらえますか？",
+      a: "メーカーや種類、年式を問わず査定します。まずは写真をお送りください。値段がつかない場合も、はっきりお伝えします。",
+    };
+  if (f.q.startsWith("解体の工期に合わせて"))
+    return { ...f, a: "ご希望の日程をお知らせください。工期や段取り、ご都合に合わせて柔軟に調整します。" };
+  return f;
+});

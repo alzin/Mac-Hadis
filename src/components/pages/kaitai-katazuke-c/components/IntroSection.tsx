@@ -4,7 +4,7 @@ import { CountUp, Reveal } from "../../kaitai-katazuke/motion";
 const FACTS = [
   { value: 25, unit: "年以上", label: "機械買取の実績" },
   { value: 0, unit: "円", label: "出張費・査定料" },
-  { value: "最短", unit: "翌日", label: "現場へ伺います" },
+  { value: "日程", unit: "調整OK", label: "ご都合に合わせて伺います" },
 ];
 
 /** DESIGN.md「導入」: black ground, a thin and wide display heading, long white copy. */

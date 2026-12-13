@@ -51,7 +51,7 @@ export const CompareSection = () => (
         {[
           { step: "LINEで写真を送る", w: "w-[46%]" },
           { step: "概算金額をご連絡", w: "w-[68%]" },
-          { step: "最短翌日に現場で引取・お支払い", w: "w-full" },
+          { step: "ご都合のよい日に現場で引取・お支払い", w: "w-full" },
         ].map((b, i) => (
           <Reveal
             key={b.step}
