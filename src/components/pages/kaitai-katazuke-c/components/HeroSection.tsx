@@ -9,7 +9,7 @@ const Collage = () => (
     <div className="relative col-span-2 overflow-hidden [clip-path:polygon(8%_0,100%_0,100%_100%,0_100%)]">
       <Image
         src={KK_IMAGES.hero}
-        alt="解体現場から買い取った中古コンプレッサーを、ユニック車で積み込む作業"
+        alt="ハディズのユニック車で、作業場から買い取った機械を引き取る様子"
         fill
         priority
         fetchPriority="high"
@@ -20,7 +20,7 @@ const Collage = () => (
     <div className="relative overflow-hidden [clip-path:polygon(0_0,100%_0,92%_100%,0_100%)]">
       <Image
         src={KK_IMAGES.clearing}
-        alt="遺品整理・片付けの現場で、作業場の旋盤を査定するスタッフ"
+        alt="古い家屋の物置から、買い取った機械をクレーンで吊り出す様子"
         fill
         sizes="(max-width: 1024px) 50vw, 28vw"
         className="object-cover"
@@ -32,7 +32,7 @@ const Collage = () => (
     <div className="relative overflow-hidden [clip-path:polygon(8%_0,100%_0,100%_100%,0_100%)]">
       <Image
         src={KK_IMAGES.photo}
-        alt="機械の銘板をスマートフォンで撮影し、LINEで写真査定に送る様子"
+        alt="写真査定に使う、機械の型番表示のアップ"
         fill
         sizes="(max-width: 1024px) 50vw, 28vw"
         className="object-cover"
@@ -50,7 +50,7 @@ const PhoneStrip = () => (
     <div className="relative overflow-hidden [clip-path:polygon(0_0,100%_0,92%_100%,0_100%)]">
       <Image
         src={KK_IMAGES.clearing}
-        alt="遺品整理・片付けの現場で、作業場の旋盤を査定するスタッフ"
+        alt="古い家屋の物置から、買い取った機械をクレーンで吊り出す様子"
         fill
         sizes="50vw"
         className="object-cover"
@@ -62,7 +62,7 @@ const PhoneStrip = () => (
     <div className="relative overflow-hidden [clip-path:polygon(8%_0,100%_0,100%_100%,0_100%)]">
       <Image
         src={KK_IMAGES.photo}
-        alt="機械の銘板をスマートフォンで撮影し、LINEで写真査定に送る様子"
+        alt="写真査定に使う、機械の型番表示のアップ"
         fill
         sizes="50vw"
         className="object-cover"

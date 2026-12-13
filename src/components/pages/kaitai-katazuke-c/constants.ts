@@ -1,11 +1,12 @@
 import PurchaseResults from "@/content/home/PurchaseResults.json";
 import { KK_FACTS, KK_FAQS } from "../kaitai-katazuke/facts";
 
-// AI-generated (ChatGPT) scenes. The hero keeps its action on the right so the copy can sit on the left.
+// Real photos from Hadis's own purchase reports (blog posts), not AI scenes.
 export const KK_IMAGES = {
-  hero: "/images/kaitai-katazuke/demolition-site-machine-pickup.webp",
-  clearing: "/images/kaitai-katazuke/estate-clearing-lathe-check.webp",
-  photo: "/images/kaitai-katazuke/nameplate-photo-line-assessment.webp",
+  hero: "/images/kaitai-katazuke-c/unic-truck-pickup-old-workshop.webp",
+  clearing: "/images/kaitai-katazuke-c/old-house-shed-crane-lift.webp",
+  photo: "/images/kaitai-katazuke-c/model-label-closeup.webp",
+  check: "/images/kaitai-katazuke-c/cluttered-workshop-machine.webp",
 } as const;
 
 /** Elements that already show the phone / LINE / mail buttons. The sticky bar hides while they are on screen. */
