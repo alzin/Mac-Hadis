@@ -56,3 +56,10 @@ unic-truck-machine-loading.webp, icons/<machine>.webp.
 - Purchase records show the whole machine on a light panel (object-contain) instead of a dark, cropped portrait.
 - "LINEで送るのは、この3枚だけ" guide (PhotoGuide.tsx, images in photo-guide/) replaces the single photo with three captions; also added to B's flow.
 - B hero: a 「写真を送るだけ！」 bubble ties the staff member's phone to the offer.
+
+## Version C: /kaitai-katazuke-c
+Version A's copy and section order (hero, three promises, intro, problems, compare, four points, records,
+targets, flow, conclusion, summary, FAQ, contact) in version B's design: sunburst first view, beige and pink
+grounds, red bands and badges, Dela Gothic One headings, colour-coded triple buttons, white cards.
+Components in `src/components/pages/kaitai-katazuke-c/`; section ids reuse B's `kp-*` names, so the shared
+header (theme `kaitaiPop`), menu and sticky bar work as on B. `noindex`, not in the sitemap, canonical points to A.
