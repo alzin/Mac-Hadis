@@ -57,7 +57,7 @@ const FACT_DETAIL: Record<string, (detail: string) => string> = {
 };
 export const KC_FACTS = KK_FACTS.map((f) => (FACT_DETAIL[f.term] ? { ...f, detail: FACT_DETAIL[f.term](f.detail) } : f));
 
-export const KC_FAQS = KK_FAQS.map((f) => {
+export const KC_FAQS = KK_FAQS.filter((f) => !f.q.startsWith("遺品整理のお見積り")).map((f) => {
   if (f.q.startsWith("お支払いは")) return { ...f, a: `${PAYMENT}。古物営業法により、身分証明書の確認が必要です。` };
   if (f.q.startsWith("古い機械や動かない機械"))
     return {
