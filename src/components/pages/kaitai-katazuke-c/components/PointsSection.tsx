@@ -4,7 +4,7 @@ import { Reveal } from "../../kaitai-katazuke/motion";
 
 const POINTS = [
   {
-    title: "写真を送るだけで、すぐ概算",
+    title: "写真を送るだけで、すぐお見積もり",
     body: "機械の全体、銘板（メーカー・型番）、置かれている場所の写真をLINEで送ってください。現場を離れずに、買い取れるかどうかと、おおよその金額がわかります。",
     tags: ["LINE", "メール", "電話"],
   },

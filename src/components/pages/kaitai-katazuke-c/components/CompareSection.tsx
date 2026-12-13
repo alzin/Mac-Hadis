@@ -50,7 +50,7 @@ export const CompareSection = () => (
         <p className="mb-4 text-center text-lg font-bold italic md:text-xl">写真を送ってから、引き取りまで</p>
         {[
           { step: "LINEで写真を送る", w: "w-[46%]" },
-          { step: "概算金額をご連絡", w: "w-[68%]" },
+          { step: "お見積もりをご連絡", w: "w-[68%]" },
           { step: "ご都合のよい日に現場で引取・お支払い", w: "w-full" },
         ].map((b, i) => (
           <Reveal

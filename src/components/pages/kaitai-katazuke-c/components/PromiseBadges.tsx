@@ -5,7 +5,7 @@ import { Reveal } from "../../kaitai-katazuke/motion";
 const BADGES = [
   { icon: Truck, top: "出張費・査定料", big: "0", unit: "円" },
   { icon: Banknote, top: "お支払い方法は", big: "すべて", unit: "OK" },
-  { icon: Wrench, top: "メーカー・種類を問わず", big: "どんな機械も", unit: "OK" },
+  { icon: Wrench, top: "メーカー・種類を問わず", big: "全機種", unit: "OK" },
 ];
 
 /** Three big promises right under the hero (pattern from the 出張買取 LPs studied). */

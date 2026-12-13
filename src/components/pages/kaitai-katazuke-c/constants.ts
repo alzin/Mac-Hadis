@@ -40,7 +40,8 @@ export const KK_RECORDS = [
 
 /**
  * Version C's own wording for a few shared facts: every payment method is accepted, every kind of
- * machine is assessed, and the visit date follows the customer's schedule.
+ * machine is assessed, the visit date follows the customer's schedule, and 概算 reads お見積もり
+ * (the word the production pages use).
  * Only this page changes; A, B and the shared facts keep their wording.
  */
 const PAYMENT = "現金・お振込など、ご希望の方法でお支払いします";
@@ -48,6 +49,7 @@ const FACT_DETAIL: Record<string, (detail: string) => string> = {
   "買い取る機械": (d) => d.replace("古い機械、動かない機械も査定します", "メーカー・種類を問わず査定します"),
   "引き取り": (d) => d.replace("最短で翌日", "日程はご都合に合わせて調整します"),
   "お支払い": () => `${PAYMENT}（身分証明書の確認が必要です）`,
+  "査定の方法": (d) => d.replace("概算をお伝えします", "お見積もりをお伝えします"),
 };
 export const KC_FACTS = KK_FACTS.map((f) => (FACT_DETAIL[f.term] ? { ...f, detail: FACT_DETAIL[f.term](f.detail) } : f));
 
@@ -60,5 +62,5 @@ export const KC_FAQS = KK_FAQS.map((f) => {
     };
   if (f.q.startsWith("解体の工期に合わせて"))
     return { ...f, a: "ご希望の日程をお知らせください。工期や段取り、ご都合に合わせて柔軟に調整します。" };
-  return f;
+  return { ...f, a: f.a.replace("概算をお出しできます", "お見積もりをお出しできます").replace("写真で概算をお伝えします", "写真でお見積もりをお伝えします") };
 });
