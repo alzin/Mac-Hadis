@@ -3,9 +3,9 @@ import { Banknote, Truck, Wrench } from "lucide-react";
 import { Reveal } from "../../kaitai-katazuke/motion";
 
 const BADGES = [
-  { icon: Truck, top: "出張費・査定料", big: "0", unit: "円", note: "ユニック車で現場へ" },
-  { icon: Banknote, top: "お支払いは", big: "その場で", unit: "現金", note: "引取当日に精算" },
-  { icon: Wrench, top: "古い・動かない", big: "機械も", unit: "OK", note: "付属品なしでも査定" },
+  { icon: Truck, top: "出張費・査定料", big: "0", unit: "円" },
+  { icon: Banknote, top: "お支払いは", big: "その場で", unit: "現金" },
+  { icon: Wrench, top: "古い・動かない", big: "機械も", unit: "OK" },
 ];
 
 /** Three big promises right under the hero (pattern from the 出張買取 LPs studied). */
@@ -14,7 +14,7 @@ export const PromiseBadges = () => (
     {/* Hazard stripe */}
     <div aria-hidden className="h-3 bg-[repeating-linear-gradient(-45deg,#FEF283_0_14px,#E22F01_14px_28px)]" />
     <ul className="mx-auto -mt-px grid max-w-6xl gap-3 px-5 pt-10 sm:grid-cols-3 md:gap-5">
-      {BADGES.map(({ icon: Icon, top, big, unit, note }, i) => (
+      {BADGES.map(({ icon: Icon, top, big, unit }, i) => (
         <Reveal
           as="li"
           key={top}
@@ -30,7 +30,6 @@ export const PromiseBadges = () => (
               <span className="inline-block text-[1.75rem] text-kp-red min-[360px]:text-[2rem] md:text-[2.6rem]">{big}</span>
               <span className="ml-1 inline-block text-xl md:text-2xl">{unit}</span>
             </p>
-            <p className="mt-1.5 text-xs text-kp-brown/70 md:text-sm">{note}</p>
           </div>
         </Reveal>
       ))}
