@@ -36,6 +36,10 @@ export const KK_RECORDS = [
   pick("TSL-DELUXE", "旋盤"),
   pick("CB18FA3", "バンドソー"),
   pick("K770", "エンジンカッター"),
+  pick("PC28UU-3", "油圧ショベル"),
+  pick("YD-350KR2", "半自動溶接機"),
+  pick("EU39NA", "タイヤチェンジャー"),
+  pick("NHEE2.8TA", "電動巻上機"),
 ].filter((r): r is NonNullable<typeof r> => r !== null);
 
 /**
