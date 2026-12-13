@@ -34,7 +34,7 @@ export const ContactSection = () => (
 
       <p className="mt-6 inline-flex items-center gap-1.5 text-sm text-kp-brown/85 md:text-base">
         <Clock className="h-4 w-4 text-kp-red" aria-hidden />
-        営業時間：10:00〜18:00
+        営業時間：9:00〜18:00
       </p>
     </div>
   </section>

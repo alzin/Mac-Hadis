@@ -13,7 +13,7 @@ export const KK_COMPANY = {
   founded: company("会社設立"),
   license: company("古物商登録"),
   phone: ContactDetails.phoneNumber.label,
-  hours: "10:00〜18:00",
+  hours: "9:00〜18:00",
 };
 
 export const KK_AREA = ["東京都", "埼玉県", "神奈川県", "千葉県", "茨城県", "栃木県", "群馬県"];
