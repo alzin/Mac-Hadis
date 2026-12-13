@@ -1,4 +1,4 @@
-import { KK_FACTS } from "../../kaitai-katazuke/facts";
+import { KC_FACTS as KK_FACTS } from "../constants";
 import { noBreak } from "../constants";
 
 /**

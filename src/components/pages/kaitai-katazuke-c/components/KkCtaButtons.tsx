@@ -76,7 +76,7 @@ export const KkCtaButtons = ({
 
       <a
         href={ContactDetails.support.href}
-        className={`inline-flex items-center justify-center whitespace-nowrap border-2 border-kp-brown font-bold italic text-kp-brown transition hover:bg-kp-brown hover:text-kp-brown ${side}`}
+        className={`inline-flex items-center justify-center whitespace-nowrap border-2 border-kp-brown font-bold italic text-kp-brown transition hover:bg-kp-brown hover:text-white ${side}`}
       >
         <Mail className={lg ? "h-5 w-5 shrink-0 min-[360px]:h-6 min-[360px]:w-6" : "h-5 w-5 shrink-0"} aria-hidden />
         {lg ? "メールで相談" : (

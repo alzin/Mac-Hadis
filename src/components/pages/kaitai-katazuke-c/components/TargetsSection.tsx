@@ -24,7 +24,7 @@ const TARGETS = [
   {
     icon: Building2,
     title: "原状回復・内装解体業者様",
-    body: "テナント退去や事業所の閉鎖で出たコンプレッサー、作業台、工作機械など。",
+    body: "テナント退去や事業所の閉鎖で出たコンプレッサー、自動車整備機械、工作機械など。",
   },
 ];
 
@@ -50,15 +50,6 @@ export const TargetsSection = () => (
           </Reveal>
         ))}
       </ul>
-      <div className="mt-8 flex flex-col items-center gap-3 border-2 border-dashed border-kp-red bg-kp-beige/50 px-5 py-6 text-center md:flex-row md:text-left">
-        <span className="shrink-0 -skew-x-12 bg-kp-red px-4 py-1 text-sm font-black text-white">
-          <span className="block skew-x-12">遺品整理・片付け業者様へ</span>
-        </span>
-        <p className={`text-[15px] font-bold leading-relaxed md:text-lg ${noBreak}`}>
-          ご依頼主へのお見積りから、機械の<span className="text-kp-red">買取額を差し引いて</span>ご提案できます。
-          総額が下がるので、相見積りでも選ばれやすくなります。
-        </p>
-      </div>
       <p className="mt-6 text-center text-[11px] text-kp-brown/70 md:text-xs">
         ※ ハディズは機械・工具の買取専門店です。家具・家電・一般ごみの回収はしていません。
       </p>

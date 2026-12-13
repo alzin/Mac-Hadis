@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { AlertTriangle } from "lucide-react";
 
 import { KK_IMAGES, cutTop, noBreak } from "../constants";
 import { Reveal } from "../../kaitai-katazuke/motion";
@@ -32,7 +31,6 @@ export const ProblemsSection = () => (
                 i % 2 ? "rotate-[0.6deg]" : "-rotate-[0.6deg]"
               }`}
             >
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-kp-red" aria-hidden />
               <span className={`text-[15px] font-bold leading-relaxed md:text-base ${noBreak}`}>{p}</span>
             </Reveal>
           ))}

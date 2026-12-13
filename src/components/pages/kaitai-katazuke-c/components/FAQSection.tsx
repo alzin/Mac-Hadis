@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
 
-import { KK_FAQS } from "../../kaitai-katazuke/facts";
+import { KC_FAQS as KK_FAQS } from "../constants";
 
 export const FAQSection = () => {
   const [open, setOpen] = useState<number | null>(0);
