@@ -3,28 +3,28 @@ import { MessageCircle } from "lucide-react";
 
 /**
  * "Which 3 photos to send": one picture per photo, so the reader sees exactly what to shoot.
- * Tiles are crops of this page's own scenes (photo-guide/), cut to the part that matters.
+ * Tiles are real photos from Hadis's purchase reports, cropped to the part that matters.
  */
 const SHOTS = [
   {
     n: "1",
     label: "機械の全体",
     hint: "正面から1枚",
-    src: "/images/kaitai-katazuke/photo-guide/1-whole-machine.webp",
-    alt: "撮影例：発電機の全体が写った写真",
+    src: "/images/kaitai-katazuke-c/photo-guide/1-whole-machine.webp",
+    alt: "撮影例：旋盤の全体を正面から写した写真",
   },
   {
     n: "2",
     label: "銘板（型番）",
     hint: "型番のプレート",
-    src: "/images/kaitai-katazuke/photo-guide/2-nameplate.webp",
-    alt: "撮影例：型番と製造番号が書かれた銘板に寄った写真",
+    src: "/images/kaitai-katazuke-c/photo-guide/2-nameplate.webp",
+    alt: "撮影例：メーカーと型番が書かれた銘板に寄った写真",
   },
   {
     n: "3",
     label: "置き場所",
     hint: "出口までの道も",
-    src: "/images/kaitai-katazuke/photo-guide/3-location.webp",
+    src: "/images/kaitai-katazuke-c/photo-guide/3-location.webp",
     alt: "撮影例：機械が置かれた作業場と、出口までの通路が写った写真",
   },
 ];

@@ -46,8 +46,8 @@ export const ProblemsSection = () => (
       <figure className="relative">
         <div className="relative aspect-[4/3] overflow-hidden border-2 border-kp-red">
           <Image
-            src={KK_IMAGES.clearing}
-            alt="片付け現場に残された旋盤の銘板を確認し、買取査定をするスタッフ"
+            src={KK_IMAGES.check}
+            alt="物が積まれた古い作業場に残された機械"
             fill
             sizes="(max-width: 1024px) 90vw, 45vw"
             className="object-cover"
