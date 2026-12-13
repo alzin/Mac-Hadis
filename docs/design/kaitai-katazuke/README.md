@@ -58,9 +58,9 @@ unic-truck-machine-loading.webp, icons/<machine>.webp.
 - B hero: a 「写真を送るだけ！」 bubble ties the staff member's phone to the offer.
 
 ## Version C: /kaitai-katazuke-c
-Version B's page as is (copy, sections, text sizes, layout, CTA boxes, staff cut-out), recoloured with
-version A's palette (`kk` tokens): black and charcoal grounds instead of beige and pink, dark cards,
-orange instead of red with ink text on orange, an orange sunburst on black in the first view.
-Components in `src/components/pages/kaitai-katazuke-c/` start as copies of B's. Section ids use A's `kk-*`
-names, so the shared header, drawer and footer run in A's `kaitai` theme. `noindex`, not in the sitemap,
-canonical points to A.
+Version A's page as is (copy, sections, text sizes, layout, slanted cuts, italic type), recoloured with
+version B's palette (`kp` tokens): yellow first view, beige and pink grounds instead of black and charcoal,
+red instead of orange with white text on red, brown text, B's LINE green. Components in
+`src/components/pages/kaitai-katazuke-c/` start as copies of A's (motion, facts and useStickyCta are shared).
+The shared header, drawer and footer use the `kaitaiC` theme: A's shapes in B's colours. `noindex`,
+not in the sitemap, canonical points to A.

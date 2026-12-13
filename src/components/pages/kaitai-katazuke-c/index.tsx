@@ -1,34 +1,39 @@
-import { Dela_Gothic_One } from "next/font/google";
-
-import { Company, Compare, FinalCta, Flow, ForWho, Heavy, Hero, Items, Points, Problems, Why } from "./sections";
-import { Faq, StickyBar } from "./rest";
-
-// Display face from version B's DESIGN.md (xd-e513164e). Loaded only on this page.
-const dela = Dela_Gothic_One({ weight: "400", subsets: ["latin"], display: "swap", preload: false });
+'use client'
+import { CompareSection } from "./components/CompareSection";
+import { ConclusionSection } from "./components/ConclusionSection";
+import { ContactSection } from "./components/ContactSection";
+import { FAQSection } from "./components/FAQSection";
+import { FlowSection } from "./components/FlowSection";
+import { HeroSection } from "./components/HeroSection";
+import { IntroSection } from "./components/IntroSection";
+import { PointsSection } from "./components/PointsSection";
+import { PromiseBadges } from "./components/PromiseBadges";
+import { ProblemsSection } from "./components/ProblemsSection";
+import { RecordsSection } from "./components/RecordsSection";
+import { ServiceSummarySection } from "./components/ServiceSummarySection";
+import { StickyContactBar } from "./components/StickyContactBar";
+import { TargetsSection } from "./components/TargetsSection";
 
 /**
- * 解体業者・片付け業者様向け 機械買取 — version C.
- * Version B's page (content, sizes, layout) with version A's colours: black and charcoal grounds,
- * orange accents, ink text on orange (docs/design/kaitai-katazuke/DESIGN.md, `kk` tokens).
- * Section ids use A's kk-* names, so the shared header in A's theme scrolls to them.
+ * 解体業者・片付け業者向け 機械買取ページ — version C.
+ * Version A's page (copy, sizes, layout, shapes) recoloured with version B's palette (`kp` tokens:
+ * yellow first view, beige and pink grounds, red accents, brown text). Components start as copies of A's.
  */
-export const Index = () => {
-  const display = `${dela.className} font-normal`;
-  return (
-    <div className="jp-root overflow-x-clip bg-kk-black font-noto text-white">
-      <Hero display={display} />
-      <Problems display={display} />
-      <Compare />
-      <ForWho />
-      <Why display={display} />
-      <Items />
-      <Heavy display={display} />
-      <Points />
-      <Flow />
-      <Company />
-      <Faq />
-      <FinalCta display={display} />
-      <StickyBar />
-    </div>
-  );
-};
+export const Index = () => (
+  <div className="jp-root overflow-x-clip bg-kp-beige font-noto text-kp-brown">
+    <HeroSection />
+    <PromiseBadges />
+    <IntroSection />
+    <ProblemsSection />
+    <CompareSection />
+    <PointsSection />
+    <RecordsSection />
+    <TargetsSection />
+    <FlowSection />
+    <ConclusionSection />
+    <ServiceSummarySection />
+    <FAQSection />
+    <ContactSection />
+    <StickyContactBar />
+  </div>
+);
