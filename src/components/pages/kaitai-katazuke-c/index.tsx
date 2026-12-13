@@ -1,35 +1,33 @@
 import { Dela_Gothic_One } from "next/font/google";
 
-import { StickyBar } from "../kaitai-katazuke-b/rest";
-import { Compare, Hero, Intro, Points, Problems, Promises } from "./top";
-import { Conclusion, Contact, Faq, Flow, Records, Summary, Targets } from "./bottom";
+import { Company, Compare, FinalCta, Flow, ForWho, Heavy, Hero, Items, Points, Problems, Why } from "./sections";
+import { Faq, StickyBar } from "./rest";
 
 // Display face from version B's DESIGN.md (xd-e513164e). Loaded only on this page.
 const dela = Dela_Gothic_One({ weight: "400", subsets: ["latin"], display: "swap", preload: false });
 
 /**
  * 解体業者・片付け業者様向け 機械買取 — version C.
- * Content and section order of version A (/kaitai-katazuke), drawn in version B's design
- * (docs/design/kaitai-katazuke-b/DESIGN.md, designmark xd-e513164e, `kp` tokens).
- * Section ids reuse B's kp-* names, so the shared header menu and sticky bar work unchanged.
+ * Version B's page (content, sizes, layout) with version A's colours: black and charcoal grounds,
+ * orange accents, ink text on orange (docs/design/kaitai-katazuke/DESIGN.md, `kk` tokens).
+ * Section ids use A's kk-* names, so the shared header in A's theme scrolls to them.
  */
 export const Index = () => {
   const display = `${dela.className} font-normal`;
   return (
-    <div className="jp-root overflow-x-clip bg-kp-beige font-noto text-kp-brown">
+    <div className="jp-root overflow-x-clip bg-kk-black font-noto text-white">
       <Hero display={display} />
-      <Promises />
-      <Intro display={display} />
       <Problems display={display} />
       <Compare />
+      <ForWho />
+      <Why display={display} />
+      <Items />
+      <Heavy display={display} />
       <Points />
-      <Records />
-      <Targets />
       <Flow />
-      <Conclusion display={display} />
-      <Summary />
+      <Company />
       <Faq />
-      <Contact display={display} />
+      <FinalCta display={display} />
       <StickyBar />
     </div>
   );

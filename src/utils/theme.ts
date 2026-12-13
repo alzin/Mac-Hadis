@@ -6,8 +6,7 @@ export type SiteTheme = "default" | "factory" | "kaitai" | "kaitaiPop";
 
 export const getSiteTheme = (pathname: string | null): SiteTheme => {
   if (pathname?.startsWith("/factory-service")) return "factory";
-  // Version C carries A's content in B's design, so it uses B's header, drawer and footer.
-  if (pathname?.startsWith("/kaitai-katazuke-b") || pathname?.startsWith("/kaitai-katazuke-c")) return "kaitaiPop";
+  if (pathname?.startsWith("/kaitai-katazuke-b")) return "kaitaiPop";
   if (pathname?.startsWith("/kaitai-katazuke")) return "kaitai";
   return "default";
 };
