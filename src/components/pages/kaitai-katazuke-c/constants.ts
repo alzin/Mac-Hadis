@@ -1,4 +1,5 @@
 import PurchaseResults from "@/content/home/PurchaseResults.json";
+import { KK_FACTS, KK_FAQS } from "../kaitai-katazuke/facts";
 
 // AI-generated (ChatGPT) scenes. The hero keeps its action on the right so the copy can sit on the left.
 export const KK_IMAGES = {
@@ -36,3 +37,15 @@ export const KK_RECORDS = [
   pick("CB18FA3", "バンドソー"),
   pick("K770", "エンジンカッター"),
 ].filter((r): r is NonNullable<typeof r> => r !== null);
+
+/**
+ * Version C says every payment method is accepted, not only cash on the spot.
+ * Only this page changes; A, B and the shared facts keep their wording.
+ */
+const PAYMENT = "現金・お振込など、ご希望の方法でお支払いします";
+export const KC_FACTS = KK_FACTS.map((f) =>
+  f.term === "お支払い" ? { ...f, detail: `${PAYMENT}（身分証明書の確認が必要です）` } : f,
+);
+export const KC_FAQS = KK_FAQS.map((f) =>
+  f.q.startsWith("お支払いは") ? { ...f, a: `${PAYMENT}。古物営業法により、身分証明書の確認が必要です。` } : f,
+);

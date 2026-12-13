@@ -4,7 +4,7 @@ import { Reveal } from "../../kaitai-katazuke/motion";
 
 const BADGES = [
   { icon: Truck, top: "出張費・査定料", big: "0", unit: "円" },
-  { icon: Banknote, top: "お支払いは", big: "その場で", unit: "現金" },
+  { icon: Banknote, top: "お支払い方法は", big: "すべて", unit: "OK" },
   { icon: Wrench, top: "古い・動かない", big: "機械も", unit: "OK" },
 ];
 
