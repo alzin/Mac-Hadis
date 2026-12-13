@@ -58,6 +58,7 @@ import product57 from './自動車整備機械/サンドブラスト機.json';
 import product58 from './自動車整備機械/門型クレーン.json';
 import product59 from './工作機械・精密加工機械/研削盤。研磨機.json';
 import product60 from './金属加工機械・板金機械/スリッター.json';
+import product61 from './住宅工事機械工具・木工機械/エアレス塗装機.json';
 
 
 const products = [
@@ -120,7 +121,8 @@ const products = [
   product57,
   product58,
   product59,
-  product60
+  product60,
+  product61
 ]
 
 export default products
