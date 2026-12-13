@@ -14,6 +14,7 @@ import ContactBtn from "@/components/pages/home/components/ContactBtn";
 import { FactoryCtaButtons } from "@/components/pages/factory-service/components/FactoryCtaButtons";
 import { KkCtaButtons } from "@/components/pages/kaitai-katazuke/components/KkCtaButtons";
 import { TripleButtons } from "@/components/pages/kaitai-katazuke-b/parts";
+import { KkCtaButtons as KcCtaButtons } from "@/components/pages/kaitai-katazuke-c/components/KkCtaButtons";
 
 /** Header colours per page theme. "default" and "factory" are unchanged from before. */
 const STYLES: Record<
@@ -57,6 +58,16 @@ const STYLES: Record<
     burger: "text-kp-red",
     drawer: "bg-kp-beige",
     drawerList: "text-kp-brown !gap-3 [&>li]:w-full [&>li]:rounded [&>li]:bg-white [&>li]:px-4 [&>li]:py-3 [&>li]:shadow-[0_2px_6px_rgba(0,0,0,0.08)]",
+  },
+  // /kaitai-katazuke-c: version A's header shapes (square, italic) in version B's colours
+  kaitaiC: {
+    header: "bg-white border-b-[3px] border-kp-red",
+    nav: "text-kp-brown italic",
+    link: "underline-offset-8 decoration-kp-red decoration-[3px] hover:underline hover:text-kp-red",
+    btn: "bg-kp-red text-white italic hover:brightness-110",
+    burger: "text-kp-red",
+    drawer: "bg-kp-beige",
+    drawerList: "text-kp-brown italic divide-y divide-kp-brown/15 [&>li]:w-full [&>li]:pt-4 !gap-4",
   },
 };
 
@@ -102,7 +113,7 @@ const DesktopNav = memo(function DesktopNav({
             <span className="whitespace-nowrap">{item.label}</span>
             {theme === "factory" ? (
               <CircleArrowRight size={20} className="text-factory-yellow" aria-hidden />
-            ) : theme === "kaitai" || theme === "kaitaiPop" ? (
+            ) : theme === "kaitai" || theme === "kaitaiPop" || theme === "kaitaiC" ? (
               <CircleArrowRight size={20} aria-hidden />
             ) : (
               <Image
@@ -191,6 +202,10 @@ const Header: React.FC = () => {
           ) : theme === "kaitai" ? (
             <div onClick={toggleMenu}>
               <KkCtaButtons />
+            </div>
+          ) : theme === "kaitaiC" ? (
+            <div onClick={toggleMenu}>
+              <KcCtaButtons />
             </div>
           ) : theme === "kaitaiPop" ? (
             <div onClick={toggleMenu}>

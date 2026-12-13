@@ -46,7 +46,7 @@ const KAITAI_POP_NAV_ITEMS: INavItem[] = [
 export const resolveNavItems = (pathname: string): INavItem[] => {
   const theme = getSiteTheme(pathname);
   if (theme === "factory") return FACTORY_NAV_ITEMS;
-  if (theme === "kaitai") return KAITAI_NAV_ITEMS;
+  if (theme === "kaitai" || theme === "kaitaiC") return KAITAI_NAV_ITEMS;
   if (theme === "kaitaiPop") return KAITAI_POP_NAV_ITEMS;
 
   const isBlogPage = pathname.startsWith("/blogs/");
@@ -61,7 +61,7 @@ export const resolveNavItems = (pathname: string): INavItem[] => {
 export const resolveNavButtons = (pathname: string): INavItem[] => {
   const theme = getSiteTheme(pathname);
   if (theme === "factory") return FACTORY_NAV_BUTTONS;
-  if (theme === "kaitai") return [{ id: "k1", label: "無料査定・お問い合わせ", href: "#kk-contact" }];
+  if (theme === "kaitai" || theme === "kaitaiC") return [{ id: "k1", label: "無料査定・お問い合わせ", href: "#kk-contact" }];
   if (theme === "kaitaiPop") return [{ id: "p1", label: "無料査定はこちら", href: "#kp-contact" }];
   return navbarLinksData.navbarBtns;
 };

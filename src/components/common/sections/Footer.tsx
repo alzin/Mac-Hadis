@@ -13,7 +13,7 @@ const Footer: React.FC = () => {
   const navButtons = resolveNavButtons(pathname);
   const theme = getSiteTheme(pathname);
   const factoryTheme = theme === "factory";
-  const linkColor = { default: "text-[#B81122]", factory: "text-factory-teal", kaitai: "text-kk-charcoal", kaitaiPop: "text-kp-brown" }[theme];
+  const linkColor = { default: "text-[#B81122]", factory: "text-factory-teal", kaitai: "text-kk-charcoal", kaitaiPop: "text-kp-brown", kaitaiC: "text-kp-brown" }[theme];
 
   return (
     <footer className="mb-32 xl:mb-20" aria-label="Website Footer">
