@@ -47,7 +47,7 @@ export const TripleButtons = ({ id, compact = false }: { id?: string; compact?: 
           <span className={`font-sans font-extrabold tracking-wide ${compact ? "whitespace-nowrap text-sm sm:text-lg" : "whitespace-nowrap text-2xl sm:text-xl lg:text-2xl"}`}>
             {ContactDetails.phoneNumber.label}
           </span>
-          {!compact && <span className="text-xs font-bold">通話無料　10:00〜18:00</span>}
+          {!compact && <span className="text-xs font-bold">通話無料　9:00〜18:00</span>}
         </span>
       </a>
       <a
