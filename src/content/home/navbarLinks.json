@@ -6,6 +6,11 @@
       "href": "/factory-service"
     },
     {
+      "id": "7",
+      "label": "解体・片付け業者様",
+      "href": "/kaitai-katazuke"
+    },
+    {
       "id": "2",
       "label": "選ばれる理由",
       "href": "/#why-choose"

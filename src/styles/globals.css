@@ -70,3 +70,21 @@ html:focus-within {
     background: linear-gradient(90deg, #b81122 0%, #c93f4f 100%);
   }
 }
+
+/*
+ * Japanese line breaking for headings and short labels on the /kaitai-katazuke pages
+ * (root .jp-root; labels opt in with data-jp). Chrome and Edge break at phrase boundaries
+ * (auto-phrase). Safari and Firefox don't support that, so they keep words whole (keep-all:
+ * breaks only at punctuation, spaces, <wbr> and between inline-block phrases) and break
+ * anywhere only if a run can't fit. Body text keeps the browser's normal breaking, which
+ * already follows Japanese line-start rules.
+ */
+.jp-root :is(h1, h2, h3, [data-jp]) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+@supports (word-break: auto-phrase) {
+  .jp-root :is(h1, h2, h3, [data-jp]) {
+    word-break: auto-phrase;
+  }
+}
