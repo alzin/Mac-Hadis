@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ClampedText } from "../components/ClampedText";
 
 interface IPurchaseRecordsCardProps {
   image: string;
@@ -45,7 +46,11 @@ export const PurchaseRecordsCard = ({ image, title }: IPurchaseRecordsCardProps)
       </div>
       <div className="flex-1 bg-[#FBF1F2] px-3 pb-3 pt-2.5">
         <p className="text-[15px] font-black italic leading-tight text-[#111111] lg:text-xl">{name}</p>
-        {subtitle && <p className="mt-1 line-clamp-1 text-[11px] text-[#4F4537] lg:text-xs">{subtitle}</p>}
+        {subtitle && (
+          <div className="mt-1">
+            <ClampedText text={subtitle} className="line-clamp-2 text-[11px] leading-snug text-[#4F4537] lg:text-xs" />
+          </div>
+        )}
       </div>
     </div>
   );
