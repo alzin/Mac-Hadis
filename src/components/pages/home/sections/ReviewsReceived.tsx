@@ -20,7 +20,7 @@ const ReviewsReceived: React.FC = () => {
         <span className="text-[#D51A16]">口コミ</span>
       </h2>
 
-      <div className="flex items-center justify-center flex-col md:flex-row gap-4 lg:gap-8 max-w-[1120px] mx-auto text-left">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-8 max-w-[1120px] mx-auto text-left">
         {ReviewsReceivedData.map((item) => (
           <PurchaseResultsCard key={item.id} data={item} />
         ))}
