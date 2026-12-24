@@ -1,5 +1,6 @@
 import { appraisalSubtitle, buybackTitle } from "@/utils/seo";
 import Image from "next/image";
+import KeepTogether from "@/components/common/KeepTogether";
 
 interface IProductHeroProps {
   productTitle: string;
@@ -34,7 +35,7 @@ const ProductHero = ({ productTitle, category, seoSubtitle }: IProductHeroProps)
           ))}
         </h1>
         <p className="text-[24px] leading-[36px] lg:text-[48px] lg:leading-[1.5] font-semibold text-left lg:text-center">
-          {subtitle}
+          <KeepTogether text={subtitle} phrases={["ハディズへ"]} />
         </p>
 
         <div className="flex w-full items-start xl:items-center justify-center gap-2 flex-col lg:flex-row text-white flex-wrap">
