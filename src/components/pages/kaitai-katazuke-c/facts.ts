@@ -2,7 +2,7 @@ import CompanyProfile from "@/content/home/CompanyProfile.json";
 import ContactDetails from "@/content/home/ContactDetails.json";
 
 /**
- * Plain facts about this service, shared by both page versions and the structured data.
+ * Plain facts about this service, shared by the page sections (via constants.ts) and the structured data.
  * Written so a search engine or an AI assistant can quote any line on its own.
  */
 const company = (title: string) => CompanyProfile.find((c) => c.title === title)?.info ?? "";

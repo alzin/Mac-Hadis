@@ -4,7 +4,7 @@ import { ChevronRight } from "lucide-react";
 
 import { KK_RECORDS, noBreak } from "../constants";
 import { KkCtaButtons } from "./KkCtaButtons";
-import { Reveal } from "../../kaitai-katazuke/motion";
+import { Reveal } from "../motion";
 
 const ALSO = ["プレス機", "ボール盤", "フライス盤", "チェーンブロック", "高圧洗浄機", "エアツール・電動工具", "測定器", "木工機械"];
 

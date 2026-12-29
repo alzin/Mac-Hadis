@@ -1,5 +1,5 @@
 import PurchaseResults from "@/content/home/PurchaseResults.json";
-import { KK_FACTS, KK_FAQS } from "../kaitai-katazuke/facts";
+import { KK_FACTS, KK_FAQS } from "./facts";
 
 // Real photos from Hadis's own purchase reports (blog posts), not AI scenes.
 export const KK_IMAGES = {
@@ -44,10 +44,9 @@ export const KK_RECORDS = [
 ].filter((r): r is NonNullable<typeof r> => r !== null);
 
 /**
- * Version C's own wording for a few shared facts: every payment method is accepted, every kind of
+ * The page's wording for a few of the facts and FAQs in facts.ts: every payment method is accepted, every kind of
  * machine is assessed (working or not), and the visit date follows the customer's schedule.
- * The shared FAQs say お見積もり (the word the production pages use); newer copy says 概算の金額.
- * Only this page changes; A, B and the shared facts keep their wording.
+ * Those FAQs say お見積もり (the word the production pages use); newer copy says 概算の金額.
  */
 const PAYMENT = "現金・お振込など、ご希望の方法でお支払いします";
 const FACT_DETAIL: Record<string, (detail: string) => string> = {
@@ -58,7 +57,7 @@ const FACT_DETAIL: Record<string, (detail: string) => string> = {
 };
 export const KC_FACTS = KK_FACTS.map((f) => (FACT_DETAIL[f.term] ? { ...f, detail: FACT_DETAIL[f.term](f.detail) } : f));
 
-/** Questions only this page asks, shown first. */
+/** Questions shown first. */
 const KC_TOP_FAQS = [
   {
     q: "動かない・壊れている機械でも売れますか？",

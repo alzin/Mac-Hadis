@@ -2,7 +2,7 @@ import Image from "next/image";
 
 import { KK_IMAGES, cutTop, noBreak } from "../constants";
 import { KkCtaButtons } from "./KkCtaButtons";
-import { Reveal } from "../../kaitai-katazuke/motion";
+import { Reveal } from "../motion";
 
 const PROBLEMS = [
   "残置物の機械が、鉄屑なのか売れるのかわからない",

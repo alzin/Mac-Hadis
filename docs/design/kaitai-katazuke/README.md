@@ -71,3 +71,9 @@ not in the sitemap, canonical points to A.
 - Phone and LINE clicks push `tel_click` / `line_click` with `position` (hero, check, items, contact, sticky, header) to the GTM data layer (`tracking.ts`). The GA4 and Google Ads tags must be added in GTM.
 - The PC QR code is drawn from the LINE link in ContactDetails.json.
 - Waiting on ハディズ: 当日中 cutoff and weekend replies, LINE hours, founding year (1998 / 1999 / 2002 on the site), the LP form (and `form_submit`), public URL (canonical, og:url, noindex, sitemap, structured data).
+
+### Versions A and B removed (2026-12-29)
+C is the only 解体・片付け page now, still at /kaitai-katazuke-c until the public URL is decided. The code, images
+and tokens only A or B used are gone (see git history), so the sections above about them are a record of how C came about.
+facts.ts, motion.tsx, useStickyCta.ts and schema.tsx moved into `src/components/pages/kaitai-katazuke-c/`, and C now
+carries the Service, FAQPage and Breadcrumb structured data. The menu and home page link to C.

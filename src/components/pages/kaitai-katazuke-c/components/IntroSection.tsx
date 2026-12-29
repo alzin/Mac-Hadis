@@ -1,5 +1,5 @@
 import { noBreak } from "../constants";
-import { CountUp, Reveal } from "../../kaitai-katazuke/motion";
+import { CountUp, Reveal } from "../motion";
 
 const FACTS = [
   { value: 25, unit: "年以上", label: "機械買取の実績" },

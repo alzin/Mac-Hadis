@@ -1,5 +1,5 @@
 import { noBreak } from "../constants";
-import { Reveal } from "../../kaitai-katazuke/motion";
+import { Reveal } from "../motion";
 
 const STEPS = [
   { title: "写真を送る", body: "LINE・メール・お電話でご連絡ください。機械の全体と銘板の写真があればスムーズです。" },

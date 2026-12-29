@@ -27,7 +27,7 @@ export const splitRecordTitle = (title: string) => {
   return { name, subtitle };
 };
 
-/** 買取実績 card: red tag on the photo, bold machine name, listing title below (same idea as /kaitai-katazuke). */
+/** 買取実績 card: red tag on the photo, bold machine name, listing title below (same idea as /kaitai-katazuke-c). */
 export const PurchaseRecordsCard = ({ image, title }: IPurchaseRecordsCardProps) => {
   const { name, subtitle } = splitRecordTitle(title);
   return (

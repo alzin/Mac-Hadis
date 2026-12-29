@@ -15,9 +15,8 @@ import { StickyContactBar } from "./components/StickyContactBar";
 import { TargetsSection } from "./components/TargetsSection";
 
 /**
- * 解体業者・片付け業者向け 機械買取ページ — version C.
- * The version the client chose. Started as version A's page (sizes, layout, shapes) recoloured with version B's palette (`kp` tokens:
- * yellow first view, beige and pink grounds, red accents, brown text). Its copy now has its own angle: 鉄屑か売れるか、LINEで即日査定.
+ * 解体業者・片付け業者向け 機械買取ページ: 鉄屑か売れるか、LINEで即日査定.
+ * Yellow first view, beige and pink grounds, red accents, brown text (`kp` tokens in tailwind.config.ts).
  */
 export const Index = () => (
   <div className="jp-root overflow-x-clip bg-kp-beige font-noto text-kp-brown">

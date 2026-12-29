@@ -1,5 +1,5 @@
 import { KK_CTA_IDS } from "../constants";
-import { useStickyCta } from "../../kaitai-katazuke/useStickyCta";
+import { useStickyCta } from "../useStickyCta";
 import { KkCtaButtons } from "./KkCtaButtons";
 
 /** Fixed bottom bar (DESIGN.md sticky-footer-cta). Shown only between the hero buttons and the contact buttons. */
