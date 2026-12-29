@@ -1,5 +1,5 @@
 import { noBreak } from "../constants";
-import { Reveal } from "../../kaitai-katazuke/motion";
+import { Reveal } from "../motion";
 
 const STEPS = [
   { step: "LINEで写真を送る", w: "w-[46%]" },

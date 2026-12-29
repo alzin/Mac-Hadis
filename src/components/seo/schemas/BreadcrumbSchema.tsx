@@ -69,6 +69,6 @@ export const generateBreadcrumbs = {
 
   kaitaiKatazuke: (): BreadcrumbItem[] => [
     { name: "ホーム", url: baseUrl },
-    { name: "解体業者・片付け業者様向け 機械買取", url: `${baseUrl}/kaitai-katazuke` }
+    { name: "解体業者・片付け業者様向け 機械買取", url: `${baseUrl}/kaitai-katazuke-c` }
   ]
 };

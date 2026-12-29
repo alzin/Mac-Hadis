@@ -1,6 +1,6 @@
 import { MessageCircle, Truck, Wrench } from "lucide-react";
 
-import { Reveal } from "../../kaitai-katazuke/motion";
+import { Reveal } from "../motion";
 
 const BADGES = [
   { icon: MessageCircle, top: "LINEの写真査定は", big: "即日", unit: "" },

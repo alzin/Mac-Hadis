@@ -1,9 +1,10 @@
 import { baseUrl } from "@/utils/baseUrl";
 
-import { KK_AREA, KK_COMPANY, KK_FAQS, KK_MACHINES } from "./facts";
+import { KC_FAQS } from "./constants";
+import { KK_AREA, KK_COMPANY, KK_MACHINES } from "./facts";
 
 /**
- * Structured data for /kaitai-katazuke: a Service aimed at demolition and clearing firms, and the
+ * Structured data for the 解体・片付け page: a Service aimed at demolition and clearing firms, and the
  * page's FAQ. Every value here is also visible on the page (サービス概要 and よくあるご質問).
  */
 export const KaitaiKatazukeSchema = ({
@@ -85,7 +86,7 @@ export const KaitaiKatazukeSchema = ({
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "@id": `${url}#faq`,
-    mainEntity: KK_FAQS.map((f) => ({
+    mainEntity: KC_FAQS.map((f) => ({
       "@type": "Question",
       name: f.q,
       acceptedAnswer: { "@type": "Answer", text: f.a },

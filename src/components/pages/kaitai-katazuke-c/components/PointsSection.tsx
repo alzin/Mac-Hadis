@@ -1,6 +1,6 @@
 import { cutBoth, noBreak } from "../constants";
 import { PhotoGuide } from "./PhotoGuide";
-import { Reveal } from "../../kaitai-katazuke/motion";
+import { Reveal } from "../motion";
 
 const POINTS = [
   {

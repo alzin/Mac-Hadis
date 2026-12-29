@@ -12,9 +12,7 @@ import ContactDetails from "@/content/home/ContactDetails.json";
 
 import ContactBtn from "@/components/pages/home/components/ContactBtn";
 import { FactoryCtaButtons } from "@/components/pages/factory-service/components/FactoryCtaButtons";
-import { KkCtaButtons } from "@/components/pages/kaitai-katazuke/components/KkCtaButtons";
-import { TripleButtons } from "@/components/pages/kaitai-katazuke-b/parts";
-import { KkCtaButtons as KcCtaButtons } from "@/components/pages/kaitai-katazuke-c/components/KkCtaButtons";
+import { KkCtaButtons } from "@/components/pages/kaitai-katazuke-c/components/KkCtaButtons";
 
 /** Header colours per page theme. "default" and "factory" are unchanged from before. */
 const STYLES: Record<
@@ -39,28 +37,8 @@ const STYLES: Record<
     drawer: "bg-white",
     drawerList: "text-[#111111]",
   },
-  // /kaitai-katazuke: black ground, orange accents, square corners, italic (DESIGN.md xd-17de6e25)
+  // /kaitai-katazuke-c: square, italic header in the page's red and brown
   kaitai: {
-    header: "bg-kk-black border-b-[3px] border-kk-orange",
-    nav: "text-white italic",
-    link: "underline-offset-8 decoration-kk-orange decoration-[3px] hover:underline hover:text-kk-orange",
-    btn: "bg-kk-cta text-kk-ink italic hover:brightness-110",
-    burger: "text-kk-orange",
-    drawer: "bg-kk-black",
-    drawerList: "text-white italic divide-y divide-white/15 [&>li]:w-full [&>li]:pt-4 !gap-4",
-  },
-  // /kaitai-katazuke-b: pop 出張買取 style, brown text, red accents, rounded (DESIGN.md xd-e513164e)
-  kaitaiPop: {
-    header: "bg-white border-b-4 border-kp-red",
-    nav: "text-kp-brown",
-    link: "underline-offset-8 decoration-kp-red decoration-[3px] hover:underline hover:text-kp-red",
-    btn: "rounded-full bg-kp-red text-white shadow-[0_3px_0_#9c2000] hover:brightness-110",
-    burger: "text-kp-red",
-    drawer: "bg-kp-beige",
-    drawerList: "text-kp-brown !gap-3 [&>li]:w-full [&>li]:rounded [&>li]:bg-white [&>li]:px-4 [&>li]:py-3 [&>li]:shadow-[0_2px_6px_rgba(0,0,0,0.08)]",
-  },
-  // /kaitai-katazuke-c: version A's header shapes (square, italic) in version B's colours
-  kaitaiC: {
     header: "bg-white border-b-[3px] border-kp-red",
     nav: "text-kp-brown italic",
     link: "underline-offset-8 decoration-kp-red decoration-[3px] hover:underline hover:text-kp-red",
@@ -113,7 +91,7 @@ const DesktopNav = memo(function DesktopNav({
             <span className="whitespace-nowrap">{item.label}</span>
             {theme === "factory" ? (
               <CircleArrowRight size={20} className="text-factory-yellow" aria-hidden />
-            ) : theme === "kaitai" || theme === "kaitaiPop" || theme === "kaitaiC" ? (
+            ) : theme === "kaitai" ? (
               <CircleArrowRight size={20} aria-hidden />
             ) : (
               <Image
@@ -201,15 +179,7 @@ const Header: React.FC = () => {
             <FactoryCtaButtons tone="light" className="w-full" onClick={toggleMenu} />
           ) : theme === "kaitai" ? (
             <div onClick={toggleMenu}>
-              <KkCtaButtons />
-            </div>
-          ) : theme === "kaitaiC" ? (
-            <div onClick={toggleMenu}>
-              <KcCtaButtons position="header" />
-            </div>
-          ) : theme === "kaitaiPop" ? (
-            <div onClick={toggleMenu}>
-              <TripleButtons />
+              <KkCtaButtons position="header" />
             </div>
           ) : (
             <div className="flex flex-col items-start justify-center w-full gap-4">

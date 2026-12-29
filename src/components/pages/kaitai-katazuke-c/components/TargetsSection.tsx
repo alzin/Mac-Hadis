@@ -3,7 +3,7 @@ import { Building2, HardHat, Home, PackageOpen } from "lucide-react";
 import Link from "next/link";
 
 import { cutBoth, noBreak } from "../constants";
-import { Reveal } from "../../kaitai-katazuke/motion";
+import { Reveal } from "../motion";
 
 const TARGETS = [
   {
