@@ -8,6 +8,7 @@ export const FACTORY_HERO_IMAGE = "https://mac-hadis.s3.ap-northeast-1.amazonaws
  */
 export const FACTORY_CTA_IDS = {
   hero: "factory-hero-cta",
+  cases: "factory-cases-cta",
   process: "factory-process-cta",
   contact: "factory-contact-cta",
   survey: "factory-survey",

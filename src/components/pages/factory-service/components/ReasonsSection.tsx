@@ -43,10 +43,12 @@ export const ReasonsSection = () => {
       title: "3. 豊富な実績",
       content:
         "創業以来、様々な工場整理を手がけ、あらゆる業種・規模に対応してきました。",
+      link: { href: "#cases", label: "実際の事例を見る" },
     },
     {
       title: "4. 柔軟な対応力",
-      content: "営業中の部分撤去 / 段階的な撤去 / 緊急対応",
+      content:
+        "営業中の部分撤去 / 段階的な撤去 / 緊急対応。ご相談から現地調査まで最短翌日（地域や状況によります）。",
     },
     {
       title: "5. 安全・安心の作業",
@@ -80,6 +82,14 @@ export const ReasonsSection = () => {
                 {strength.title}
               </h3>
               <p>{strength.content}</p>
+              {strength.link && (
+                <a
+                  href={strength.link.href}
+                  className="mt-3 inline-block font-bold text-factory-teal underline underline-offset-4"
+                >
+                  {strength.link.label}
+                </a>
+              )}
             </div>
           ))}
         </div>

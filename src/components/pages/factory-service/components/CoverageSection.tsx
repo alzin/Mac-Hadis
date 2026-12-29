@@ -1,9 +1,10 @@
-// Only the work ハディズ has confirmed. Desks / shelves / scrap and disposal are
-// waiting for the client's answer and get their own rows once it arrives.
+// Buying desks, shelves and materials is documented in the 都留市 case (blog 34).
+// Collecting what cannot be resold, and disposal, wait for the client's answer.
 const COVERAGE = [
   "機械の買取",
   "機械の撤去・搬出（配管・配線の処理、床アンカーの撤去・補修を含む）",
   "清掃",
+  "机・棚・工具・材料などの買取（再販できるもの）",
 ];
 
 export const CoverageSection = () => (

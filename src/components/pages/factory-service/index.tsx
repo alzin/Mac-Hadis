@@ -2,6 +2,7 @@
 import { AreaSection } from "./components/AreaSection";
 import { CoverageSection } from "./components/CoverageSection";
 import { SurveyFormSection } from "./components/SurveyFormSection";
+import { CasesSection } from "./components/CasesSection";
 import { ContactSection } from "./components/ContactSection";
 import { HeroSection } from "./components/HeroSection";
 import { ProblemsSection } from "./components/ProblemsSection";
@@ -19,6 +20,7 @@ export const Index = () => {
       <ProblemsSection />
       <CoverageSection />
       <ReasonsSection />
+      <CasesSection />
       <ServiceContentSection />
       <ProcessSection />
       <AreaSection />

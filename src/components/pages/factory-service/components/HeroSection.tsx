@@ -52,7 +52,7 @@ export const HeroSection = () => {
             <p className={`text-base leading-relaxed text-white/95 md:text-lg ${noBreak}`}>
               買取額は
               <strong className="font-bold text-factory-yellow">撤去・処分費用と相殺</strong>
-              するので、<wbr />費用の負担を抑えられます。<wbr />現地調査・見積もりは無料です。
+              するので、<wbr />費用の負担を抑えられます。<wbr />現地調査・見積もりは無料です。<wbr />現地調査まで最短翌日。
             </p>
           </div>
 
