@@ -70,4 +70,4 @@ not in the sitemap, canonical points to A.
 - The 処分/売却 comparison table is gone; its three steps are now their own section (StepsSection).
 - Phone and LINE clicks push `tel_click` / `line_click` with `position` (hero, check, items, contact, sticky, header) to the GTM data layer (`tracking.ts`). The GA4 and Google Ads tags must be added in GTM.
 - The PC QR code is drawn from the LINE link in ContactDetails.json.
-- Waiting on ハディズ: 当日中 cutoff and weekend replies, LINE hours, how the final price is set, founding year, LINE ID, the LP form (and `form_submit`), public URL (canonical, og:url, noindex, sitemap, structured data).
+- Waiting on ハディズ: 当日中 cutoff and weekend replies, LINE hours, founding year (1998 / 1999 / 2002 on the site), the LP form (and `form_submit`), public URL (canonical, og:url, noindex, sitemap, structured data).

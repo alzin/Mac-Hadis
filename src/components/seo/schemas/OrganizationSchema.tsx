@@ -45,7 +45,7 @@ const organizationData = {
     "name": "Japan"
   },
   "sameAs": [
-    "https://line.me/R/ti/p/@hadis"
+    "https://line.me/R/ti/p/@kikaikaitori"
   ]
 };
 
