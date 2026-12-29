@@ -20,7 +20,7 @@ export default {
           yellow: '#FFD166',  // callouts / timeline
           sky50: '#E6F6FD',   // light panel background
         },
-        // /kaitai-katazuke-c tokens, from docs/design/kaitai-katazuke-b/DESIGN.md (designmark xd-e513164e)
+        // /kaitai-katazuke tokens, from docs/design/kaitai-katazuke-b/DESIGN.md (designmark xd-e513164e)
         kp: {
           red: '#E22F01',      // primary (AA-corrected): bands, checks, numbers
           beige: '#F4EEE2',
@@ -36,7 +36,7 @@ export default {
       boxShadow: {
         'custom-light': '0px 2px 8px 0px #0000000D',
       },
-      // Motion for /kaitai-katazuke-c. Always used behind motion-safe: so reduced-motion users get none.
+      // Motion for /kaitai-katazuke. Always used behind motion-safe: so reduced-motion users get none.
       keyframes: {
         'cta-ring': {
           '0%': { boxShadow: '0 0 0 0 rgba(255,117,0,0.55)' },

@@ -4,7 +4,7 @@ import { ChevronRight } from "lucide-react";
 
 const SERVICES = [
   {
-    href: "/kaitai-katazuke-c",
+    href: "/kaitai-katazuke",
     label: "解体・片付け業者様へ",
     title: "現場で出た機械の買取",
     body: "解体工事・遺品整理・不用品回収の現場に残った機械を、処分せずに買い取ります。LINEの写真で概算、ユニック車で現場から引き取り。",

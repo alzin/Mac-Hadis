@@ -77,3 +77,8 @@ C is the only 解体・片付け page now, still at /kaitai-katazuke-c until the
 and tokens only A or B used are gone (see git history), so the sections above about them are a record of how C came about.
 facts.ts, motion.tsx, useStickyCta.ts and schema.tsx moved into `src/components/pages/kaitai-katazuke-c/`, and C now
 carries the Service, FAQPage and Breadcrumb structured data. The menu and home page link to C.
+
+### Public address: /kaitai-katazuke (2026-12-29)
+The page and its code folder moved from kaitai-katazuke-c to kaitai-katazuke; the old address redirects. It stays `noindex`
+and out of the sitemap until ハディズ confirms same-day replies. Its photos stay in `public/images/kaitai-katazuke-c/`:
+images are cached for a year, and version A used some of the same file names.
