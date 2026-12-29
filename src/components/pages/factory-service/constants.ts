@@ -3,12 +3,15 @@
 export const FACTORY_HERO_IMAGE = "https://mac-hadis.s3.ap-northeast-1.amazonaws.com/facotry-services/hero.webp";
 
 /**
- * Elements that already show the phone / LINE / mail buttons.
+ * Elements that already show the phone / LINE / mail buttons, plus the survey form.
  * The sticky bottom bar stays hidden while any of them is on screen.
  */
 export const FACTORY_CTA_IDS = {
   hero: "factory-hero-cta",
+  cases: "factory-cases-cta",
+  process: "factory-process-cta",
   contact: "factory-contact-cta",
+  survey: "factory-survey",
 } as const;
 
 /** Keep Japanese phrases together on wide screens, allow breaking on phones. */

@@ -2,6 +2,8 @@ import { Mail, MessageCircle, Phone } from "lucide-react";
 
 import ContactDetails from "@/content/home/ContactDetails.json";
 
+import { FACTORY_CTA_IDS } from "../constants";
+
 // LINE / mail sizing. In the sticky bar on phones the label sits under the icon,
 // leaving the row's width to the phone number.
 const SIDE_LG = "gap-2 px-3 py-3.5 text-base sm:px-5 sm:text-lg";
@@ -87,7 +89,7 @@ export const FactoryCtaButtons = ({
       </a>
 
       <a
-        href={ContactDetails.support.href}
+        href={`#${FACTORY_CTA_IDS.survey}`}
         onClick={onClick}
         className={`inline-flex items-center justify-center whitespace-nowrap rounded-xl border-2 font-bold transition ${mailTone} ${
           lg ? SIDE_LG : SIDE_SM
