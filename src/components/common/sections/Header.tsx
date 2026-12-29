@@ -205,7 +205,7 @@ const Header: React.FC = () => {
             </div>
           ) : theme === "kaitaiC" ? (
             <div onClick={toggleMenu}>
-              <KcCtaButtons />
+              <KcCtaButtons position="header" />
             </div>
           ) : theme === "kaitaiPop" ? (
             <div onClick={toggleMenu}>

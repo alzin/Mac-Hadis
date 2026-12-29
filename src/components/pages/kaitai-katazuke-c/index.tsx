@@ -1,5 +1,4 @@
 'use client'
-import { CompareSection } from "./components/CompareSection";
 import { ConclusionSection } from "./components/ConclusionSection";
 import { ContactSection } from "./components/ContactSection";
 import { FAQSection } from "./components/FAQSection";
@@ -11,13 +10,14 @@ import { PromiseBadges } from "./components/PromiseBadges";
 import { ProblemsSection } from "./components/ProblemsSection";
 import { RecordsSection } from "./components/RecordsSection";
 import { ServiceSummarySection } from "./components/ServiceSummarySection";
+import { StepsSection } from "./components/StepsSection";
 import { StickyContactBar } from "./components/StickyContactBar";
 import { TargetsSection } from "./components/TargetsSection";
 
 /**
  * 解体業者・片付け業者向け 機械買取ページ — version C.
- * Version A's page (copy, sizes, layout, shapes) recoloured with version B's palette (`kp` tokens:
- * yellow first view, beige and pink grounds, red accents, brown text). Components start as copies of A's.
+ * The version the client chose. Started as version A's page (sizes, layout, shapes) recoloured with version B's palette (`kp` tokens:
+ * yellow first view, beige and pink grounds, red accents, brown text). Its copy now has its own angle: 鉄屑か売れるか、LINEで即日査定.
  */
 export const Index = () => (
   <div className="jp-root overflow-x-clip bg-kp-beige font-noto text-kp-brown">
@@ -25,7 +25,7 @@ export const Index = () => (
     <PromiseBadges />
     <IntroSection />
     <ProblemsSection />
-    <CompareSection />
+    <StepsSection />
     <PointsSection />
     <RecordsSection />
     <TargetsSection />

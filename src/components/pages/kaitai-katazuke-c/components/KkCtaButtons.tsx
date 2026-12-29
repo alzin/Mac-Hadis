@@ -1,6 +1,7 @@
 import { ChevronRight, Mail, MessageCircle, Phone } from "lucide-react";
 
 import ContactDetails from "@/content/home/ContactDetails.json";
+import { trackCta, type CtaPosition } from "../tracking";
 
 /**
  * Phone / LINE / mail buttons in this page's style (square corners, orange phone button).
@@ -8,13 +9,19 @@ import ContactDetails from "@/content/home/ContactDetails.json";
  *
  * - "lg": hero and contact section (phone takes its own row on phones)
  * - "sm": sticky bottom bar (one compact row)
+ *
+ * `position` goes out with the click events. `mail={false}` leaves only phone and LINE (mid-page rows).
  */
 export const KkCtaButtons = ({
+  position,
   size = "lg",
+  mail = true,
   id,
   className = "",
 }: {
+  position: CtaPosition;
   size?: "lg" | "sm";
+  mail?: boolean;
   id?: string;
   className?: string;
 }) => {
@@ -34,6 +41,7 @@ export const KkCtaButtons = ({
     >
       <a
         href={ContactDetails.phoneNumber.href}
+        onClick={() => trackCta("tel_click", position)}
         aria-label={`電話で相談する ${ContactDetails.phoneNumber.label}`}
         className={`group relative inline-flex items-center justify-center overflow-hidden bg-kp-red text-white transition hover:brightness-110 motion-safe:animate-cta-ring ${
           lg ? "col-span-2 gap-3 px-6 py-3.5" : "gap-2 px-3 py-2.5 sm:px-6"
@@ -62,19 +70,22 @@ export const KkCtaButtons = ({
 
       <a
         href={ContactDetails.line.href}
+        onClick={() => trackCta("line_click", position)}
         target="_blank"
         rel="noopener noreferrer"
-        className={`inline-flex items-center justify-center whitespace-nowrap bg-kp-green font-bold italic text-white transition hover:brightness-110 ${side}`}
+        className={`inline-flex items-center justify-center whitespace-nowrap bg-kp-green font-bold italic text-white transition hover:brightness-110 ${side} ${mail ? "" : "col-span-2"}`}
       >
         <MessageCircle className={lg ? "h-5 w-5 shrink-0 min-[360px]:h-6 min-[360px]:w-6" : "h-5 w-5 shrink-0"} aria-hidden />
-        {lg ? "LINEで写真査定" : (
-          <span>
-            LINE<span className="hidden sm:inline">で査定</span>
+        {lg ? "LINEで即日査定" : (
+          <span className="text-center leading-tight">
+            LINE<span className="hidden sm:inline">で</span>
+            <br className="sm:hidden" />
+            即日査定
           </span>
         )}
       </a>
 
-      <a
+      {mail && <a
         href={ContactDetails.support.href}
         className={`inline-flex items-center justify-center whitespace-nowrap border-2 border-kp-brown font-bold italic text-kp-brown transition hover:bg-kp-brown hover:text-white ${side}`}
       >
@@ -84,7 +95,7 @@ export const KkCtaButtons = ({
             メール<span className="hidden sm:inline">で相談</span>
           </span>
         )}
-      </a>
+      </a>}
     </div>
   );
 };

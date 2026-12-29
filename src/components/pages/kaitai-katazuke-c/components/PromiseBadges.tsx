@@ -1,10 +1,10 @@
-import { Banknote, Truck, Wrench } from "lucide-react";
+import { MessageCircle, Truck, Wrench } from "lucide-react";
 
 import { Reveal } from "../../kaitai-katazuke/motion";
 
 const BADGES = [
+  { icon: MessageCircle, top: "LINEの写真査定は", big: "即日", unit: "" },
   { icon: Truck, top: "出張費・査定料", big: "0", unit: "円" },
-  { icon: Banknote, top: "お支払い方法は", big: "すべて", unit: "OK" },
   { icon: Wrench, top: "メーカー・種類を問わず", big: "全機種", unit: "OK" },
 ];
 
@@ -28,7 +28,7 @@ export const PromiseBadges = () => (
             <p className="text-sm font-bold text-kp-brown/85 md:text-base">{top}</p>
             <p data-jp className="font-black italic leading-none text-kp-brown">
               <span className="inline-block text-[1.75rem] text-kp-red min-[360px]:text-[2rem] md:text-[2.6rem]">{big}</span>
-              <span className="ml-1 inline-block text-xl md:text-2xl">{unit}</span>
+              {unit && <span className="ml-1 inline-block text-xl md:text-2xl">{unit}</span>}
             </p>
           </div>
         </Reveal>

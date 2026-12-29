@@ -2,6 +2,7 @@ import Image from "next/image";
 
 import { KK_CTA_IDS, KK_IMAGES, noBreak } from "../constants";
 import { KkCtaButtons } from "./KkCtaButtons";
+import { LineQr } from "./LineQr";
 
 /** Slanted photo collage (big pickup scene + two smaller job-site shots). */
 const Collage = () => (
@@ -38,7 +39,7 @@ const Collage = () => (
         className="object-cover"
       />
       <span className="absolute bottom-0 right-0 bg-kp-red px-2 py-0.5 text-[11px] font-bold italic text-white md:text-xs">
-        写真1枚で査定
+        LINEで即日査定
       </span>
     </div>
   </div>
@@ -68,7 +69,7 @@ const PhoneStrip = () => (
         className="object-cover"
       />
       <span className="absolute bottom-0 right-0 bg-kp-red px-2 py-0.5 text-[11px] font-bold italic text-white">
-        写真1枚で査定
+        LINEで即日査定
       </span>
     </div>
   </div>
@@ -76,7 +77,7 @@ const PhoneStrip = () => (
 
 export const HeroSection = () => (
   <section
-    aria-label="解体・片付け業者様向け 機械買取"
+    aria-label="解体・片付け業者様向け LINEで即日査定"
     className="relative isolate overflow-hidden bg-kp-yellow text-kp-brown"
   >
     {/* Vertical English rail, as on the dark tool LPs studied */}
@@ -107,34 +108,32 @@ export const HeroSection = () => (
           <h1 className="mb-6">
             <span className="mb-6 inline-block -skew-x-12 bg-kp-red px-5 py-1.5 text-white [text-shadow:none]">
               <span className="block skew-x-12 text-sm font-black tracking-wider md:text-base">
-                解体・片付け業者様向け 機械買取
+                <span className="inline-block">解体・片付け業者様向け｜</span>
+                <span className="inline-block">LINEで即日査定</span>
               </span>
             </span>
             <span
               className={`block text-[1.9rem] min-[360px]:text-[2.15rem] font-black italic leading-[1.25] tracking-wide sm:text-5xl xl:text-[3.4rem] ${noBreak}`}
             >
-              現場で出た機械、
+              その機械、鉄屑？
               <br />
-              処分せずに
-              <br className="sm:hidden" />
-              <span className="text-kp-red">売りませんか。</span>
+              それとも<span className="text-kp-red">売れる？</span>
             </span>
           </h1>
 
           <p
             className={`mb-8 text-lg font-bold leading-relaxed text-kp-brown/95 sm:text-xl ${noBreak}`}
           >
-            お金を払って捨てるはずだった機械が、
-            <br className="hidden sm:block" />
-            ハディズの買取で
-            <span className="border-b-2 border-kp-red">現場の利益</span>
-            に変わります。
+            LINEで写真を送るだけ。売れる機械は、
+            <span className="border-b-2 border-kp-red">概算の金額まで</span>
+            お伝えします。動かない・壊れている機械でも、まずは写真を送ってください。
           </p>
         </div>
 
         <PhoneStrip />
 
-        <KkCtaButtons id={KK_CTA_IDS.hero} />
+        <KkCtaButtons position="hero" id={KK_CTA_IDS.hero} />
+        <LineQr position="hero" className="mt-4" />
 
         <p className={`mt-5 text-sm text-kp-brown/75 md:text-[15px] ${noBreak}`}>
           解体工事／遺品整理・生前整理／不用品回収・片付け／原状回復の業者様へ。関東近郊は出張買取、1台から伺います。

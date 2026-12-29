@@ -16,11 +16,11 @@ export const StickyContactBar = () => {
     >
       <div className="mx-auto flex max-w-5xl items-center justify-center gap-4">
         <p className="hidden shrink-0 text-sm font-bold italic leading-tight text-kp-brown lg:block">
-          現場の機械、
+          鉄屑か売れるか、
           <br />
-          <span className="text-kp-red">無料で査定します</span>
+          <span className="text-kp-red">LINEで即日査定</span>
         </p>
-        <KkCtaButtons size="sm" className="w-full lg:w-auto" />
+        <KkCtaButtons position="sticky" size="sm" className="w-full lg:w-auto" />
       </div>
     </aside>
   );

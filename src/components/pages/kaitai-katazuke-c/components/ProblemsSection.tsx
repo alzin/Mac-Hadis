@@ -1,14 +1,15 @@
 import Image from "next/image";
 
 import { KK_IMAGES, cutTop, noBreak } from "../constants";
+import { KkCtaButtons } from "./KkCtaButtons";
 import { Reveal } from "../../kaitai-katazuke/motion";
 
 const PROBLEMS = [
-  "残置物の中に重たい機械があり、処分費がかさむ",
-  "古い機械に値段がつくのか、自分では判断できない",
-  "自社のトラックや人手では、積み込みができない",
-  "工期が決まっていて、早く引き取ってほしい",
+  "残置物の機械が、鉄屑なのか売れるのかわからない",
+  "動かない・壊れている機械に、値段がつくのかわからない",
   "機械ごとに引取先を探して、電話をかけるのが手間",
+  "工期が決まっていて、早く引き取ってほしい",
+  "自社のトラックや人手では、積み込みができない",
 ];
 
 export const ProblemsSection = () => (
@@ -36,11 +37,12 @@ export const ProblemsSection = () => (
           ))}
         </ul>
         <p className={`mt-8 text-lg font-bold leading-relaxed md:text-xl ${noBreak}`}>
-          その機械、ハディズに
-          <span className="text-kp-red">そのまま売ってください。</span>
+          わからないときは、
+          <span className="text-kp-red">一回写真をLINEで送ってください。</span>
           <br />
           査定から積み込み、引き取りまで当社で行います。
         </p>
+        <KkCtaButtons position="check" mail={false} className="mt-6 max-w-md sm:max-w-none" />
       </div>
 
       <figure className="relative">
