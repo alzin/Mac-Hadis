@@ -1,6 +1,7 @@
 'use client'
-import { Suspense } from "react";
 import { AreaSection } from "./components/AreaSection";
+import { CoverageSection } from "./components/CoverageSection";
+import { SurveyFormSection } from "./components/SurveyFormSection";
 import { ContactSection } from "./components/ContactSection";
 import { HeroSection } from "./components/HeroSection";
 import { ProblemsSection } from "./components/ProblemsSection";
@@ -14,8 +15,9 @@ import { FAQSection } from "./components/FAQSection";
 export const Index = () => {
   return (
     <div className="min-h-screen bg-factory-sky font-sans text-gray-800 leading-relaxed">
-      <Suspense><HeroSection /></Suspense>
+      <HeroSection />
       <ProblemsSection />
+      <CoverageSection />
       <ReasonsSection />
       <ServiceContentSection />
       <ProcessSection />
@@ -23,6 +25,7 @@ export const Index = () => {
       <FAQSection/>
       <TipsSection />
       <ContactSection />
+      <SurveyFormSection />
       <StickyContactBanner />
     </div>
   );

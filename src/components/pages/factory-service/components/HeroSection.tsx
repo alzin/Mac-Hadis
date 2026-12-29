@@ -1,35 +1,10 @@
-import { useSearchParams } from "next/navigation";
-import type React from "react";
 import Image from "next/image";
 import { CheckCircle2 } from "lucide-react";
 
 import { FACTORY_CTA_IDS, FACTORY_HERO_IMAGE, noBreak } from "../constants";
 import { FactoryCtaButtons } from "./FactoryCtaButtons";
 
-const Y = ({ children }: { children: React.ReactNode }) => (
-  <span className="text-factory-yellow">{children}</span>
-);
-
-const HEADLINES: Record<string, React.ReactNode> = {
-  a: (
-    <>
-      工場閉鎖の<wbr />機械<Y>買取</Y>・<wbr /><Y>撤去</Y>・<Y>清掃</Y>、<wbr />まとめて<wbr />ハディズに<wbr />お任せください。
-    </>
-  ),
-  b: (
-    <>
-      工場閉鎖、<wbr />何社にも<wbr />頼まなくて<wbr />大丈夫です。<wbr /><Y>買取</Y>から<wbr /><Y>撤去</Y>・<Y>清掃</Y>まで<wbr />一括対応。
-    </>
-  ),
-  c: (
-    <>
-      工場閉鎖の<wbr />業者手配は、<wbr /><Y>ハディズ1社</Y>で<wbr />済みます。
-    </>
-  ),
-};
-
 export const HeroSection = () => {
-  const variant = useSearchParams().get("h") ?? "a";
   return (
     <section
       aria-label="工場整理・閉鎖支援サービス"
@@ -57,10 +32,19 @@ export const HeroSection = () => {
             工場の閉鎖・移転・廃業をお考えの方へ
           </p>
 
+          {/* Service name: kept on screen for search, the h1 carries the message */}
+          <p className="mb-2 text-base font-bold tracking-wide drop-shadow sm:text-xl">
+            工場整理・閉鎖支援サービス
+          </p>
+
           <h1
             className={`mb-6 text-[1.75rem] font-black leading-[1.3] tracking-tight drop-shadow-md sm:text-4xl lg:text-[2.75rem] xl:text-5xl xl:leading-[1.25] ${noBreak}`}
           >
-            {HEADLINES[variant]}
+            工場閉鎖、<wbr />何社にも<wbr />頼まなくて<wbr />大丈夫です。
+            <wbr />
+            <span className="text-factory-yellow">買取</span>から<wbr />
+            <span className="text-factory-yellow">撤去</span>・
+            <span className="text-factory-yellow">清掃</span>まで<wbr />一括対応。
           </h1>
 
           <div className="mb-8 flex items-start gap-3 rounded-xl border border-white/20 bg-[#0b2f3d]/50 p-4 backdrop-blur-sm md:p-5">
