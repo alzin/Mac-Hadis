@@ -45,20 +45,33 @@ export const KK_RECORDS = [
 
 /**
  * Version C's own wording for a few shared facts: every payment method is accepted, every kind of
- * machine is assessed, the visit date follows the customer's schedule, and 概算 reads お見積もり
- * (the word the production pages use).
+ * machine is assessed (working or not), and the visit date follows the customer's schedule.
+ * The shared FAQs say お見積もり (the word the production pages use); newer copy says 概算の金額.
  * Only this page changes; A, B and the shared facts keep their wording.
  */
 const PAYMENT = "現金・お振込など、ご希望の方法でお支払いします";
 const FACT_DETAIL: Record<string, (detail: string) => string> = {
-  "買い取る機械": (d) => d.replace("古い機械、動かない機械も査定します", "メーカー・種類を問わず査定します"),
+  "買い取る機械": (d) => d.replace("古い機械、動かない機械も査定します", "メーカー・種類を問わず査定します。動かない・壊れている機械もご相談ください"),
   "引き取り": (d) => d.replace("最短で翌日", "日程はご都合に合わせて調整します"),
   "お支払い": () => `${PAYMENT}（身分証明書の確認が必要です）`,
-  "査定の方法": (d) => d.replace("概算をお伝えします", "お見積もりをお伝えします"),
+  "査定の方法": (d) => d.replace("送ると概算をお伝えします", "送ると、売れるかどうかと概算の金額をお伝えします"),
 };
 export const KC_FACTS = KK_FACTS.map((f) => (FACT_DETAIL[f.term] ? { ...f, detail: FACT_DETAIL[f.term](f.detail) } : f));
 
-export const KC_FAQS = KK_FAQS.filter((f) => !f.q.startsWith("遺品整理のお見積り")).map((f) => {
+/** Questions only this page asks, shown first. */
+const KC_TOP_FAQS = [
+  {
+    q: "動かない・壊れている機械でも売れますか？",
+    a: "売れる可能性があります。まずは写真を送ってください。売れるかどうかと概算の金額をお伝えします。",
+  },
+  {
+    q: "写真だけで金額までわかりますか？",
+    // Same terms as the home page FAQ (返品は可能ですか) and the 買取の流れ in the purchase reports.
+    a: "写真をもとに、概算の金額をお伝えします。正式な買取金額は、引き取りの際に現物を確認して決まります。事前にお聞きした内容と大きな違いがない限り、お伝えした金額を減額することはありません。",
+  },
+];
+
+const SHARED_FAQS = KK_FAQS.filter((f) => !f.q.startsWith("遺品整理のお見積り")).map((f) => {
   if (f.q.startsWith("お支払いは")) return { ...f, a: `${PAYMENT}。古物営業法により、身分証明書の確認が必要です。` };
   if (f.q.startsWith("古い機械や動かない機械"))
     return {
@@ -69,3 +82,5 @@ export const KC_FAQS = KK_FAQS.filter((f) => !f.q.startsWith("遺品整理のお
     return { ...f, a: "ご希望の日程をお知らせください。工期や段取り、ご都合に合わせて柔軟に調整します。" };
   return { ...f, a: f.a.replace("概算をお出しできます", "お見積もりをお出しできます").replace("写真で概算をお伝えします", "写真でお見積もりをお伝えします") };
 });
+
+export const KC_FAQS = [...KC_TOP_FAQS, ...SHARED_FAQS];

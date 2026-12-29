@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
 import { KK_RECORDS, noBreak } from "../constants";
+import { KkCtaButtons } from "./KkCtaButtons";
 import { Reveal } from "../../kaitai-katazuke/motion";
 
 const ALSO = ["プレス機", "ボール盤", "フライス盤", "チェーンブロック", "高圧洗浄機", "エアツール・電動工具", "測定器", "木工機械"];
@@ -80,6 +81,11 @@ export const RecordsSection = () => (
           <ChevronRight className="h-4 w-4" aria-hidden />
         </Link>
       </div>
+
+      <p className={`mb-5 mt-10 text-center text-base font-bold md:text-lg ${noBreak}`}>
+        この中にない機械も、まずは写真を送ってください。
+      </p>
+      <KkCtaButtons position="items" mail={false} className="mx-auto max-w-md sm:max-w-none sm:justify-center" />
     </div>
   </section>
 );

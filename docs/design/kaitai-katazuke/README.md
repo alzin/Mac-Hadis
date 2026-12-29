@@ -64,3 +64,10 @@ red instead of orange with white text on red, brown text, B's LINE green. Compon
 `src/components/pages/kaitai-katazuke-c/` start as copies of A's (motion, facts and useStickyCta are shared).
 The shared header, drawer and footer use the `kaitaiC` theme: A's shapes in B's colours. `noindex`,
 not in the sitemap, canonical points to A.
+
+### Version C revision (client chose C, 修正指示書 of 2026-12-14)
+- New angle: readers who know machines can be sold but can't tell 鉄屑 from 売れる. The offer is LINEで即日査定 with a rough price.
+- The 処分/売却 comparison table is gone; its three steps are now their own section (StepsSection).
+- Phone and LINE clicks push `tel_click` / `line_click` with `position` (hero, check, items, contact, sticky, header) to the GTM data layer (`tracking.ts`). The GA4 and Google Ads tags must be added in GTM.
+- The PC QR code is drawn from the LINE link in ContactDetails.json.
+- Waiting on ハディズ: 当日中 cutoff and weekend replies, LINE hours, founding year (1998 / 1999 / 2002 on the site), the LP form (and `form_submit`), public URL (canonical, og:url, noindex, sitemap, structured data).

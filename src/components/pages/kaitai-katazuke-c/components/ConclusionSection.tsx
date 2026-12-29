@@ -16,7 +16,7 @@ export const ConclusionSection = () => (
         写真を1枚。
       </h2>
       <p className={`mb-6 inline text-lg font-bold text-kp-red underline decoration-kp-red decoration-2 underline-offset-8 md:text-xl ${noBreak}`}>
-        その機械、処分費ではなく買取額になるかもしれません。
+        動かない・壊れている機械でも、売れる可能性があります。
       </p>
       <p className={`mt-8 text-[15px] font-medium leading-[1.95] md:text-base ${noBreak}`}>
         値段がつくかどうかは、見てみないとわかりません。処分の手配をする前に、まず写真を送ってください。査定は無料で、断っていただいても費用はかかりません。買い取った機械は、中古機械として次に使う人のもとへ届けます。
