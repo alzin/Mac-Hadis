@@ -12,7 +12,7 @@ import ContactDetails from "@/content/home/ContactDetails.json";
 
 import ContactBtn from "@/components/pages/home/components/ContactBtn";
 import { FactoryCtaButtons } from "@/components/pages/factory-service/components/FactoryCtaButtons";
-import { KkCtaButtons } from "@/components/pages/kaitai-katazuke-c/components/KkCtaButtons";
+import { KkCtaButtons } from "@/components/pages/kaitai-katazuke/components/KkCtaButtons";
 
 /** Header colours per page theme. "default" and "factory" are unchanged from before. */
 const STYLES: Record<
@@ -37,7 +37,7 @@ const STYLES: Record<
     drawer: "bg-white",
     drawerList: "text-[#111111]",
   },
-  // /kaitai-katazuke-c: square, italic header in the page's red and brown
+  // /kaitai-katazuke: square, italic header in the page's red and brown
   kaitai: {
     header: "bg-white border-b-[3px] border-kp-red",
     nav: "text-kp-brown italic",
