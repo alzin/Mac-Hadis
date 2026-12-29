@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "designmark": {
+      "source": { "source": "github", "repo": "xecin-inc/designmark" }
+    }
+  },
+  "enabledPlugins": {
+    "designmark@designmark": true
+  }
+}
