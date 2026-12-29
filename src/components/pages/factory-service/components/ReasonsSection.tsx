@@ -1,10 +1,8 @@
-import { Navigation, Pagination } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
-import Image from "next/image";
 import { useEffect, useState } from "react";
+
+import companyProfile from "@/content/home/CompanyProfile.json";
+
+const LICENSE = companyProfile.find((row) => row.title === "古物商登録")?.info;
 
 export const ReasonsSection = () => {
   const [isVisible, setIsVisible] = useState<Record<string, boolean>>({});
@@ -30,26 +28,6 @@ export const ReasonsSection = () => {
     return () => observer.disconnect();
   }, []);
 
-  const reasonesImage = [
-    "https://mac-hadis.s3.ap-northeast-1.amazonaws.com/facotry-services/Reasons/step1.jpg",
-    "https://mac-hadis.s3.ap-northeast-1.amazonaws.com/facotry-services/Reasons/step2.jpg",
-    "https://mac-hadis.s3.ap-northeast-1.amazonaws.com/facotry-services/Reasons/step3.jpg",
-    "https://mac-hadis.s3.ap-northeast-1.amazonaws.com/facotry-services/Reasons/step4.jpg",
-    "https://mac-hadis.s3.ap-northeast-1.amazonaws.com/facotry-services/Reasons/step5.jpg",
-    "https://mac-hadis.s3.ap-northeast-1.amazonaws.com/facotry-services/Reasons/step6.jpg",
-    "https://mac-hadis.s3.ap-northeast-1.amazonaws.com/facotry-services/Reasons/step7.jpg",
-    "https://mac-hadis.s3.ap-northeast-1.amazonaws.com/facotry-services/Reasons/step8.jpg",
-    "https://mac-hadis.s3.ap-northeast-1.amazonaws.com/facotry-services/Reasons/step9.jpg",
-    "https://mac-hadis.s3.ap-northeast-1.amazonaws.com/facotry-services/Reasons/step10.jpg",
-    "https://mac-hadis.s3.ap-northeast-1.amazonaws.com/facotry-services/Reasons/step11.jpg",
-    "https://mac-hadis.s3.ap-northeast-1.amazonaws.com/facotry-services/Reasons/step12.jpg",
-    "https://mac-hadis.s3.ap-northeast-1.amazonaws.com/facotry-services/Reasons/step13.jpg",
-    "https://mac-hadis.s3.ap-northeast-1.amazonaws.com/facotry-services/Reasons/step14.jpg",
-    "https://mac-hadis.s3.ap-northeast-1.amazonaws.com/facotry-services/Reasons/step15.jpg",
-    "https://mac-hadis.s3.ap-northeast-1.amazonaws.com/facotry-services/Reasons/step16.jpg",
-    "https://mac-hadis.s3.ap-northeast-1.amazonaws.com/facotry-services/Reasons/step17.jpg",
-  ];
-
   const strengths = [
     {
       title: "1. 一括対応で手間削減",
@@ -65,10 +43,12 @@ export const ReasonsSection = () => {
       title: "3. 豊富な実績",
       content:
         "創業以来、様々な工場整理を手がけ、あらゆる業種・規模に対応してきました。",
+      link: { href: "#cases", label: "実際の事例を見る" },
     },
     {
       title: "4. 柔軟な対応力",
-      content: "営業中の部分撤去 / 段階的な撤去 / 緊急対応",
+      content:
+        "営業中の部分撤去 / 段階的な撤去 / 緊急対応。ご相談から現地調査まで最短翌日（地域や状況によります）。",
     },
     {
       title: "5. 安全・安心の作業",
@@ -102,64 +82,28 @@ export const ReasonsSection = () => {
                 {strength.title}
               </h3>
               <p>{strength.content}</p>
+              {strength.link && (
+                <a
+                  href={strength.link.href}
+                  className="mt-3 inline-block font-bold text-factory-teal underline underline-offset-4"
+                >
+                  {strength.link.label}
+                </a>
+              )}
             </div>
           ))}
         </div>
 
-        <div className="text-white p-8 rounded-lg text-center bg-factory-sky mb-8">
+        <div className="text-white p-8 rounded-lg text-center bg-factory-sky mb-6">
           <h3 className="text-2xl font-bold mb-4">無料サービス</h3>
           <p className="text-xl">現地調査・見積もり / 買取査定</p>
         </div>
-      </div>
 
-      <div className="relative mt-10">
-        <Swiper
-          modules={[Navigation, Pagination]}
-          spaceBetween={16}
-          slidesPerView={3.5}
-          loop
-          centeredSlides
-          lazyPreloadPrevNext={2}
-          navigation={{ nextEl: ".custom-next", prevEl: ".custom-prev" }}
-          pagination={{ clickable: true }}
-          breakpoints={{
-            320: { slidesPerView: 1.3, spaceBetween: 8 },
-            640: { slidesPerView: 2, spaceBetween: 16 },
-            768: { slidesPerView: 3.5, spaceBetween: 16 },
-            1024: { slidesPerView: 3.5, spaceBetween: 32 },
-          }}
-          className="!pb-10"
-        >
-          {reasonesImage.map((src, i) => (
-            <SwiperSlide key={src}>
-              <div className="relative h-[400px] overflow-hidden rounded-xl bg-gray-200">
-                <Image
-                  src={src}
-                  alt={`作業ステップ ${i + 1}`}
-                  fill
-                  sizes="(max-width: 640px) 90vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover"
-                  loading="lazy"
-                />
-              </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
-
-        <button
-          className="custom-prev absolute left-2 md:left-4 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/90 backdrop-blur px-2.5 py-2 shadow hover:bg-white focus:outline-none focus:ring-2 focus:ring-factory-teal"
-          aria-label="前へ"
-          type="button"
-        >
-          ‹
-        </button>
-        <button
-          className="custom-next absolute right-2 md:right-4 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/90 backdrop-blur px-2.5 py-2 shadow hover:bg-white focus:outline-none focus:ring-2 focus:ring-factory-teal"
-          aria-label="次へ"
-          type="button"
-        >
-          ›
-        </button>
+        {LICENSE && (
+          <p className="text-center text-gray-700">
+            古物商許可：<span className="inline-block">{LICENSE}</span>
+          </p>
+        )}
       </div>
     </section>
   );
