@@ -118,7 +118,9 @@ async function productionProxy(request: NextRequest) {
     }
 
     // Cloud Run terminates SSL, so check x-forwarded-proto to force HTTPS
-    if (process.env.NODE_ENV === 'production') {
+    // Files under /images are left out: next/image reads them through an internal
+    // plain-HTTP request, and redirecting that request breaks every local image.
+    if (process.env.NODE_ENV === 'production' && !request.nextUrl.pathname.startsWith('/images/')) {
         const proto = request.headers.get('x-forwarded-proto');
         if (proto === 'http') {
             url.protocol = 'https:';

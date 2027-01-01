@@ -32,29 +32,27 @@ export const HeroSection = () => {
             工場の閉鎖・移転・廃業をお考えの方へ
           </p>
 
-          <h1
-            className={`mb-5 text-[2.1rem] font-black leading-[1.2] tracking-tight drop-shadow-md sm:text-5xl lg:text-[3.6rem] xl:text-6xl ${noBreak}`}
-          >
-            工場整理・<wbr />
-            閉鎖支援サービス
-          </h1>
-
-          <p
-            className={`mb-6 text-xl font-bold leading-snug drop-shadow sm:text-2xl lg:text-[1.75rem] ${noBreak}`}
-          >
-            機械の<span className="text-factory-yellow">買取</span>から
-            <span className="text-factory-yellow">撤去</span>・
-            <span className="text-factory-yellow">清掃</span>まで、
-            <br className="hidden sm:block" />
-            まるごとワンストップでお任せ。
+          {/* Service name: kept on screen for search, the h1 carries the message */}
+          <p className="mb-2 text-base font-bold tracking-wide drop-shadow sm:text-xl">
+            工場整理・閉鎖支援サービス
           </p>
+
+          <h1
+            className={`mb-6 text-[1.75rem] font-black leading-[1.3] tracking-tight drop-shadow-md sm:text-4xl lg:text-[2.75rem] xl:text-5xl xl:leading-[1.25] ${noBreak}`}
+          >
+            工場閉鎖、<wbr />何社にも<wbr />頼まなくて<wbr />大丈夫です。
+            <wbr />
+            <span className="text-factory-yellow">買取</span>から<wbr />
+            <span className="text-factory-yellow">撤去</span>・
+            <span className="text-factory-yellow">清掃</span>まで<wbr />一括対応。
+          </h1>
 
           <div className="mb-8 flex items-start gap-3 rounded-xl border border-white/20 bg-[#0b2f3d]/50 p-4 backdrop-blur-sm md:p-5">
             <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-factory-yellow" aria-hidden />
             <p className={`text-base leading-relaxed text-white/95 md:text-lg ${noBreak}`}>
-              買取可能な設備は適正価格で買い取り、
+              買取額は
               <strong className="font-bold text-factory-yellow">撤去・処分費用と相殺</strong>
-              。お客様の負担を最小限に抑え、スムーズな工場整理を実現します。
+              するので、<wbr />費用の負担を抑えられます。<wbr />現地調査・見積もりは無料です。<wbr />現地調査まで最短翌日。
             </p>
           </div>
 

@@ -118,7 +118,7 @@ const ContactBanner = ({
                   applyFactoryTheme ? "text-white" : "text-black"
                 }`}
               >
-                営業時間：10:00 〜 18:00
+                営業時間：9:00 〜 18:00
               </p>
             )}
           </div>

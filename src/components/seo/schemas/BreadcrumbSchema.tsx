@@ -65,5 +65,10 @@ export const generateBreadcrumbs = {
   factoryService: (): BreadcrumbItem[] => [
     { name: "ホーム", url: baseUrl },
     { name: "工場整理・閉鎖支援サービス", url: `${baseUrl}/factory-service` }
+  ],
+
+  kaitaiKatazuke: (): BreadcrumbItem[] => [
+    { name: "ホーム", url: baseUrl },
+    { name: "解体業者・片付け業者様向け 機械買取", url: `${baseUrl}/kaitai-katazuke` }
   ]
 };

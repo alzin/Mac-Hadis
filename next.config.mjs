@@ -78,6 +78,11 @@ const nextConfig = {
     return config;
   },
 
+  // Address used while three designs were being compared
+  async redirects() {
+    return [{ source: "/kaitai-katazuke-c", destination: "/kaitai-katazuke", permanent: true }];
+  },
+
   async headers() {
     return [
       {

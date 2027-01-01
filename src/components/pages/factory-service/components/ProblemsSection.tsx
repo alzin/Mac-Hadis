@@ -1,9 +1,9 @@
 export const ProblemsSection = () => {
 
   const problems = [
+    "複数の業者に依頼するのは手間がかかる",
     "工場を閉鎖したいが、何から手をつければいいか分からない",
     "機械設備の処分費用が心配",
-    "複数の業者に依頼するのは手間がかかる",
     "廃業後の建物を原状回復して返却しなければならない",
   ];
 
@@ -37,6 +37,9 @@ export const ProblemsSection = () => {
           <div className="bg-factory-yellow text-factory-teal">
             <div className="p-8 rounded-lg text-center text-xl font-bold shadow-lg">
               ハディズなら、これらすべての課題をワンストップで解決いたします。
+              <p className="mt-3 text-base font-medium md:text-lg">
+                ハディズなら、機械の買取から撤去・清掃まで、まとめてお任せいただけます。
+              </p>
             </div>
           </div>
         </div>

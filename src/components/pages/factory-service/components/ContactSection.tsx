@@ -76,7 +76,7 @@ export const ContactSection = () => {
         <div className="mt-6 flex flex-col items-center justify-center gap-2 text-sm text-white/85 sm:flex-row sm:gap-6 md:text-base">
           <span className="inline-flex items-center gap-1.5">
             <Clock className="h-4 w-4 text-factory-yellow" aria-hidden />
-            営業時間：10:00〜18:00
+            営業時間：9:00〜18:00
           </span>
           <span className={noBreak}>弁護士様／事業主様／不動産会社様　お気軽にご相談ください</span>
         </div>
