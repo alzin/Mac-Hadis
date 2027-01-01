@@ -11,17 +11,16 @@ import {
 const MAX_TEXT = 200;
 const MAX_IMAGE = 1024 * 1024;
 
-/** Returns a clean request, or null if anything required is missing or malformed. */
+/** Returns a clean request, or null if anything is malformed. */
 function parse(body: unknown): SurveyRequest | null {
   if (!body || typeof body !== "object") return null;
   const input = body as Record<string, unknown>;
   const data = { images: [] as string[] } as SurveyRequest;
 
-  for (const { name, required } of SURVEY_FIELDS) {
+  for (const { name } of SURVEY_FIELDS) {
     const raw = input[name] ?? "";
     if (typeof raw !== "string" || raw.length > MAX_TEXT) return null;
     const value = raw.replace(/\s+/g, " ").trim();
-    if (required && !value) return null;
     data[name] = value;
   }
 
@@ -51,7 +50,7 @@ export async function POST(req: Request) {
     await new GmailSender().send({
       from: `"Website Form" <${adminEmail}>`,
       to: `${adminEmail}`,
-      subject: `現地調査の依頼: ${data.company || data.name}`,
+      subject: `現地調査の依頼: ${data.company || data.name || "お名前の記入なし"}`,
       template: new SurveyEmailTemplate(data),
     });
     return NextResponse.json({ success: true });
