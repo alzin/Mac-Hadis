@@ -12,8 +12,6 @@ const description =
   "解体・遺品整理・不用品回収の現場で出た機械が、鉄屑か売れるかわからないときはLINEで写真を送るだけ。売れるかどうかと概算の金額をお伝えします。動かない・壊れている機械もご相談ください。出張費・査定料0円。";
 const ogImage = "https://mac-hadis.s3.ap-northeast-1.amazonaws.com/main-ogp.jpg";
 
-// Kept out of search until ハディズ confirms the same-day replies the page promises (即日).
-// To open it to search: drop `robots` and add the page to sitemap.ts.
 export const metadata: Metadata = {
   title,
   description,
@@ -32,7 +30,6 @@ export const metadata: Metadata = {
     images: ogImage,
   },
   alternates: { canonical: url },
-  robots: { index: false, follow: false },
 };
 
 const Page: React.FC = () => (
