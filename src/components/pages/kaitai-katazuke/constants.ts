@@ -4,8 +4,9 @@ import { KK_FACTS, KK_FAQS } from "./facts";
 // Real photos from Hadis's own purchase reports (blog posts), not AI scenes.
 export const KK_IMAGES = {
   hero: "/images/kaitai-katazuke-c/unic-truck-pickup-old-workshop.webp",
-  clearing: "/images/kaitai-katazuke-c/old-house-shed-crane-lift.webp",
-  photo: "/images/kaitai-katazuke-c/model-label-closeup.webp",
+  // Company name, phone number and number plate in the original are painted out
+  building: "/images/kaitai-katazuke-c/factory-building-exterior.webp",
+  machine: "/images/kaitai-katazuke-c/old-press-machine-in-factory.webp",
   check: "/images/kaitai-katazuke-c/cluttered-workshop-machine.webp",
 } as const;
 

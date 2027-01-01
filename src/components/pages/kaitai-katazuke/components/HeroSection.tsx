@@ -20,8 +20,8 @@ const Collage = () => (
     </div>
     <div className="relative overflow-hidden [clip-path:polygon(0_0,100%_0,92%_100%,0_100%)]">
       <Image
-        src={KK_IMAGES.clearing}
-        alt="古い家屋の物置から、買い取った機械をクレーンで吊り出す様子"
+        src={KK_IMAGES.building}
+        alt="シャッターの開いた古い工場の建物と、外に残された棚やパレット"
         fill
         sizes="(max-width: 1024px) 50vw, 28vw"
         className="object-cover"
@@ -32,11 +32,11 @@ const Collage = () => (
     </div>
     <div className="relative overflow-hidden [clip-path:polygon(8%_0,100%_0,100%_100%,0_100%)]">
       <Image
-        src={KK_IMAGES.photo}
-        alt="写真査定に使う、機械の型番表示のアップ"
+        src={KK_IMAGES.machine}
+        alt="工場の中に残された、塗装のはがれた古い大型プレス機"
         fill
         sizes="(max-width: 1024px) 50vw, 28vw"
-        className="object-cover"
+        className="object-cover object-[50%_35%]"
       />
       <span className="absolute bottom-0 right-0 bg-kp-red px-2 py-0.5 text-[11px] font-bold italic text-white md:text-xs">
         LINEで即日査定
@@ -50,8 +50,8 @@ const PhoneStrip = () => (
   <div className="mb-6 grid h-[112px] grid-cols-2 gap-2 min-[390px]:h-[124px] md:hidden">
     <div className="relative overflow-hidden [clip-path:polygon(0_0,100%_0,92%_100%,0_100%)]">
       <Image
-        src={KK_IMAGES.clearing}
-        alt="古い家屋の物置から、買い取った機械をクレーンで吊り出す様子"
+        src={KK_IMAGES.building}
+        alt="シャッターの開いた古い工場の建物と、外に残された棚やパレット"
         fill
         sizes="50vw"
         className="object-cover"
@@ -62,11 +62,11 @@ const PhoneStrip = () => (
     </div>
     <div className="relative overflow-hidden [clip-path:polygon(8%_0,100%_0,100%_100%,0_100%)]">
       <Image
-        src={KK_IMAGES.photo}
-        alt="写真査定に使う、機械の型番表示のアップ"
+        src={KK_IMAGES.machine}
+        alt="工場の中に残された、塗装のはがれた古い大型プレス機"
         fill
         sizes="50vw"
-        className="object-cover"
+        className="object-cover object-[50%_35%]"
       />
       <span className="absolute bottom-0 right-0 bg-kp-red px-2 py-0.5 text-[11px] font-bold italic text-white">
         LINEで即日査定
