@@ -36,7 +36,7 @@ const Collage = () => (
         alt="工場の中に残された、塗装のはがれた古い大型プレス機"
         fill
         sizes="(max-width: 1024px) 50vw, 28vw"
-        className="object-cover object-[50%_35%]"
+        className="object-cover object-[50%_12%]"
       />
       <span className="absolute bottom-0 right-0 bg-kp-red px-2 py-0.5 text-[11px] font-bold italic text-white md:text-xs">
         LINEで即日査定
@@ -66,7 +66,7 @@ const PhoneStrip = () => (
         alt="工場の中に残された、塗装のはがれた古い大型プレス機"
         fill
         sizes="50vw"
-        className="object-cover object-[50%_35%]"
+        className="object-cover object-[50%_12%]"
       />
       <span className="absolute bottom-0 right-0 bg-kp-red px-2 py-0.5 text-[11px] font-bold italic text-white">
         LINEで即日査定
