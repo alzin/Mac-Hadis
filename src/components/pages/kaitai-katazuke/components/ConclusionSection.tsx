@@ -13,7 +13,7 @@ export const ConclusionSection = () => (
       <h2 className={`mb-5 text-[1.75rem] font-black leading-snug tracking-[0.12em] md:text-[2.4rem] ${noBreak}`}>
         捨てる前に、
         <br className="sm:hidden" />
-        写真を1枚。
+        写真を3枚。
       </h2>
       <p className={`mb-6 inline text-lg font-bold text-kp-red underline decoration-kp-red decoration-2 underline-offset-8 md:text-xl ${noBreak}`}>
         動かない・壊れている機械でも、売れる可能性があります。
