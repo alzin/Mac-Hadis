@@ -32,11 +32,6 @@ export const HeroSection = () => {
             工場の閉鎖・移転・廃業をお考えの方へ
           </p>
 
-          {/* Service name: kept on screen for search, the h1 carries the message */}
-          <p className="mb-2 text-base font-bold tracking-wide drop-shadow sm:text-xl">
-            工場整理・閉鎖支援サービス
-          </p>
-
           <h1
             className={`mb-6 text-[1.75rem] font-black leading-[1.3] tracking-tight drop-shadow-md sm:text-4xl lg:text-[2.75rem] xl:text-5xl xl:leading-[1.25] ${noBreak}`}
           >
@@ -52,7 +47,7 @@ export const HeroSection = () => {
             <p className={`text-base leading-relaxed text-white/95 md:text-lg ${noBreak}`}>
               買取額は
               <strong className="font-bold text-factory-yellow">撤去・処分費用と相殺</strong>
-              するので、<wbr />費用の負担を抑えられます。<wbr />現地調査・見積もりは無料です。<wbr />現地調査まで最短翌日。
+              するので、<wbr />費用の負担を抑えられます。<wbr />現地調査・見積もりは無料です。
             </p>
           </div>
 
