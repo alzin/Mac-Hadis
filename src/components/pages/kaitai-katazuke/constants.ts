@@ -6,7 +6,7 @@ export const KK_IMAGES = {
   hero: "/images/kaitai-katazuke-c/unic-truck-pickup-old-workshop.webp",
   // Company name, phone number and number plate in the original are painted out
   building: "/images/kaitai-katazuke-c/factory-building-exterior.webp",
-  machine: "/images/kaitai-katazuke-c/old-press-machine-in-factory.webp",
+  machine: "/images/kaitai-katazuke-c/press-machine-in-cluttered-factory.webp",
   check: "/images/kaitai-katazuke-c/cluttered-workshop-machine.webp",
 } as const;
 
