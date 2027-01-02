@@ -9,6 +9,10 @@ export const FACTORY_HERO_IMAGE = "https://mac-hadis.s3.ap-northeast-1.amazonaws
 export const FACTORY_CTA_IDS = {
   hero: "factory-hero-cta",
   contact: "factory-contact-cta",
+  // Only on the staging version of the page (factory-service-draft)
+  cases: "factory-cases-cta",
+  process: "factory-process-cta",
+  survey: "factory-survey",
 } as const;
 
 /** Keep Japanese phrases together on wide screens, allow breaking on phones. */
