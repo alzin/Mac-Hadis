@@ -3,7 +3,7 @@ import { FactoryServiceSchema, BreadcrumbSchema, generateBreadcrumbs } from '@/c
 import type { Metadata } from "next";
 import { baseUrl } from "@/utils/baseUrl";
 
-// The revised version still has details marked 確認中, so only staging shows it.
+// The revised version is waiting for approval, so only staging shows it.
 // Production never sets SITE_ENV and keeps the current page.
 const showDraft = process.env.FACTORY_SERVICE_DRAFT === "1"; // set in next.config.mjs
 

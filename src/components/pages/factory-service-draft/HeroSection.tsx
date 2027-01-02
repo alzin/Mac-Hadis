@@ -3,7 +3,6 @@ import { CheckCircle2 } from "lucide-react";
 
 import { FACTORY_CTA_IDS, FACTORY_HERO_IMAGE, noBreak } from "../factory-service/constants";
 import { FactoryCtaButtons } from "../factory-service/components/FactoryCtaButtons";
-import { Tbd } from "./Tbd";
 
 export const HeroSection = () => {
   return (
@@ -48,8 +47,7 @@ export const HeroSection = () => {
             <p className={`text-base leading-relaxed text-white/95 md:text-lg ${noBreak}`}>
               買取額は
               <strong className="font-bold text-factory-yellow">撤去・処分費用と相殺</strong>
-              するので、<wbr />費用の負担を抑えられます。<wbr />現地調査・見積もりは無料です。{" "}
-              <Tbd>現地調査まで最短◯日</Tbd>
+              するので、<wbr />費用の負担を抑えられます。<wbr />現地調査・見積もりは無料です。
             </p>
           </div>
 
