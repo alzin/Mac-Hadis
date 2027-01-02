@@ -2,7 +2,6 @@ import Image from "next/image";
 
 import { FACTORY_CTA_IDS } from "../factory-service/constants";
 import { FactoryCtaButtons } from "../factory-service/components/FactoryCtaButtons";
-import { Tbd } from "./Tbd";
 
 // The step pictures of the main page's 買取の流れ. Step 2 has none there, so it is AI-generated.
 const HOME_STEPS =
@@ -85,9 +84,6 @@ export const ProcessSection = () => {
                     {step.title}
                   </h3>
                   <p>{step.content}</p>
-                  <p className="mt-3">
-                    <Tbd>目安の日数</Tbd>
-                  </p>
                 </div>
               </div>
 

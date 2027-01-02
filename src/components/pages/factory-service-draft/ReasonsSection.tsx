@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 
 import companyProfile from "@/content/home/CompanyProfile.json";
 
-import { Tbd } from "./Tbd";
-
 const LICENSE = companyProfile.find((row) => row.title === "古物商登録")?.info;
 
 export const ReasonsSection = () => {
@@ -57,14 +55,7 @@ export const ReasonsSection = () => {
     },
     {
       title: "4. 柔軟な対応力",
-      content: (
-        <>
-          営業中の部分撤去 / 段階的な撤去 / 緊急対応
-          <span className="mt-2 block">
-            <Tbd>ご相談から現地調査まで最短◯日</Tbd>
-          </span>
-        </>
-      ),
+      content: "営業中の部分撤去 / 段階的な撤去 / 緊急対応",
     },
     {
       title: "5. 安全・安心の作業",
@@ -112,9 +103,6 @@ export const ReasonsSection = () => {
             古物商許可：<span className="inline-block">{LICENSE}</span>
           </p>
         )}
-        <p className="mt-2 text-center text-gray-700">
-          <Tbd>産業廃棄物の許可</Tbd>
-        </p>
       </div>
     </section>
   );

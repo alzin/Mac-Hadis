@@ -13,21 +13,18 @@ import { ProblemsSection } from "./ProblemsSection";
 import { ProcessSection } from "./ProcessSection";
 import { ReasonsSection } from "./ReasonsSection";
 import { SurveyFormSection } from "./SurveyFormSection";
-import { Tbd } from "./Tbd";
 
+// The PDF's second new question (days from survey to completion) waits for the client's answer.
 const NEW_FAQS = [
   {
     question: "Q: 机・棚・廃材など、機械以外のものもまとめてお願いできますか？",
-    answer: <>A: <Tbd>回答</Tbd></>,
-  },
-  {
-    question: "Q: 現地調査から作業完了まで、どのくらいかかりますか？",
-    answer: <>A: <Tbd>回答</Tbd></>,
+    answer: "A: はい、机・棚・廃材など機械以外のものも、まとめてお任せいただけます。",
   },
 ];
 
 /**
- * The client's revised version, with details still 確認中.
+ * The client's revised version, waiting for approval. Details the client has not
+ * confirmed (days, industrial waste permit) are left out.
  * Only built when SITE_ENV=staging; see src/app/factory-service/page.tsx.
  */
 export const DraftIndex = () => (
