@@ -33,10 +33,10 @@ const Collage = () => (
     <div className="relative overflow-hidden [clip-path:polygon(8%_0,100%_0,100%_100%,0_100%)]">
       <Image
         src={KK_IMAGES.machine}
-        alt="工場の中に残された、塗装のはがれた古い大型プレス機"
+        alt="片付け前の工場に残された大型プレス機と、まわりに積まれた荷物"
         fill
         sizes="(max-width: 1024px) 50vw, 28vw"
-        className="object-cover object-[50%_12%]"
+        className="object-cover"
       />
       <span className="absolute bottom-0 right-0 bg-kp-red px-2 py-0.5 text-[11px] font-bold italic text-white md:text-xs">
         LINEで即日査定
@@ -63,10 +63,10 @@ const PhoneStrip = () => (
     <div className="relative overflow-hidden [clip-path:polygon(8%_0,100%_0,100%_100%,0_100%)]">
       <Image
         src={KK_IMAGES.machine}
-        alt="工場の中に残された、塗装のはがれた古い大型プレス機"
+        alt="片付け前の工場に残された大型プレス機と、まわりに積まれた荷物"
         fill
         sizes="50vw"
-        className="object-cover object-[50%_12%]"
+        className="object-cover"
       />
       <span className="absolute bottom-0 right-0 bg-kp-red px-2 py-0.5 text-[11px] font-bold italic text-white">
         LINEで即日査定
