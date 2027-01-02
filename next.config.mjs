@@ -3,6 +3,12 @@ const nextConfig = {
   reactStrictMode: true,
   output: "standalone",
 
+  // Fixed at build time, so a production build leaves the unconfirmed version of
+  // /factory-service out of its files altogether.
+  env: {
+    FACTORY_SERVICE_DRAFT: process.env.SITE_ENV === "staging" ? "1" : "",
+  },
+
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [

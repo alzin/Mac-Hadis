@@ -1,13 +1,16 @@
-import { useState, useId } from "react";
+import { useState, useId, type ReactNode } from "react";
 
-export const FAQSection = () => {
+type Faq = { question: string; answer: ReactNode };
+
+export const FAQSection = ({ topFaqs = [] }: { topFaqs?: Faq[] }) => {
   const [activeFAQ, setActiveFAQ] = useState<number | null>(null);
   const faqIdBase = useId();
 
   const toggleFAQ = (index: number) =>
     setActiveFAQ((curr) => (curr === index ? null : index));
 
-  const faqs = [
+  const faqs: Faq[] = [
+    ...topFaqs,
     {
       question: "Q: 稼働中の工場でも部分的な整理は可能ですか？",
       answer:
